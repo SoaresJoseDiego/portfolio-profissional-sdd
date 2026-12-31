@@ -1,13 +1,3 @@
-<!--
-Sync Impact Report (temporário: remover antes do commit)
-- Versão: template sem versão → 1.0.0 (primeira adoção)
-- Princípios modificados: nenhum
-- Seções adicionadas: Core Principles (I a VII), Limites desta Constituição,
-  Verificação por Etapa, Governance
-- Seções removidas: nenhuma
-- TODOs pendentes: nenhum
--->
-
 # Portfólio Profissional de Diego Soares Constitution
 
 DEVE e NÃO DEVE indicam regras obrigatórias.
