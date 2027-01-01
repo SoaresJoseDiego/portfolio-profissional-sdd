@@ -16,6 +16,9 @@ RF-030). A publicação passa a ser a Etapa 8.
 A seção Competências foi refeita depois, na [feature 002](../002-reformular-competencias/plan.md): seis cards, fundo branco, ilustrações e movimento que
 acompanha a rolagem. Este plano resume o resultado, e os detalhes estão no plano dela.
 
+A seção Tecnologias também foi refeita, na [feature 003](../003-tecnologias-aplicadas/plan.md): dez cards em fundo escuro, com ilustração, nome,
+frase de uso e o mesmo movimento de Competências.
+
 ## Decisões de Diego
 
 Esta tabela é o registro das aprovações, inclusive a exigida pelo CS-007.
@@ -73,7 +76,7 @@ ESLint 10. As fontes estão em [research.md](./research.md).
 |--------|-----|---------------|
 | `next`, `react`, `react-dom` | Site | Escolha de Diego: HTML pronto e prática de React |
 | `lucide-react` | Site | Escolha de Diego: ícones prontos e no mesmo estilo, sem desenhar cada um |
-| `motion` | Site | Escolha de Diego: entrada de Tecnologias e do topo, movimento de Competências na rolagem, reação ao mouse e prática de animação em React. Abaixo de 90 no Lighthouse, a animação é simplificada antes de sair |
+| `motion` | Site | Escolha de Diego: entrada do topo, movimento de Competências e de Tecnologias na rolagem, reação ao mouse e prática de animação em React. Abaixo de 90 no Lighthouse, a animação é simplificada antes de sair |
 | `tailwindcss`, `@tailwindcss/turbopack` | Desenvolvimento | Escolha de Diego. O segundo liga o Tailwind ao Turbopack, padrão do Next.js 16 |
 | `typescript`, `@types/node`, `@types/react`, `@types/react-dom` | Desenvolvimento | Tipos exigidos por um projeto Next.js com TypeScript |
 | `eslint`, `eslint-config-next` | Desenvolvimento | A constitution exige lint, e o Next.js 16 não traz mais o comando `next lint` |
@@ -93,7 +96,7 @@ fontes. A fonte usa `next/font`, do próprio Next.js.
 | III. Dados Válidos | Não há envio de dados | Não se aplica |
 | IV. Acessibilidade | HTML semântico, foco visível, respeito ao movimento reduzido, botão de pausa para o movimento contínuo (WCAG 2.2.2), teste com axe e conferência manual | Atende |
 | V. Celular e Desempenho | Teste em 360px e Lighthouse antes e depois do topo animado. Abaixo de 90, a animação é simplificada por passos | Atende |
-| VI. Simplicidade | Três blocos, três componentes de animação com papéis diferentes, ícones do Lucide reaproveitados e nenhuma dependência nova | Atende |
+| VI. Simplicidade | Três blocos, dois componentes de animação com papéis diferentes, um deles usado em Competências e em Tecnologias, e nenhuma dependência nova | Atende |
 | VII. Qualidade | Build, lint e testes ao fim de cada etapa com código | Atende |
 
 Resultado igual antes da pesquisa e depois do desenho. Não há violações a justificar.
@@ -103,7 +106,8 @@ Resultado igual antes da pesquisa e depois do desenho. Não há violações a ju
 Escolhida a Direção B em 2026-12-31. A Direção A fica só como registro.
 
 Desde a [feature 002](../002-reformular-competencias/plan.md#visual), o topo e Tecnologias seguem a Direção B, e Competências tem fundo branco, com passagens
-de cor graduais nas duas pontas. Os desenhos e as cores abaixo registram a escolha original.
+de cor graduais nas duas pontas. As etiquetas de Tecnologias deram lugar a cards na
+[feature 003](../003-tecnologias-aplicadas/plan.md#visual). Os desenhos e as cores abaixo registram a escolha original.
 
 As duas usam o mesmo conteúdo e a mesma ordem. As cores e fontes são o ponto de partida dos
 protótipos. Das referências vêm só princípios gerais, sem textos, marcas, imagens ou painéis.
@@ -179,19 +183,18 @@ protótipos. Das referências vêm só princípios gerais, sem textos, marcas, i
 
 ## Ícones
 
-Esta seção vale para etiquetas e controles. Os cards de competências têm
-[ilustrações](../002-reformular-competencias/plan.md#ilustrações) no lugar dos ícones. Os do topo estão em
+Esta seção vale só para os controles do topo. Os cards de competências e de tecnologias têm ilustrações no lugar dos ícones,
+descritas na [feature 002](../002-reformular-competencias/plan.md#ilustrações) e na
+[feature 003](../003-tecnologias-aplicadas/plan.md#ilustrações). Os do topo estão em
 [Ícones do topo](#ícones-do-topo).
 
 Os ícones vêm do `lucide-react`, são decorativos e nunca substituem o texto.
 
 | Onde | Ícones propostos |
 |------|------------------|
-| Etiquetas, um por tipo de tecnologia | `Server` (C#/.NET, ASP.NET), `Cloud` (Azure), `Database` (Entity Framework Core, Dapper, SQL Server), `AppWindow` (React, Next.js, Angular, JavaScript/TypeScript), `Smartphone` (Flutter), `FileText` (Spec-Driven Development) |
 | Botão de pausa e indicador de rolagem | `Pause`, `Play` e `ChevronDown` |
 
-- **Etiquetas**: o Lucide não tem logos de tecnologias, então o ícone indica só o tipo. Diego aprovou
-  as etiquetas com ícone.
+As etiquetas de tecnologias com ícone, aprovadas em 2026-12-31, saíram na feature 003.
 
 ## Topo Animado
 
@@ -368,19 +371,11 @@ nota já estava abaixo de 90 antes do topo, a causa é outra e é corrigida prim
 
 ## Animação dos Outros Blocos
 
-Já implementada e mantida em Tecnologias. Competências saiu desta entrada na feature 002: os cards e as ilustrações se
-montam conforme a rolagem, na ida e na volta. Ver [Movimento](../002-reformular-competencias/plan.md#movimento).
+Competências e Tecnologias usam o mesmo movimento: cards e ilustrações se montam conforme a rolagem, na ida e na volta. Ver
+[Movimento da 002](../002-reformular-competencias/plan.md#movimento) e [Movimento da 003](../003-tecnologias-aplicadas/plan.md#movimento).
 
-- **O que se move**: o bloco de Tecnologias sobe poucos pixels, uma única vez,
-  quando entra na tela. Ele se move inteiro, sem efeito item por item.
-- **Sem JavaScript**: a animação muda só a posição, nunca a transparência. O `motion` grava o estado
-  inicial no HTML, então um bloco que começasse transparente ficaria invisível sem JavaScript. Com
-  essa regra, o conteúdo aparece sempre, no máximo alguns pixels abaixo do lugar final.
-- **Movimento reduzido**: com `reducedMotion="user"`, o `motion` desliga animações de posição quando
-  o sistema pede menos movimento, mas o bloco ainda poderia saltar da posição inicial para a final.
-  Por isso, uma regra de CSS anula o deslocamento nesse caso, e o bloco já aparece no lugar final.
-- **Componente de cliente**: `entrada.tsx`, que envolve Tecnologias. O bloco continua sendo
-  componente de servidor.
+A entrada única dos blocos, da Etapa 6, saiu de Competências na feature 002 e de Tecnologias na 003. O componente
+`entrada.tsx` foi apagado por falta de uso.
 
 ## Etapas
 
@@ -394,7 +389,7 @@ faltam estão em [tasks.md](./tasks.md).
 | 2. Base | Projeto Next.js, estilos da direção escolhida, arquivo de conteúdo, título e descrição de busca | Lê todos os textos em um arquivo só e abre a página ainda sem os blocos |
 | 3. Topo | Nome, atuação e links, com os testes de links e de 360px | Usa os links com mouse, toque e teclado |
 | 4. Competências | Cinco cartões com ícones (eram quatro até 2027-01-01), e o teste de conteúdo. Trocados por seis cards na [feature 002](../002-reformular-competencias/plan.md) | Compara com o RF-003 |
-| 5. Tecnologias | Doze etiquetas, com ícones se aprovados, ampliando o teste de conteúdo, e o teste de acessibilidade na página completa | Compara com o RF-004 |
+| 5. Tecnologias | Doze etiquetas, com ícones se aprovados, ampliando o teste de conteúdo, e o teste de acessibilidade na página completa. Trocadas por dez cards na [feature 003](../003-tecnologias-aplicadas/plan.md) | Compara com o RF-004 |
 | 6. Animação | Lighthouse sem animação, entrada dos dois blocos com `motion`, teste de movimento reduzido e nova medição | Vê o movimento, testa com movimento reduzido e compara as duas notas |
 | 7. Topo animado | Lighthouse antes. Topo centralizado e botões, ícones e blocos 3D, movimento com pausa, testes novos e Lighthouse depois | Vê o topo no celular e no computador, confere se reconhece cada símbolo, usa a pausa com mouse, toque e teclado e compara as notas |
 | 8. Publicação | Conferência final, escolha da hospedagem, **aprovação dos textos** e publicação. Depois: inspeção no Google Search Console (RF-012, CS-006) | Segue o [quickstart.md](./quickstart.md) |
@@ -404,13 +399,13 @@ Os protótipos eram descartáveis: serviram para a escolha e guiaram o visual do
 
 ## Testes
 
-Os sete testes abaixo são os desta feature. Os do movimento e das ilustrações de Competências e o de proteção de
-Tecnologias estão no [plano da 002](../002-reformular-competencias/plan.md#testes). Todos ficam em um arquivo só. Não há testes de unidade, porque a página
+Os sete testes abaixo são os desta feature. Os de Competências estão no
+[plano da 002](../002-reformular-competencias/plan.md#testes), e os de Tecnologias, no [plano da 003](../003-tecnologias-aplicadas/plan.md#testes). Todos ficam em um arquivo só. Não há testes de unidade, porque a página
 não tem regra de negócio.
 
 | Teste | Por que existe |
 |-------|----------------|
-| **Conteúdo**: nome, atuação, 6 cards de competências, 12 tecnologias e práticas, idioma, título e descrição. Roda com e sem JavaScript, e confere que nada está transparente nem bloqueia a indexação. Conta as palavras visíveis, sem as ilustrações: no máximo 140 na página, 100 em Competências e 60 no essencial (CS-001) | Um texto que some ou muda sem querer afeta o objetivo central e a verdade do conteúdo. A animação não pode esconder nada, e um bloqueio tiraria a página das buscas. O limite de palavras protege a leitura rápida |
+| **Conteúdo**: nome, atuação, 6 cards de competências, 10 tecnologias e práticas com frase, idioma, título e descrição. Roda com e sem JavaScript, e confere que nada está transparente nem bloqueia a indexação. Conta as palavras visíveis, sem as ilustrações: no máximo 230 na página, 100 em Competências, 120 em Tecnologias e 60 no essencial (CS-001) | Um texto que some ou muda sem querer afeta o objetivo central e a verdade do conteúdo. A animação não pode esconder nada, e um bloqueio tiraria a página das buscas. O limite de palavras protege a leitura rápida |
 | **Links**: endereço exato, nome acessível, alcance por Tab e foco visível. **Ampliar**: o botão de pausa é o próximo na ordem | Um link errado faz Diego perder o contato, e o erro não aparece no build |
 | **Tela de 360 x 640px**: sem rolagem horizontal. Nome, atuação e os links do LinkedIn e do GitHub visíveis sem rolar (CS-002). **Ampliar** com o botão de pausa e o indicador (RF-025, RF-029). A altura do topo e o indicador também são conferidos em 1280 x 800px (RF-028). Os cartões de competências preenchem linhas inteiras de 360 a 1280px (RF-003) | Um ajuste visual pode quebrar o celular sem ninguém notar no computador |
 | **Movimento reduzido**: com essa preferência ligada, Competências e Tecnologias já aparecem no lugar final e não saem dele. **Ampliar** com os ícones, o indicador, o mouse e a ausência do botão (CS-009) | A spec exige que nada se mova, e um salto de poucos pixels é difícil de notar a olho |
@@ -419,7 +414,7 @@ não tem regra de negócio.
 | **Acessibilidade com axe**: regras do WCAG até o nível AA. **Ampliar** com o contraste dos dois botões, também com o mouse em cima e com foco (RF-030) | Pega erros de contraste, nomes e estrutura a cada mudança |
 
 O teste dos ícones avança a animação de CSS direto para cada ponto, sem esperar o ciclo inteiro. O teste
-de conteúdo continua valendo sem mudança: os ícones não acrescentam palavras, e a página tem 131 palavras. Texto
+de conteúdo continua valendo sem mudança: os ícones não acrescentam palavras, e a página tem 214 palavras. Texto
 desenhado dentro de um símbolo não entra na conta. A legibilidade dos símbolos é conferida a olho.
 
 O teste de links não abre o GitHub nem o LinkedIn, pois falharia por motivos externos. O destino real
@@ -468,16 +463,16 @@ specs/001-apresentacao-profissional/
 src/
 ├── app/
 │   ├── layout.tsx          # idioma, fonte, título e descrição
-│   ├── page.tsx            # monta os três blocos e aplica a entrada em Tecnologias
+│   ├── page.tsx            # monta os três blocos
 │   └── globals.css         # Tailwind, cores, passagens, foco, blocos 3D e flutuação
 ├── blocos/
 │   ├── topo.tsx            # nome, atuação e botões (muda na Etapa 7)
 │   ├── cena.tsx            # novo, de cliente: ícones, indicador, pausa e movimento
 │   ├── competencias.tsx    # grade e cards
 │   ├── ilustracoes.tsx     # as seis ilustrações (feature 002)
-│   ├── montagem.tsx        # de cliente: movimento de Competências na rolagem (feature 002)
-│   ├── tecnologias.tsx
-│   └── entrada.tsx         # de cliente: entrada de Tecnologias
+│   ├── montagem.tsx        # de cliente: movimento dos cards na rolagem (feature 002)
+│   ├── tecnologias.tsx     # grade e cards (feature 003)
+│   └── ilustracoes-tecnologias.tsx # as dez ilustrações (feature 003)
 └── conteudo/
     └── perfil.ts           # todos os textos sobre Diego
 tests/
@@ -495,9 +490,9 @@ playwright.config.ts
 **Decisões de estrutura**:
 
 - Cada bloco recebe só os dados que mostra e não depende dos outros.
-- Os três blocos são componentes de servidor. No código do projeto, só `entrada.tsx`, `cena.tsx` e
-  `montagem.tsx` são de cliente.
-- `cena.tsx` não reaproveita `entrada.tsx`, porque um reage à rolagem e o outro ao mouse e à pausa.
+- Os três blocos são componentes de servidor. No código do projeto, só `cena.tsx` e `montagem.tsx`
+  são de cliente.
+- `cena.tsx` não reaproveita `montagem.tsx`, porque um reage ao mouse e à pausa, e o outro, à rolagem.
 - Nome, atuação e links ficam no `topo.tsx`, fora do componente de cliente, e não dependem de JavaScript.
 - Se o Google pedir um arquivo de verificação, ele também fica em `public/`.
 - O `lucide-react` marca os próprios ícones como componentes de cliente. Por isso, eles levam um pouco

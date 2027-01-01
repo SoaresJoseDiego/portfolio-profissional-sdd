@@ -58,6 +58,9 @@ compreender:
   também muda (RF-013). Ele confirmou que todas são verdadeiras e aprovou esses textos.
 - Pedido de Diego: a seção Competências passa a ter seis cards, com textos novos, fundo branco, ilustrações e movimento
   que acompanha a rolagem. Os detalhes estão na [feature 002](../002-reformular-competencias/spec.md), e esta spec foi atualizada para combinar com ela.
+- Pedido de Diego: a lista de 12 tecnologias dá lugar a dez cards com nome, frase de uso, ilustração e movimento que
+  acompanha a rolagem. React sai da lista, e a página passa a ter até 230 palavras. Os detalhes estão na
+  [feature 003](../003-tecnologias-aplicadas/spec.md), e esta spec foi atualizada para combinar com ela.
 
 ## Cenários de Usuário e Testes *(obrigatório)*
 
@@ -69,7 +72,7 @@ e o que ele domina, para decidir se o perfil atende à vaga que procuro preenche
 **Motivo da prioridade**: é o objetivo central da página. Sem isso, o contato e a descoberta não
 geram valor.
 
-**Teste independente**: contar o texto visível da página, que tem no máximo 140 palavras, e abrir a
+**Teste independente**: contar o texto visível da página, que tem no máximo 230 palavras, e abrir a
 página em 360 x 640px para confirmar que nome, atuação e os links do LinkedIn e do GitHub aparecem
 sem rolar.
 
@@ -172,11 +175,11 @@ inspeção de um mecanismo de busca.
 - **RF-003**: A página DEVE apresentar seis cards de competências profissionais, sem que um pareça sobrar em nenhum
   tamanho de tela: APIs, Banco de dados, Acesso a dados, Full stack, Mobile e Nuvem. Os textos estão só no
   [RF-002 da feature 002](../002-reformular-competencias/spec.md#requisitos-funcionais), que também define o visual e o movimento da seção.
-- **RF-004**: A página DEVE mencionar estas tecnologias e práticas profissionais: C#/.NET, ASP.NET,
-  Azure, Flutter, React, Next.js, Entity Framework Core, Dapper, SQL Server, JavaScript/TypeScript,
-  Angular e Spec-Driven Development (SDD).
-- **RF-005**: A página DEVE apresentar os itens do RF-004 sob o título "Tecnologias e práticas que aplico"
-  e NÃO DEVE incluir outros só por terem sido usados na construção do site. Os ícones do topo (RF-018)
+- **RF-004**: A página DEVE mencionar estas tecnologias e práticas profissionais, em dez itens: C#, .NET e ASP.NET;
+  Entity Framework e Dapper; SQL Server; Azure; Angular; TypeScript; JavaScript; Flutter; Next.js; e Spec Kit (SDD).
+- **RF-005**: A página DEVE apresentar os itens do RF-004 sob o título "Tecnologias e práticas que aplico", cada um com uma
+  frase que diz onde Diego o aplica. As frases estão só no [RF-003 da feature 003](../003-tecnologias-aplicadas/spec.md#requisitos-funcionais), que
+  também define o visual e o movimento da seção. A página NÃO DEVE incluir outros só por terem sido usados na construção do site. Os ícones do topo (RF-018)
   são decorativos e não substituem essa lista.
 - **RF-006**: Cada competência DEVE ter um título e uma única frase de até 20 palavras, em primeira pessoa.
 - **RF-007**: O conteúdo da página DEVE ser oferecido em português do Brasil.
@@ -257,15 +260,15 @@ inspeção de um mecanismo de busca.
 - **Perfil profissional**: nome e atuação de Diego.
 - **Competência profissional**: título e texto breve. São as seis do RF-003.
 - **Tecnologia ou prática profissional**: nome de uma tecnologia ou prática de desenvolvimento que
-  Diego aplica.
+  Diego aplica, ou de um grupo usado junto, e frase de uso.
 - **Canal de contato**: nome do canal e endereço público do perfil.
 
 ## Critérios de Sucesso *(obrigatório)*
 
 ### Resultados Mensuráveis
 
-- **CS-001**: O texto visível da página tem no máximo 140 palavras, o que permite ler tudo em cerca
-  de 42 segundos. O essencial, formado pelo topo, pelos títulos dos cards e pelas ferramentas em destaque, tem no máximo
+- **CS-001**: O texto visível da página tem no máximo 230 palavras, o que permite ler tudo em cerca
+  de 69 segundos. O essencial, formado pelo topo, pelos títulos dos cards e pelas ferramentas em destaque, tem no máximo
   60 palavras, lidas em menos de 20 segundos. Os textos decorativos das ilustrações não contam.
 - **CS-002**: Nome, atuação e os links do LinkedIn e do GitHub aparecem sem rolar a página, em
   360 x 640px.
@@ -305,8 +308,9 @@ inspeção de um mecanismo de busca.
 2. **Idioma**: definido no RF-007.
 3. **Frase incompleta**: o pedido termina em "sem descrições extensas ou". Foi considerada somente a
    parte escrita, traduzida no limite do RF-006.
-4. **TypeScript repetido**: o pedido cita "Javascript/Typescript" e "Angular/TypeScript". Para não
-   repetir, a página mostra "JavaScript/TypeScript" e "Angular".
+4. **TypeScript repetido**: o pedido cita "Javascript/Typescript" e "Angular/TypeScript". A página
+   mostra TypeScript, JavaScript e Angular em três itens, cada um com a sua frase, desde a
+   [feature 003](../003-tecnologias-aplicadas/spec.md).
 5. **Competências e tecnologias**: são dois grupos: o que Diego faz (RF-003) e as tecnologias e
    práticas que ele aplica (RF-004).
 6. **Flutuação do topo**: contínua, com botão de pausa, para atender ao critério 2.2.2 do WCAG 2.2

@@ -1,32 +1,24 @@
-import { AppWindow, Cloud, Database, FileText, Server, Smartphone, type LucideIcon } from 'lucide-react'
+import { ilustracoes } from '@/blocos/ilustracoes-tecnologias'
+import { CardQueSeMonta } from '@/blocos/montagem'
 import type { Tecnologia } from '@/conteudo/perfil'
 
 type Props = {
   titulo: string
-  nomes: readonly Tecnologia[]
+  itens: readonly Tecnologia[]
 }
 
-// O ícone indica só o tipo da tecnologia. O TypeScript acusa erro se um nome ficar sem ícone.
-const icones: Record<Tecnologia, LucideIcon> = {
-  'C#/.NET': Server,
-  'ASP.NET': Server,
-  Azure: Cloud,
-  Flutter: Smartphone,
-  React: AppWindow,
-  'Next.js': AppWindow,
-  'Entity Framework Core': Database,
-  Dapper: Database,
-  'SQL Server': Database,
-  'JavaScript/TypeScript': AppWindow,
-  Angular: AppWindow,
-  'Spec-Driven Development (SDD)': FileText,
-}
+/** Coluna em que cada card começa no computador, a partir de 0. Define o atraso do movimento. */
+const colunas = [0, 2, 0, 1, 2, 0, 1, 2, 0, 1]
 
-export function Tecnologias({ titulo, nomes }: Props) {
+/** Maior que em Competências, para se perceber que o card inteiro se move, e não só o desenho. */
+const subida = { simples: 56, completo: 120 }
+
+export function Tecnologias({ titulo, itens }: Props) {
   return (
     <section
       aria-labelledby="tecnologias"
-      className="mx-auto max-w-[76rem] px-4 pt-18 pb-20 md:px-8 md:pt-24"
+      // O corte impede que um card ainda abaixo do lugar final aumente a altura da página.
+      className="mx-auto max-w-[76rem] overflow-clip px-[16px] pt-18 pb-20 md:px-[32px] md:pt-24"
     >
       <h2
         id="tecnologias"
@@ -34,17 +26,42 @@ export function Tecnologias({ titulo, nomes }: Props) {
       >
         {titulo}
       </h2>
-      <ul role="list" className="mt-7 flex max-w-[58rem] flex-wrap gap-2.5">
-        {nomes.map((nome) => {
-          const Icone = icones[nome]
-          return (
-            <li key={nome} className="flex items-center gap-2 rounded-sm bg-cartao px-3.5 py-2">
-              <Icone className="size-[1.1rem] shrink-0 text-cinza" />
-              <span className="wrap-anywhere">{nome}</span>
-            </li>
-          )
-        })}
+      {/* Dez cards, com o primeiro e o último largos, fecham linhas inteiras com 1, 2 e 3 colunas. */}
+      <ul
+        role="list"
+        className="mt-7 grid gap-3 md:grid-cols-2 md:gap-4 md:*:first:col-span-2 md:*:last:col-span-2 lg:grid-cols-3"
+      >
+        {itens.map((item, i) => (
+          <CardQueSeMonta
+            key={item.nome}
+            ordem={colunas[i]}
+            subida={subida}
+            className="h-full rounded-md bg-cartao p-[8px]"
+          >
+            {/* Corta o que passar da área, para nenhuma peça cobrir o texto. */}
+            <div
+              aria-hidden="true"
+              data-ilustracao
+              className="relative h-[176px] overflow-hidden rounded-sm bg-fundo select-none [container-type:size] md:h-[240px]"
+            >
+              {ilustracoes[item.nome]}
+            </div>
+            <Texto {...item} />
+          </CardQueSeMonta>
+        ))}
       </ul>
     </section>
+  )
+}
+
+function Texto({ nome, frase }: Tecnologia) {
+  return (
+    // Espaço em pixels: com o texto ampliado, a largura fica para as palavras.
+    <div className="p-[16px] md:p-[20px]">
+      <h3 className="text-[1.5rem] leading-[1.2] font-semibold tracking-[-.02em] wrap-anywhere font-stretch-[108%]">
+        {nome}
+      </h3>
+      <p className="mt-2 text-pretty wrap-anywhere text-cinza">{frase}</p>
+    </div>
   )
 }

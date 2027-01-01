@@ -1,5 +1,4 @@
 import { Competencias } from '@/blocos/competencias'
-import { Entrada } from '@/blocos/entrada'
 import { Tecnologias } from '@/blocos/tecnologias'
 import { Topo } from '@/blocos/topo'
 import { perfil } from '@/conteudo/perfil'
@@ -14,9 +13,7 @@ export default function Pagina() {
         botaoDePausa={perfil.botaoDePausa}
       />
       <Competencias titulo={perfil.competencias.titulo} cards={perfil.competencias.cards} />
-      <Entrada>
-        <Tecnologias titulo={perfil.tecnologias.titulo} nomes={perfil.tecnologias.nomes} />
-      </Entrada>
+      <Tecnologias titulo={perfil.tecnologias.titulo} itens={perfil.tecnologias.itens} />
     </main>
   )
 }

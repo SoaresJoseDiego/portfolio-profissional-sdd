@@ -21,7 +21,8 @@ O que a seção garante a visitantes e leitores de tela. Ao fim da feature, subs
 - Fundo branco entre duas seções pretas, o topo e Tecnologias, com passagem gradual nas duas pontas. Nenhum texto fica
   sobre o degradê (RF-014, RF-016).
 - Contraste de texto de 4,5:1 ou mais.
-- No máximo 100 palavras na seção e 140 na página, sem contar as ilustrações (RF-013).
+- No máximo 100 palavras na seção e 230 na página, sem contar as ilustrações (RF-013). O limite da página vem da
+  [feature 003](../../003-tecnologias-aplicadas/spec.md), que também substituiu a lista de tecnologias e tirou `entrada.tsx`.
 
 ## Movimento
 

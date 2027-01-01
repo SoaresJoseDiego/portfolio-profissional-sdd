@@ -9,6 +9,10 @@
 **Entrada**: pedido de Diego Soares para reformular a seção Competências, o primeiro bloco depois do topo
 (hero), em substituição à seção atual da [feature 001](../001-apresentacao-profissional/spec.md).
 
+> **Nota de 2027-01-01**: a [feature 003](../003-tecnologias-aplicadas/spec.md) substituiu a lista de tecnologias por dez cards e mudou o
+> limite da página para 230 palavras. A entrada única de Tecnologias também saiu. Onde este documento diz que a lista não muda, vale só para
+> esta feature.
+
 ## Contexto e Objetivo
 
 Hoje a seção lista cinco frases no infinitivo, como "Desenvolver APIs REST com ASP.NET Core.". Elas dizem o
@@ -178,8 +182,8 @@ movimento reduzido e sem JavaScript.
 
 **Tamanho do texto**
 
-- **RF-013**: A seção DEVE ter no máximo 100 palavras visíveis, e a página inteira, no máximo 140. Estes
-  limites substituem o de 100 palavras da feature 001. Os textos dentro das ilustrações não entram na conta
+- **RF-013**: A seção DEVE ter no máximo 100 palavras visíveis, e a página inteira, no máximo 230. O
+  limite da página era 140 e mudou na [feature 003](../003-tecnologias-aplicadas/spec.md). Os dois substituem o de 100 palavras da feature 001. Os textos dentro das ilustrações não entram na conta
   (RF-018).
 
 **Fundo e cores**
@@ -252,7 +256,7 @@ O limite de 140 deixa uma folga pequena para ajustes e ainda impede descrições
 ### Resultados Mensuráveis
 
 - **CS-001**: A seção tem no máximo 100 palavras visíveis, lidas em cerca de 30 segundos, e a página inteira
-  tem no máximo 140.
+  tem no máximo 230, limite da feature 003.
 - **CS-002**: O topo, os títulos dos cards e as ferramentas em destaque somam no máximo 60 palavras, o que
   permite uma leitura rápida em menos de 20 segundos.
 - **CS-003**: 100% dos cards informam uma ação de Diego e pelo menos uma ferramenta.
