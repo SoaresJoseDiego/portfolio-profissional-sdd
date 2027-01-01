@@ -4,7 +4,8 @@
 [data-model.md](./data-model.md), [contracts/pagina.md](./contracts/pagina.md) e
 [quickstart.md](./quickstart.md)
 
-**Atualizado em**: 2027-01-01, com o topo animado (RF-017 a RF-030) e os símbolos oficiais (RF-027).
+**Atualizado em**: 2027-01-01, com o topo animado (RF-017 a RF-030), os símbolos oficiais (RF-027) e a
+publicação depois da [feature 002](../002-reformular-competencias/tasks.md).
 
 **Testes**: os sete testes automáticos pedidos no plano, todos em `tests/pagina.spec.ts`. Cinco já existem,
 e dois são novos.
@@ -21,7 +22,8 @@ Formato: `- [ ] Número [P] [História] Descrição`
   o número e fica na Fase 7, na ordem em que deve ser feita.
 - **Protótipos**: as tarefas que citam `prototipos/` são o registro do que foi feito. A pasta foi apagada na
   T056 e continua no histórico do Git, no commit `07987c5`.
-- As T018 e T019 citam quatro competências porque eram quatro na época. Passaram a cinco na T058.
+- As T018 e T019 citam quatro competências porque eram quatro na época. Passaram a cinco na T058. A feature 002
+  troca as cinco frases por seis cards e refaz a conferência da seção. As T035, T058 e T059 ficam como registro.
 - Os números não seguem a ordem de execução na Fase 7 em diante. Vale a ordem em que as tarefas aparecem.
 
 ## Regras para todas as tarefas
@@ -53,7 +55,7 @@ Formato: `- [ ] Número [P] [História] Descrição`
 | 5. Tecnologias | T020 a T023. A T022 foi reaberta na Etapa 7 |
 | 6. Animação | T030 a T034. A T031 foi reaberta na Etapa 7 |
 | 7. Topo animado | T040 a T055, com as reabertas T016, T017, T022, T024 e T031 e as conferências T023, T026 e T034 |
-| 8. Publicação | T035 a T039 e T056 a T059 |
+| 8. Publicação | T035, T037 a T039 e T056 a T059 |
 
 ---
 
@@ -229,13 +231,14 @@ das T023, T026 e T034.
 
 **Objetivo**: publicar só o que Diego aprovou.
 
+**⚠️ O site só é publicado no fim do projeto, por decisão de Diego em 2027-01-01. As tarefas abertas desta fase esperam até lá.**
+
 - [X] T056 **PARADA**, só depois da T023: perguntar a Diego se os protótipos podem ser apagados. Só com o "sim" dele, apagar `specs/001-apresentacao-profissional/prototipos/` e tirar a pasta da estrutura em `specs/001-apresentacao-profissional/plan.md`
 - [X] T058 [US1] Trocar as quatro competências pelas cinco do RF-003 e a descrição de busca pela do RF-013, primeiro em `spec.md` e nos documentos afetados, depois em `tests/pagina.spec.ts` e em `src/conteudo/perfil.ts`. Ajustar os cartões de `src/blocos/competencias.tsx` para preencherem linhas inteiras em qualquer largura, com o ícone novo de "Ícones" de `plan.md`. Manter os outros textos e o máximo de 100 palavras (CS-001)
 - [X] T059 [US1] **PARADA**: Diego vê as cinco competências no navegador, no computador e no celular, antes da T035
-- [X] T035 Fazer a "Conferência manual, antes de publicar" de `specs/001-apresentacao-profissional/quickstart.md`, inclusive texto em 200%, leitor de tela e página sem JavaScript. Corrigir o que falhar. A aprovação dos textos fica para a T036
-- [ ] T036 **PARADA**: Diego escolhe a hospedagem e a forma de publicar, por envio da pasta `out` ou pelo repositório conectado, e aprova todos os textos, o título e a descrição de busca. Registrar as respostas, com data, em "Decisões de Diego" de `specs/001-apresentacao-profissional/plan.md` (RF-014, CS-007)
-- [ ] T057 **PARADA**: pedir a Diego o aval para o merge de `feature/home` na `main`, só depois da T036. Avisar antes se o repositório já estiver conectado à hospedagem, porque nesse caso o merge publica o site e precisa também do aval da T037. Registrar a resposta em "Decisões de Diego" de `specs/001-apresentacao-profissional/plan.md`
-- [ ] T037 **PARADA**: pedir a Diego o aval para publicar. Antes, rodar `npm run lint`, `npm run build` e `npm test`, para que `out` tenha as últimas correções e os textos aprovados. Só com o "sim" dele, publicar o conteúdo de `out` na hospedagem e pela forma escolhidas na T036. Ele cria a conta e faz o login
+- [X] T035 Fazer a "Conferência manual, antes de publicar" de `specs/001-apresentacao-profissional/quickstart.md`, inclusive texto em 200%, leitor de tela e página sem JavaScript. Corrigir o que falhar
+- [ ] T057 **PARADA**: pedir a Diego o aval para o merge de `feature/competencias` na `main`, só no fim do projeto e com os textos aprovados. Ela já inclui tudo o que está em `feature/home`. Avisar antes se o repositório já estiver conectado à hospedagem, porque nesse caso o merge publica o site e precisa também do aval da T037. Registrar a resposta em "Decisões de Diego" de `specs/001-apresentacao-profissional/plan.md`
+- [ ] T037 **PARADA**, só no fim do projeto: pedir a Diego o aval para publicar. Antes, confirmar que não há texto nem hospedagem pendente em "Decisões de Diego" de `plan.md` (RF-014, CS-007) e rodar `npm run lint`, `npm run build` e `npm test`, para que `out` tenha as últimas correções e os textos aprovados. Só com o "sim" dele, publicar o conteúdo de `out` na hospedagem e pela forma que ele escolher. Ele cria a conta e faz o login
 - [ ] T038 Abrir o endereço público em uma janela anônima, confirmar que não pede login (RF-011) e medir o Lighthouse para celular 3 vezes, anotando as notas em "Medições" deste `tasks.md`. Se a nota do meio ficar abaixo de 90, corrigir, publicar de novo e repetir a medição (CS-005)
 - [ ] T039 **PARADA**: Diego confirma a posse do site no Google Search Console. Se ele usar o arquivo de verificação, colocá-lo em `public/` e publicar de novo. Inspecionar o endereço com o teste ao vivo e confirmar que pode ser indexado (RF-012, CS-006)
 
@@ -257,7 +260,7 @@ Fase 1 (escolha visual) → Fase 2 (base) → Fase 3 (US1) ┬→ Fase 4 (US2) �
   pausa vem por último porque precisa parar tudo o que já se move.
 - **T023, T026 e T034** são conferências de Diego feitas logo depois da T055, nessa ordem. A T023 usa os
   protótipos, por isso vem antes da T056.
-- **Fase 8** só começa com o topo aprovado na T055 e as T023, T026 e T034 concluídas. Ordem: T056, T058, T059, T035, T036, T057, T037, T038 e T039.
+- **Fase 8** só começa com o topo aprovado na T055 e as T023, T026 e T034 concluídas. Ordem: T056, T058, T059, T035, feature 002 inteira e, no fim do projeto, T057, T037, T038 e T039.
 - **US2 e US3** mexem no mesmo arquivo de testes, por isso devem ser feitas uma de cada vez.
 
 ### O que pode ser feito ao mesmo tempo
@@ -275,7 +278,7 @@ Fase 1 (escolha visual) → Fase 2 (base) → Fase 3 (US1) ┬→ Fase 4 (US2) �
 2. **Completar**: US2, depois US3.
 3. **Acabamento**: animação, com medição antes e depois.
 4. **Topo animado**: pronto para Diego ver no navegador antes de qualquer outra seção.
-5. **Publicação**: só depois da aprovação registrada na T036 e dos avais das T057 e T037.
+5. **Publicação**: só no fim do projeto, com os textos aprovados e os avais das T057 e T037.
 
 ## Medições
 

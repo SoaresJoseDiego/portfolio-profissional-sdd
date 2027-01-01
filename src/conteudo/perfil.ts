@@ -23,12 +23,41 @@ export const perfil = {
   ] satisfies Canal[],
   competencias: {
     titulo: 'Competências',
-    frases: [
-      'Desenvolver APIs REST com ASP.NET Core.',
-      'Modelar dados com Entity Framework Core e criar consultas com Dapper.',
-      'Criar tabelas, consultas e procedures em SQL Server.',
-      'Criar telas com Angular e Next.js e aplicativos com Flutter, integrados a APIs.',
-      'Trabalhar com Azure App Service e Functions e criar pipelines de CI/CD com testes unitários.',
+    // Cada ferramenta é destacada no texto, por isso precisa estar escrita nele do mesmo jeito.
+    cards: [
+      {
+        titulo: 'APIs',
+        texto: 'Crio APIs REST com ASP.NET Core no dia a dia.',
+        ferramentas: ['ASP.NET Core'],
+      },
+      {
+        titulo: 'Banco de dados',
+        texto: 'Já criei tabelas, procedures e consultas em SQL Server.',
+        ferramentas: ['SQL Server'],
+      },
+      {
+        titulo: 'Acesso a dados',
+        texto:
+          'Uso Entity Framework Core e Dapper todos os dias para criar e manter consultas e melhorar o desempenho delas.',
+        ferramentas: ['Entity Framework Core', 'Dapper'],
+      },
+      {
+        titulo: 'Full stack',
+        texto:
+          'Desenvolvi um sistema de gestão de logística com Angular 17+, Java, MySQL e Docker.',
+        ferramentas: ['Angular 17+', 'Java', 'MySQL', 'Docker'],
+      },
+      {
+        titulo: 'Mobile',
+        texto:
+          'Crio funcionalidades em Flutter no dia a dia, para um aplicativo de saúde usado por médicos e pacientes.',
+        ferramentas: ['Flutter'],
+      },
+      {
+        titulo: 'Nuvem',
+        texto: 'Trabalho com Azure App Service e Functions e criei CI/CD com testes unitários.',
+        ferramentas: ['Azure App Service', 'Functions'],
+      },
     ],
   },
   tecnologias: {
@@ -59,5 +88,5 @@ export const perfil = {
   },
 } as const
 
-export type Competencia = (typeof perfil.competencias.frases)[number]
+export type Competencia = (typeof perfil.competencias.cards)[number]
 export type Tecnologia = (typeof perfil.tecnologias.nomes)[number]

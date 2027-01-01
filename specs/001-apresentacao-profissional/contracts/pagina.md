@@ -14,10 +14,12 @@ A página responde em `/`, é pública e não pede cadastro.
 | 1 | Topo | Um único título de nível 1, com o nome. A atuação vem logo depois | RF-001, RF-002 |
 | 2 | Links de contato | LinkedIn e GitHub, nessa ordem, com o nome do canal em texto visível | RF-008 a RF-010 |
 | 3 | Botão de pausa | Só existe quando há movimento. Mostra só o símbolo, com nome em português | RF-025 |
-| 4 | Competências | Título de nível 2 e lista com 5 itens | RF-003, RF-006 |
+| 4 | Competências | Título de nível 2 e lista com 6 itens, cada um com título de nível 3 e um texto | RF-003, RF-006 |
 | 5 | Tecnologias | Título de nível 2 e lista com 12 itens, que não são clicáveis | RF-004, RF-005 |
 
-O topo também tem ícones e um indicador de rolagem. Eles são decorativos e não fazem parte da estrutura
+O [contrato da seção Competências](../../002-reformular-competencias/contracts/secao.md) detalha o item 4.
+
+O topo também tem ícones e um indicador de rolagem, e cada card de competência, uma ilustração. Eles são decorativos e não fazem parte da estrutura
 lida por leitores de tela (RF-024, RF-029).
 
 ## Ícones do topo
@@ -43,19 +45,20 @@ lida por leitores de tela (RF-024, RF-029).
 - O nome do botão informa a próxima ação: "Pausar animação" ou "Retomar animação".
 - O foco é sempre visível.
 - O nome acessível de cada link contém o texto visível e identifica Diego.
-- Ícones e fundos são decorativos e ignorados pelo leitor de tela.
+- Ícones, ilustrações e fundos são decorativos e ignorados pelo leitor de tela.
 - Os links abrem na mesma aba.
 
 ## Movimento e JavaScript
 
 - Os ícones do topo entram uma vez, flutuam sem parar e, com mouse no computador, reagem a ele. Nome,
   atuação e links não se movem.
-- Competências e Tecnologias têm animação de entrada, uma vez.
+- Tecnologias tem animação de entrada, uma vez.
+- Em Competências, cards e ilustrações se montam conforme a rolagem e voltam pelo mesmo caminho. Sem rolagem, nada se move.
 - Depois da pausa, nada se move no topo até a pessoa retomar, mesmo que ela ligue e desligue o movimento
   reduzido (CS-010).
 - Com movimento reduzido no sistema, nada se move e o botão de pausa não aparece (CS-009).
-- Sem JavaScript, todo o conteúdo e os dois links aparecem e funcionam. Os ícones e o indicador ficam
-  parados, e o botão de pausa não aparece.
+- Sem JavaScript, todo o conteúdo e os dois links aparecem e funcionam. Os ícones, o indicador e as
+  ilustrações ficam parados, e o botão de pausa não aparece.
 
 ## Tela
 
@@ -66,6 +69,7 @@ lida por leitores de tela (RF-024, RF-029).
 - Texto dos botões com contraste mínimo de 4,5:1 em todos os estados (RF-030).
 - Nome, atuação, os dois links, o botão de pausa e o indicador visíveis sem rolar em 360 x 640px
   (CS-002, RF-025, RF-029).
-- Os cinco cartões de competências preenchem linhas inteiras em qualquer largura, sem espaço vazio ao lado (RF-003).
-- No máximo 100 palavras visíveis (CS-001).
+- Os seis cards de competências preenchem linhas inteiras em qualquer largura, sem espaço vazio ao lado (RF-003).
+- Topo e Tecnologias têm fundo escuro, e Competências, branco, com passagens de cor graduais e sem texto sobre elas.
+- No máximo 140 palavras visíveis, sem contar as ilustrações (CS-001).
 - Nada cortado ou sobreposto com o texto em 200%.

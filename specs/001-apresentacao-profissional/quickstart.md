@@ -1,7 +1,8 @@
 # Guia de Conferência
 
 Como verificar se a página atende à [spec](./spec.md). Os comandos já existem. Os itens
-sobre o topo animado valem depois da Etapa 7 do [plano](./plan.md#etapas).
+sobre o topo animado valem depois da Etapa 7 do [plano](./plan.md#etapas). A seção Competências tem também o seu
+[guia próprio](../002-reformular-competencias/quickstart.md).
 
 ## Antes de começar
 
@@ -16,7 +17,7 @@ sobre o topo animado valem depois da Etapa 7 do [plano](./plan.md#etapas).
 | `npm run dev` | Abre a página em `http://localhost:3000` para ver mudanças |
 | `npm run lint` | Nenhum erro |
 | `npm run build` | Termina sem erro e cria a pasta `out` |
-| `npm test` | Os testes existentes passam sobre a pasta `out`, inclusive o limite de 100 palavras, o topo sem rolar em 360 x 640px, os ícones sem cobrir nada e a pausa. Rode depois do build |
+| `npm test` | Os testes existentes passam sobre a pasta `out`, inclusive o limite de 140 palavras, o movimento de Competências, o topo sem rolar em 360 x 640px, os ícones sem cobrir nada e a pausa. Rode depois do build |
 
 ## Conferência manual, antes de publicar
 
@@ -27,13 +28,13 @@ sobre o topo animado valem depois da Etapa 7 do [plano](./plan.md#etapas).
 4. **Texto em 200%**: aumente o zoom do navegador para 200%. Nada fica cortado ou
    sobreposto, inclusive pelos ícones do topo.
 5. **Leitor de tela**: com o Narrador do Windows, os links são lidos como "LinkedIn de Diego Soares" e
-   "GitHub de Diego Soares", e o botão, como "Pausar animação" ou "Retomar animação". Os ícones do topo não
-   são lidos.
+   "GitHub de Diego Soares", e o botão, como "Pausar animação" ou "Retomar animação". Os ícones do topo e as
+   ilustrações de Competências não são lidos.
 6. **Movimento reduzido**: no Windows, desligue "Efeitos de animação" em Configurações >
    Acessibilidade > Efeitos visuais e recarregue. Nada se move, e o botão de
    pausa não aparece.
 7. **Sem JavaScript**: desative o JavaScript nas ferramentas do Chrome e recarregue. Todo o conteúdo
-   aparece, os ícones ficam parados e o botão de pausa não aparece.
+   aparece, os ícones e as ilustrações ficam parados e o botão de pausa não aparece.
 8. **Lighthouse**: sirva a pasta com `npx serve out`, abra uma janela anônima e rode a análise de
    desempenho para celular 3 vezes. A nota do meio é 90 ou mais. Se não for, siga os
    [passos de simplificação](./plan.md#se-a-nota-ficar-abaixo-de-90).
@@ -50,7 +51,7 @@ sobre o topo animado valem depois da Etapa 7 do [plano](./plan.md#etapas).
 13. **Movimento no computador**: recarregue a página. Os ícones entram de forma suave, flutuam levemente e reagem
     pouco ao mouse. Nome, atuação e links já aparecem desde o início e não saem do lugar.
 
-A aprovação dos textos é pedida depois, na T036 de [tasks.md](./tasks.md).
+A aprovação dos textos que faltam é pedida no fim do projeto, antes de publicar.
 
 ## Se for preciso remover um símbolo
 

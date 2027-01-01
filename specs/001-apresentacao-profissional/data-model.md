@@ -12,7 +12,7 @@ fim, os ícones do topo, que ficam no código do bloco.
 | Nome | Obrigatório, RF-001 | Diego Soares |
 | Atuação | Obrigatório, RF-002 | Desenvolvedor de Software Full Stack, com foco em back-end .NET |
 | Canais de contato | Exatamente 2 | Ver abaixo |
-| Competências | Exatamente 5 | Ver abaixo |
+| Competências | Exatamente 6 | Ver abaixo |
 | Tecnologias e práticas | Exatamente 12, sem repetição | Ver abaixo |
 
 ## Canal de contato
@@ -26,17 +26,13 @@ Tem nome visível, endereço completo com `https` e nome acessível.
 
 ## Competência profissional
 
-Campo **Frase**: obrigatório, uma frase de até 20 palavras (RF-006), igual à do RF-003:
+Cada um dos seis cards tem título, texto de uma frase com até 20 palavras (RF-006) e as ferramentas em destaque. As regras
+e as ferramentas estão no [modelo da feature 002](../002-reformular-competencias/data-model.md#card-de-competência), e os
+textos, só no [RF-002 dela](../002-reformular-competencias/spec.md#requisitos-funcionais), para não haver duas versões. Diego aprovou esses textos em
+2027-01-01. Eles substituem as cinco frases aprovadas antes, no mesmo dia.
 
-- Desenvolver APIs REST com ASP.NET Core.
-- Modelar dados com Entity Framework Core e criar consultas com Dapper.
-- Criar tabelas, consultas e procedures em SQL Server.
-- Criar telas com Angular e Next.js e aplicativos com Flutter, integrados a APIs.
-- Trabalhar com Azure App Service e Functions e criar pipelines de CI/CD com testes unitários.
-
-Diego confirmou que todas são verdadeiras e aprovou os textos em 2027-01-01.
-
-Os ícones não ficam neste arquivo, porque são visuais. Ver [Ícones](./plan.md#ícones).
+As ilustrações não ficam neste arquivo, porque são visuais. Ver
+[Ilustração](../002-reformular-competencias/data-model.md#ilustração).
 
 ## Tecnologia ou prática profissional
 
@@ -46,7 +42,7 @@ Core, Dapper, SQL Server, JavaScript/TypeScript, Angular, Spec-Driven Developmen
 ## Botão de pausa
 
 Dois nomes lidos pelo leitor de tela, guardados em `perfil.ts` por serem textos da página. Não aparecem
-escritos na tela e não entram na conta das 100 palavras.
+escritos na tela e não entram na conta das 140 palavras.
 
 | Campo | Conteúdo |
 |-------|----------|

@@ -1,60 +1,72 @@
-import {
-  CloudUpload,
-  Database,
-  MonitorSmartphone,
-  TableProperties,
-  Webhook,
-  type LucideIcon,
-} from 'lucide-react'
+import { ilustracoes } from '@/blocos/ilustracoes'
+import { CardQueSeMonta } from '@/blocos/montagem'
 import type { Competencia } from '@/conteudo/perfil'
 
 type Props = {
   titulo: string
-  frases: readonly Competencia[]
+  cards: readonly Competencia[]
 }
 
-// O TypeScript acusa erro se uma frase mudar e ficar sem ícone.
-const icones: Record<Competencia, LucideIcon> = {
-  'Desenvolver APIs REST com ASP.NET Core.': Webhook,
-  'Modelar dados com Entity Framework Core e criar consultas com Dapper.': TableProperties,
-  'Criar tabelas, consultas e procedures em SQL Server.': Database,
-  'Criar telas com Angular e Next.js e aplicativos com Flutter, integrados a APIs.': MonitorSmartphone,
-  'Trabalhar com Azure App Service e Functions e criar pipelines de CI/CD com testes unitários.':
-    CloudUpload,
-}
-
-export function Competencias({ titulo, frases }: Props) {
+export function Competencias({ titulo, cards }: Props) {
   return (
-    <section
-      aria-labelledby="competencias"
-      className="mx-auto max-w-[76rem] px-4 pt-18 md:px-8 md:pt-24"
-    >
-      <h2
-        id="competencias"
-        className="text-[clamp(1.7rem,3.4vw,2.6rem)] leading-[1.1] font-semibold tracking-[-.03em] text-balance hyphens-auto wrap-anywhere font-stretch-[112%]"
-      >
-        {titulo}
-      </h2>
-      {/* Cinco cartões sem sobra: 2 + 2 + 1 na largura toda em telas médias, e 3 + 2 nas grandes. */}
-      <ul role="list" className="mt-7 grid gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-6">
-        {frases.map((frase) => {
-          const Icone = icones[frase]
-          return (
-            <li
-              key={frase}
-              className="flex flex-col gap-7 rounded-md bg-cartao p-6 md:min-h-80 md:justify-between md:p-9 md:max-lg:last:col-span-2 md:max-lg:last:min-h-0 md:max-lg:last:flex-row md:max-lg:last:items-center md:max-lg:last:justify-start lg:col-span-2 lg:nth-[n+4]:col-span-3"
-            >
-              <Icone
-                strokeWidth={1.5}
-                className="-ml-2 size-24 shrink-0 text-traco *:[vector-effect:non-scaling-stroke] md:size-36"
-              />
-              <p className="max-w-[26ch] text-pretty wrap-anywhere text-[clamp(1.2rem,1.8vw,1.5rem)] leading-[1.3] font-medium">
-                {frase}
-              </p>
-            </li>
-          )
-        })}
-      </ul>
+    <section aria-labelledby="competencias" className="bg-papel text-texto">
+      <div aria-hidden="true" data-passagem className="passagem" />
+      <div className="mx-auto max-w-[76rem] px-[16px] py-12 md:px-[32px] md:py-16">
+        <h2
+          id="competencias"
+          className="text-[clamp(1.7rem,3.4vw,2.6rem)] leading-[1.1] font-semibold tracking-[-.03em] text-balance text-tinta hyphens-auto wrap-anywhere font-stretch-[112%]"
+        >
+          {titulo}
+        </h2>
+        {/* Seis cards fecham linhas inteiras com 1, 2 e 3 colunas. */}
+        <ul role="list" className="mt-7 grid gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+          {cards.map((card, ordem) => {
+            const ilustracao = ilustracoes[card.titulo]
+            return (
+              <CardQueSeMonta key={card.titulo} ordem={ordem} className={`h-full overflow-hidden rounded-md ${ilustracao.cor}`}>
+                {/* Corta o que passar da área, para nenhuma peça cobrir o texto. */}
+                <div
+                  aria-hidden="true"
+                  data-ilustracao
+                  className="@container relative aspect-[16/10] overflow-hidden select-none"
+                >
+                  {ilustracao.desenho}
+                </div>
+                <Texto {...card} />
+              </CardQueSeMonta>
+            )
+          })}
+        </ul>
+      </div>
+      <div aria-hidden="true" data-passagem className="passagem passagem-saida" />
     </section>
   )
+}
+
+function Texto({ titulo, texto, ferramentas }: Competencia) {
+  return (
+    // Espaço em pixels: com o texto ampliado, a largura fica para as palavras.
+    <div className="p-[24px] md:p-[28px]">
+      <h3 className="text-[1.5rem] leading-[1.2] font-semibold tracking-[-.02em] text-tinta wrap-anywhere font-stretch-[108%]">
+        {titulo}
+      </h3>
+      <p className="mt-2 text-pretty wrap-anywhere">
+        {separar(texto, ferramentas).map((trecho, i) =>
+          i % 2 === 1 ? (
+            <strong key={trecho} className="font-semibold text-tinta">
+              {trecho}
+            </strong>
+          ) : (
+            trecho
+          ),
+        )}
+      </p>
+    </div>
+  )
+}
+
+/** Divide o texto nas ferramentas. Elas ficam nas posições ímpares. */
+function separar(texto: string, ferramentas: readonly string[]) {
+  const nomes = ferramentas.map((nome) => nome.replace(/[.+]/g, '\\$&'))
+  return texto.split(new RegExp(`(${nomes.join('|')})`))
 }

@@ -1,6 +1,6 @@
 # Pesquisa: Apresentação Profissional Inicial
 
-**Data**: 2026-12-31 | **Atualizada em**: 2027-01-01 (seções 6, 7, 10, 11 e 12) | **Plano**: [plan.md](./plan.md)
+**Data**: 2026-12-31 | **Atualizada em**: 2027-01-01 (seções 6, 7, 10, 11 e 12, e a 6 e a 7 de novo com a feature 002) | **Plano**: [plan.md](./plan.md)
 
 As versões vêm do registro do npm e da documentação oficial, consultados em 2026-12-31.
 
@@ -80,8 +80,8 @@ se a fonte derrubar a nota do Lighthouse.
 **Decisão**: usar `lucide-react` 1.98.0, importando só os ícones usados.
 
 **Motivo**: escolha de Diego. Aceita o React 19, inclui no site só os ícones importados e já os
-esconde do leitor de tela. Os dez ícones dos cartões e das etiquetas foram conferidos no pacote
-publicado. O topo usa também `Pause`, `Play` e `ChevronDown`, só nos controles.
+esconde do leitor de tela. Os ícones das etiquetas foram conferidos no pacote publicado. Os dos cartões de
+competências saíram na feature 002, que usa ilustrações. O topo usa também `Pause`, `Play` e `ChevronDown`, só nos controles.
 
 **Limites**: os logos de marcas foram removidos na versão 1, e os do GitHub e do LinkedIn não estão no
 pacote. O componente base é marcado como de cliente, conforme o código publicado.
@@ -94,8 +94,9 @@ pacote. O componente base é marcado como de cliente, conforme o código publica
 
 ## 7. Animação
 
-**Decisão**: manter o `motion` 15.1.0. Nos blocos de Competências e Tecnologias, `whileInView` só na
-posição. No topo, CSS para a flutuação e Motion para a entrada e a reação ao mouse.
+**Decisão**: manter o `motion` 15.1.0. O `whileInView` fica só em Tecnologias, e só na posição. Competências acompanha a
+rolagem, com `useScroll` e `useTransform`, conforme a
+[pesquisa da feature 002](../002-reformular-competencias/research.md#1-efeito-de-rolagem). No topo, CSS para a flutuação e Motion para a entrada e a reação ao mouse.
 
 **Motivo**: escolha de Diego. Aceita o React 19 e desliga animações de posição quando o sistema pede
 menos movimento. A documentação diz que o estado inicial vai para o HTML gerado. Por isso, a

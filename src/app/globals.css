@@ -10,6 +10,16 @@
   --color-foco: #ffd166;
   --color-linkedin: #0a66c2;
   --color-github: #232925;
+
+  /* Seção clara. As cores acima são do tema escuro e não servem para texto no branco. */
+  --color-papel: #ffffff;
+  --color-tinta: #10151f;
+  --color-texto: #4a5568;
+  --color-neutro: #eef1f6;
+  --color-azul: #dce8f5;
+  --color-lilas: #e7e3f6;
+  --color-verde: #e0eee6;
+
   --font-sans: var(--fonte-archivo), system-ui, sans-serif;
 }
 
@@ -87,6 +97,8 @@
   grid-area: controles;
   place-self: center;
   pointer-events: none;
+  /* A seta se move. Como âncora, faria a página voltar alguns pixels fora do lugar ao ser recarregada. */
+  overflow-anchor: none;
 }
 
 /* O 3D fica só no bloco. O símbolo aparece como foi baixado. */
@@ -164,6 +176,32 @@
   70% {
     transform: translate(-3px, 6px);
   }
+}
+
+/* Passagens de cor da seção clara. Os tons azulados do meio evitam que o degradê fique cinza. */
+.passagem {
+  height: clamp(96px, 17vw, 220px);
+  background: linear-gradient(
+    to bottom in oklab,
+    var(--color-fundo),
+    #1c2a42 18%,
+    #3f5f8c 42%,
+    #8fb0d6 66%,
+    #d9e6f4 86%,
+    var(--color-papel)
+  );
+}
+
+.passagem-saida {
+  background: linear-gradient(
+    to bottom in oklab,
+    var(--color-papel),
+    #d9e6f4 14%,
+    #8fb0d6 34%,
+    #3f5f8c 58%,
+    #1c2a42 82%,
+    var(--color-fundo)
+  );
 }
 
 /* Com movimento reduzido, tudo já aparece no lugar final. */

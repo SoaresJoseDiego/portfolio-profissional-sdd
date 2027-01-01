@@ -13,7 +13,8 @@
 Diego Soares ainda não possui um portfólio profissional. Ele quer aumentar sua visibilidade,
 ser encontrado por recrutadores da área de tecnologia e gerar oportunidades profissionais.
 
-Em até 30 segundos, o recrutador DEVE conseguir compreender:
+Em até 30 segundos, lendo só o essencial (topo, títulos dos cards e ferramentas em destaque), o recrutador DEVE conseguir
+compreender:
 
 - quem Diego é profissionalmente;
 - qual é sua área de atuação;
@@ -55,6 +56,8 @@ Em até 30 segundos, o recrutador DEVE conseguir compreender:
   no azul oficial da marca, e GitHub é o secundário, na cor padrão da marca (RF-030).
 - Pedido de Diego: as competências passam a ser cinco, com textos novos (RF-003), e a descrição para a busca
   também muda (RF-013). Ele confirmou que todas são verdadeiras e aprovou esses textos.
+- Pedido de Diego: a seção Competências passa a ter seis cards, com textos novos, fundo branco, ilustrações e movimento
+  que acompanha a rolagem. Os detalhes estão na [feature 002](../002-reformular-competencias/spec.md), e esta spec foi atualizada para combinar com ela.
 
 ## Cenários de Usuário e Testes *(obrigatório)*
 
@@ -66,7 +69,7 @@ e o que ele domina, para decidir se o perfil atende à vaga que procuro preenche
 **Motivo da prioridade**: é o objetivo central da página. Sem isso, o contato e a descoberta não
 geram valor.
 
-**Teste independente**: contar o texto visível da página, que tem no máximo 100 palavras, e abrir a
+**Teste independente**: contar o texto visível da página, que tem no máximo 140 palavras, e abrir a
 página em 360 x 640px para confirmar que nome, atuação e os links do LinkedIn e do GitHub aparecem
 sem rolar.
 
@@ -77,7 +80,7 @@ sem rolar.
    links do LinkedIn e do GitHub estão visíveis sem rolar a página, inclusive em uma tela de
    360 x 640px.
 2. **Dado** que o recrutador está na página, **quando** consulta as competências, **então** encontra
-   as cinco competências do RF-003, todas aprovadas por Diego.
+   os seis cards do RF-003, todos aprovados por Diego.
 3. **Dado** que o recrutador está na página, **quando** consulta as tecnologias e práticas,
    **então** encontra todas as listadas no RF-004.
 4. **Dado** que o recrutador lê as tecnologias e práticas, **quando** vê o título "Tecnologias e
@@ -166,20 +169,16 @@ inspeção de um mecanismo de busca.
 - **RF-001**: A página DEVE exibir o nome "Diego Soares" como a informação de maior destaque.
 - **RF-002**: A página DEVE exibir a atuação "Desenvolvedor de Software Full Stack, com foco em
   back-end .NET" junto ao nome.
-- **RF-003**: A página DEVE apresentar estas cinco competências profissionais, sem que um cartão pareça sobrar
-  em nenhum tamanho de tela:
-  1. Desenvolver APIs REST com ASP.NET Core.
-  2. Modelar dados com Entity Framework Core e criar consultas com Dapper.
-  3. Criar tabelas, consultas e procedures em SQL Server.
-  4. Criar telas com Angular e Next.js e aplicativos com Flutter, integrados a APIs.
-  5. Trabalhar com Azure App Service e Functions e criar pipelines de CI/CD com testes unitários.
+- **RF-003**: A página DEVE apresentar seis cards de competências profissionais, sem que um pareça sobrar em nenhum
+  tamanho de tela: APIs, Banco de dados, Acesso a dados, Full stack, Mobile e Nuvem. Os textos estão só no
+  [RF-002 da feature 002](../002-reformular-competencias/spec.md#requisitos-funcionais), que também define o visual e o movimento da seção.
 - **RF-004**: A página DEVE mencionar estas tecnologias e práticas profissionais: C#/.NET, ASP.NET,
   Azure, Flutter, React, Next.js, Entity Framework Core, Dapper, SQL Server, JavaScript/TypeScript,
   Angular e Spec-Driven Development (SDD).
 - **RF-005**: A página DEVE apresentar os itens do RF-004 sob o título "Tecnologias e práticas que aplico"
   e NÃO DEVE incluir outros só por terem sido usados na construção do site. Os ícones do topo (RF-018)
   são decorativos e não substituem essa lista.
-- **RF-006**: Cada competência DEVE ser descrita em no máximo uma frase de até 20 palavras.
+- **RF-006**: Cada competência DEVE ter um título e uma única frase de até 20 palavras, em primeira pessoa.
 - **RF-007**: O conteúdo da página DEVE ser oferecido em português do Brasil.
 
 **Topo animado**
@@ -256,7 +255,7 @@ inspeção de um mecanismo de busca.
 ### Entidades Principais
 
 - **Perfil profissional**: nome e atuação de Diego.
-- **Competência profissional**: uma frase curta. São as cinco do RF-003.
+- **Competência profissional**: título e texto breve. São as seis do RF-003.
 - **Tecnologia ou prática profissional**: nome de uma tecnologia ou prática de desenvolvimento que
   Diego aplica.
 - **Canal de contato**: nome do canal e endereço público do perfil.
@@ -265,8 +264,9 @@ inspeção de um mecanismo de busca.
 
 ### Resultados Mensuráveis
 
-- **CS-001**: O texto visível da página tem no máximo 100 palavras, o que permite ler tudo em cerca
-  de 30 segundos.
+- **CS-001**: O texto visível da página tem no máximo 140 palavras, o que permite ler tudo em cerca
+  de 42 segundos. O essencial, formado pelo topo, pelos títulos dos cards e pelas ferramentas em destaque, tem no máximo
+  60 palavras, lidas em menos de 20 segundos. Os textos decorativos das ilustrações não contam.
 - **CS-002**: Nome, atuação e os links do LinkedIn e do GitHub aparecem sem rolar a página, em
   360 x 640px.
 - **CS-003**: 100% dos links de contato levam ao perfil correto.
@@ -318,6 +318,6 @@ inspeção de um mecanismo de busca.
 - GitHub e LinkedIn são os únicos canais de contato. E-mail e telefone não serão exibidos.
 - Os dois perfis são públicos e mantidos por Diego.
 - Estar indexável não garante posição nem prazo de aparição nos resultados de busca.
-- No CS-001, palavra é cada trecho separado por espaço, e 30 segundos supõem uma leitura de cerca de
-  200 palavras por minuto.
+- No CS-001, palavra é cada trecho separado por espaço, e os tempos supõem uma leitura de cerca de 200 palavras por
+  minuto.
 - As tecnologias de construção estão no [plano](./plan.md). Falta Diego escolher a hospedagem.

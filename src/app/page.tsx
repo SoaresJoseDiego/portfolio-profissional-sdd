@@ -13,9 +13,7 @@ export default function Pagina() {
         canais={perfil.canais}
         botaoDePausa={perfil.botaoDePausa}
       />
-      <Entrada>
-        <Competencias titulo={perfil.competencias.titulo} frases={perfil.competencias.frases} />
-      </Entrada>
+      <Competencias titulo={perfil.competencias.titulo} cards={perfil.competencias.cards} />
       <Entrada>
         <Tecnologias titulo={perfil.tecnologias.titulo} nomes={perfil.tecnologias.nomes} />
       </Entrada>
