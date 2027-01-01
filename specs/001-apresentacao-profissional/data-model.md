@@ -13,7 +13,7 @@ fim, os ícones do topo, que ficam no código do bloco.
 | Atuação | Obrigatório, RF-002 | Desenvolvedor de Software Full Stack, com foco em back-end .NET |
 | Canais de contato | Exatamente 2 | Ver abaixo |
 | Competências | Exatamente 6 | Ver abaixo |
-| Tecnologias e práticas | Exatamente 12, sem repetição | Ver abaixo |
+| Tecnologias e práticas | Exatamente 10, sem repetição | Ver abaixo |
 
 ## Canal de contato
 
@@ -36,13 +36,16 @@ As ilustrações não ficam neste arquivo, porque são visuais. Ver
 
 ## Tecnologia ou prática profissional
 
-Campo **Nome**: obrigatório, na ordem do RF-004: C#/.NET, ASP.NET, Azure, Flutter, React, Next.js, Entity Framework
-Core, Dapper, SQL Server, JavaScript/TypeScript, Angular, Spec-Driven Development (SDD).
+Cada um dos dez itens tem nome e frase de uso, na ordem do RF-004. As regras estão no
+[modelo da feature 003](../003-tecnologias-aplicadas/data-model.md#tecnologia-aplicada), e os textos, só no
+[RF-003 dela](../003-tecnologias-aplicadas/spec.md#requisitos-funcionais), para não haver duas versões. Diego aprovou as frases em 2027-01-01.
+
+As ilustrações não ficam neste arquivo, porque são visuais. Ver [Ilustração](../003-tecnologias-aplicadas/data-model.md#ilustração).
 
 ## Botão de pausa
 
 Dois nomes lidos pelo leitor de tela, guardados em `perfil.ts` por serem textos da página. Não aparecem
-escritos na tela e não entram na conta das 140 palavras.
+escritos na tela e não entram na conta das 230 palavras.
 
 | Campo | Conteúdo |
 |-------|----------|

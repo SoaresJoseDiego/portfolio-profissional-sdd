@@ -2,6 +2,10 @@
 
 **Branch**: `feature/competencias` | **Data**: 2027-01-01 | **Atualizado em**: 2027-01-01, com as decisões de Diego | **Spec**: [spec.md](./spec.md)
 
+> **Nota de 2027-01-01**: a [feature 003](../003-tecnologias-aplicadas/plan.md) substituiu a lista de tecnologias por dez cards e mudou o
+> limite da página para 230 palavras. `entrada.tsx` saiu do projeto. Onde este documento diz que a lista não muda, vale só para
+> esta feature.
+
 ## Resumo
 
 A seção Competências passa a ter fundo branco e seis cards, cada um com uma ilustração, um título e o texto
@@ -45,7 +49,7 @@ A stack é a da feature 001, com as mesmas versões.
 
 **Meta de desempenho**: nota 90 ou mais no Lighthouse para celular
 
-**Limites**: WCAG 2.2 AA, largura mínima de 360px, 100 palavras na seção e 140 na página
+**Limites**: WCAG 2.2 AA, largura mínima de 360px, 100 palavras na seção e 230 na página, que eram 140 até a feature 003
 
 **Tamanho**: 1 seção, 6 cards, 6 ilustrações
 
@@ -71,7 +75,7 @@ Resultado igual antes da pesquisa e depois do desenho. Não há violações a ju
 |--------|---------------|-----------|
 | Direção B, escura, na página inteira (decisão de 2026-12-31) | Fundo branco em Competências | Vale o pedido novo: seções alternadas, com Tecnologias escura como hoje |
 | CS-001 conta todo texto visível, e o teste conta também o que está fora do leitor de tela | Texto das ilustrações fora do limite | A regra muda no RF-018, e o teste passa a descontar só as ilustrações |
-| A entrada de Competências acontece uma vez, sozinha | Acompanha a rolagem | `Entrada` sai de Competências e continua em Tecnologias. Os dois juntos moveriam o card duas vezes |
+| A entrada de Competências acontece uma vez, sozinha | Acompanha a rolagem | `Entrada` sai de Competências. Em Tecnologias, continuou até a feature 003. Os dois juntos moveriam o card duas vezes |
 | A pesquisa recusou CSS puro, para Diego praticar animação em React | Efeito de rolagem | Sem conflito: Diego escolheu o Motion |
 | Um ícone de linha por competência, aprovado em 2027-01-01 | Uma ilustração por card | Vale o pedido novo. Os cinco ícones deixam de ser importados nesse bloco |
 | O topo ocupa a tela inteira (RF-028) | Transição suave do escuro para o branco | Sem conflito se a transição começar depois do topo, como neste plano |
@@ -252,7 +256,7 @@ Todos continuam em `tests/pagina.spec.ts`. Os testes do topo não mudam.
 
 | Teste | O que muda ou entra |
 |-------|---------------------|
-| Conteúdo, com e sem JavaScript | Seis títulos de nível 3 e seis textos. Até 100 palavras na seção e 140 na página, descontando só as ilustrações. Cada ferramenta em destaque existe no texto. Nada transparente |
+| Conteúdo, com e sem JavaScript | Seis títulos de nível 3 e seis textos. Até 100 palavras na seção e 230 na página, descontando só as ilustrações. Cada ferramenta em destaque existe no texto. Nada transparente |
 | Linhas inteiras | 1 por linha em 360px, 2 em 768px e 3 em 1024 e 1280px |
 | Movimento na rolagem (novo) | Em pontos da rolagem, na descida e na subida: mesma posição no mesmo ponto, nada se move com a rolagem parada, texto sem corte e sem nada por cima, e card montado quando está inteiro na tela. Em celular, tablet, computador e em uma tela muito alta. Também nos dois lados do limite de 1024px, com a largura mudando com a página aberta, ao recarregar no meio da seção e ao saltar para o meio ou o fim da página |
 | Movimento reduzido | Ampliado: nenhum card ou peça fora da posição final, também se a preferência mudar com a página aberta |
@@ -291,11 +295,12 @@ tests/
 
 - `competencias.tsx` e `ilustracoes.tsx` são componentes de servidor. Só `montagem.tsx` é de cliente, e recebe o
   conteúdo pronto.
-- `montagem.tsx` não reaproveita `entrada.tsx`, que acontece uma vez, nem `cena.tsx`, que cuida do mouse e da pausa. O
+- `montagem.tsx` não reaproveita `entrada.tsx`, que acontecia uma vez e saiu na feature 003, nem `cena.tsx`, que cuida do mouse e da pausa. O
   modo de acompanhar a preferência de movimento é o mesmo do topo.
 - As ilustrações ficam separadas porque são grandes e só visuais. O `perfil.ts` continua só com textos sobre Diego.
 - O destaque das ferramentas segue a ideia que o topo já usa para dividir um texto em trechos.
-- `entrada.tsx`, `topo.tsx`, `cena.tsx` e `tecnologias.tsx` não mudam.
+- `entrada.tsx`, `topo.tsx`, `cena.tsx` e `tecnologias.tsx` não mudam nesta feature. A 003 apagou o primeiro, refez o
+  último e deu a `montagem.tsx` uma subida opcional, que Competências não usa.
 
 ## Riscos
 

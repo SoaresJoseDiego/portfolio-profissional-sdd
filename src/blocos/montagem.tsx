@@ -47,6 +47,8 @@ const Montagem = createContext<{ modo: Modo; avanco: MotionValue<number> } | nul
 type PropsDoCard = {
   /** Posição na lista, a partir de 0. */
   ordem: number
+  /** Quanto o card sobe, em pixels, no lugar da medida padrão. */
+  subida?: { simples: number; completo: number }
   className: string
   children: ReactNode
 }
@@ -55,7 +57,7 @@ type PropsDoCard = {
  * Item da lista com um card que se monta conforme a rolagem. O item fica parado e é medido. Só o conteúdo se move.
  * O HTML sai em `parado`, e assim tudo continua montado se o JavaScript falhar.
  */
-export function CardQueSeMonta({ ordem, className, children }: PropsDoCard) {
+export function CardQueSeMonta({ ordem, subida, className, children }: PropsDoCard) {
   const item = useRef<HTMLLIElement>(null)
   const modo = useSyncExternalStore<Modo>(acompanharTela, lerModo, () => 'parado')
 
@@ -70,7 +72,8 @@ export function CardQueSeMonta({ ordem, className, children }: PropsDoCard) {
     return scrollYLength.get() > 0 ? atual : 1
   })
 
-  const { card, atraso } = medidas[modo]
+  const { card: padrao, atraso } = medidas[modo]
+  const card = modo === 'parado' ? 0 : (subida?.[modo] ?? padrao)
   const inicio = (atraso * (ordem % colunasNoComputador)) / (colunasNoComputador - 1)
   const y = useTransform(() => card * (1 - trecho(avanco.get(), inicio, 1)))
 

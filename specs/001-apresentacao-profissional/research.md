@@ -80,8 +80,8 @@ se a fonte derrubar a nota do Lighthouse.
 **Decisão**: usar `lucide-react` 1.98.0, importando só os ícones usados.
 
 **Motivo**: escolha de Diego. Aceita o React 19, inclui no site só os ícones importados e já os
-esconde do leitor de tela. Os ícones das etiquetas foram conferidos no pacote publicado. Os dos cartões de
-competências saíram na feature 002, que usa ilustrações. O topo usa também `Pause`, `Play` e `ChevronDown`, só nos controles.
+esconde do leitor de tela. Os dos cartões de competências saíram na
+feature 002, e os das etiquetas de tecnologias, na 003: as duas seções usam ilustrações. Restam os do topo, `Pause`, `Play` e `ChevronDown`, só nos controles.
 
 **Limites**: os logos de marcas foram removidos na versão 1, e os do GitHub e do LinkedIn não estão no
 pacote. O componente base é marcado como de cliente, conforme o código publicado.
@@ -94,9 +94,10 @@ pacote. O componente base é marcado como de cliente, conforme o código publica
 
 ## 7. Animação
 
-**Decisão**: manter o `motion` 15.1.0. O `whileInView` fica só em Tecnologias, e só na posição. Competências acompanha a
+**Decisão**: manter o `motion` 15.1.0. O `whileInView` saiu do projeto na feature 003. Competências e Tecnologias acompanham a
 rolagem, com `useScroll` e `useTransform`, conforme a
-[pesquisa da feature 002](../002-reformular-competencias/research.md#1-efeito-de-rolagem). No topo, CSS para a flutuação e Motion para a entrada e a reação ao mouse.
+[pesquisa da feature 002](../002-reformular-competencias/research.md#1-efeito-de-rolagem) e a
+[da feature 003](../003-tecnologias-aplicadas/research.md#1-movimento). No topo, CSS para a flutuação e Motion para a entrada e a reação ao mouse.
 
 **Motivo**: escolha de Diego. Aceita o React 19 e desliga animações de posição quando o sistema pede
 menos movimento. A documentação diz que o estado inicial vai para o HTML gerado. Por isso, a
@@ -115,8 +116,7 @@ transparência não é animada: sem JavaScript, o conteúdo ficaria escondido.
 **Alternativas**:
 
 - Flutuação também com Motion: recusada, porque faria o JavaScript trabalhar sem parar.
-- `LazyMotion` com `domAnimation`: soma perto de 29 KB, pouco menos que os 33 KB do uso comum. A
-  documentação não confirma que aceita `whileInView`.
+- `LazyMotion` com `domAnimation`: soma perto de 29 KB, pouco menos que os 33 KB do uso comum.
 - `useAnimate` mínimo: só 3,3 KB, mas com código mais manual. É uma opção se Diego quiser manter a
   animação depois de a versão comum reprovar no Lighthouse.
 - CSS puro: não acrescenta JavaScript, mas não atende ao objetivo de praticar animação em React.

@@ -62,19 +62,47 @@ export const perfil = {
   },
   tecnologias: {
     titulo: 'Tecnologias e práticas que aplico',
-    nomes: [
-      'C#/.NET',
-      'ASP.NET',
-      'Azure',
-      'Flutter',
-      'React',
-      'Next.js',
-      'Entity Framework Core',
-      'Dapper',
-      'SQL Server',
-      'JavaScript/TypeScript',
-      'Angular',
-      'Spec-Driven Development (SDD)',
+    itens: [
+      {
+        nome: 'C#, .NET e ASP.NET',
+        frase: 'São a base das APIs que desenvolvo.',
+      },
+      {
+        nome: 'Entity Framework e Dapper',
+        frase: 'Fazem a conexão a dados no meu dia a dia.',
+      },
+      {
+        nome: 'SQL Server',
+        frase: 'É onde eu visualizo os dados no dia a dia.',
+      },
+      {
+        nome: 'Azure',
+        frase: 'Configuro pipelines de CI/CD, Functions, App Services e hospedagem.',
+      },
+      {
+        nome: 'Angular',
+        frase: 'Usei em um sistema de logística e em projetos particulares.',
+      },
+      {
+        nome: 'TypeScript',
+        frase: 'Crio telas robustas e seguras.',
+      },
+      {
+        nome: 'JavaScript',
+        frase: 'Também uso na criação de telas robustas e seguras.',
+      },
+      {
+        nome: 'Flutter',
+        frase: 'Uso em um aplicativo da área de saúde.',
+      },
+      {
+        nome: 'Next.js',
+        frase: 'Construo meus projetos particulares, inclusive esse.',
+      },
+      {
+        nome: 'Spec Kit (SDD)',
+        frase: 'Crio sistemas completos e escaláveis com IA.',
+      },
     ],
   },
   botaoDePausa: {
@@ -89,4 +117,4 @@ export const perfil = {
 } as const
 
 export type Competencia = (typeof perfil.competencias.cards)[number]
-export type Tecnologia = (typeof perfil.tecnologias.nomes)[number]
+export type Tecnologia = (typeof perfil.tecnologias.itens)[number]

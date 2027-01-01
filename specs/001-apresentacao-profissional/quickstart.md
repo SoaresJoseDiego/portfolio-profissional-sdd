@@ -1,8 +1,9 @@
 # Guia de Conferência
 
 Como verificar se a página atende à [spec](./spec.md). Os comandos já existem. Os itens
-sobre o topo animado valem depois da Etapa 7 do [plano](./plan.md#etapas). A seção Competências tem também o seu
-[guia próprio](../002-reformular-competencias/quickstart.md).
+sobre o topo animado valem depois da Etapa 7 do [plano](./plan.md#etapas). As seções Competências e
+Tecnologias têm também guias próprios: [o da 002](../002-reformular-competencias/quickstart.md) e
+[o da 003](../003-tecnologias-aplicadas/quickstart.md).
 
 ## Antes de começar
 
@@ -17,7 +18,7 @@ sobre o topo animado valem depois da Etapa 7 do [plano](./plan.md#etapas). A se�
 | `npm run dev` | Abre a página em `http://localhost:3000` para ver mudanças |
 | `npm run lint` | Nenhum erro |
 | `npm run build` | Termina sem erro e cria a pasta `out` |
-| `npm test` | Os testes existentes passam sobre a pasta `out`, inclusive o limite de 140 palavras, o movimento de Competências, o topo sem rolar em 360 x 640px, os ícones sem cobrir nada e a pausa. Rode depois do build |
+| `npm test` | Os testes existentes passam sobre a pasta `out`, inclusive o limite de 230 palavras, o movimento de Competências e de Tecnologias, o topo sem rolar em 360 x 640px, os ícones sem cobrir nada e a pausa. Rode depois do build |
 
 ## Conferência manual, antes de publicar
 
@@ -29,7 +30,7 @@ sobre o topo animado valem depois da Etapa 7 do [plano](./plan.md#etapas). A se�
    sobreposto, inclusive pelos ícones do topo.
 5. **Leitor de tela**: com o Narrador do Windows, os links são lidos como "LinkedIn de Diego Soares" e
    "GitHub de Diego Soares", e o botão, como "Pausar animação" ou "Retomar animação". Os ícones do topo e as
-   ilustrações de Competências não são lidos.
+   ilustrações de Competências e de Tecnologias não são lidos.
 6. **Movimento reduzido**: no Windows, desligue "Efeitos de animação" em Configurações >
    Acessibilidade > Efeitos visuais e recarregue. Nada se move, e o botão de
    pausa não aparece.

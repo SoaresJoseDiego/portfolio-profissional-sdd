@@ -6,6 +6,7 @@ const neutro = 'rgb(238, 241, 246)'
 // Os textos são repetidos aqui de propósito: se alguém mudar `perfil.ts` sem querer, o teste avisa.
 const nome = 'Diego Soares'
 const atuacao = 'Desenvolvedor de Software Full Stack, com foco em back-end .NET'
+const secaoCompetencias = 'Competências'
 const competencias = [
   {
     titulo: 'APIs',
@@ -46,19 +47,36 @@ const competencias = [
     cor: 'rgb(224, 238, 230)',
   },
 ]
+const secaoTecnologias = 'Tecnologias e práticas que aplico'
 const tecnologias = [
-  'C#/.NET',
-  'ASP.NET',
-  'Azure',
-  'Flutter',
-  'React',
-  'Next.js',
-  'Entity Framework Core',
-  'Dapper',
-  'SQL Server',
-  'JavaScript/TypeScript',
-  'Angular',
-  'Spec-Driven Development (SDD)',
+  { titulo: 'C#, .NET e ASP.NET', texto: 'São a base das APIs que desenvolvo.' },
+  { titulo: 'Entity Framework e Dapper', texto: 'Fazem a conexão a dados no meu dia a dia.' },
+  { titulo: 'SQL Server', texto: 'É onde eu visualizo os dados no dia a dia.' },
+  {
+    titulo: 'Azure',
+    texto: 'Configuro pipelines de CI/CD, Functions, App Services e hospedagem.',
+  },
+  { titulo: 'Angular', texto: 'Usei em um sistema de logística e em projetos particulares.' },
+  { titulo: 'TypeScript', texto: 'Crio telas robustas e seguras.' },
+  { titulo: 'JavaScript', texto: 'Também uso na criação de telas robustas e seguras.' },
+  { titulo: 'Flutter', texto: 'Uso em um aplicativo da área de saúde.' },
+  { titulo: 'Next.js', texto: 'Construo meus projetos particulares, inclusive esse.' },
+  { titulo: 'Spec Kit (SDD)', texto: 'Crio sistemas completos e escaláveis com IA.' },
+]
+/** Símbolos do topo em cada ilustração de Tecnologias. */
+const simbolosDe = (titulo: string) =>
+  ({ 'C#, .NET e ASP.NET': 2, 'Entity Framework e Dapper': 0 })[titulo] ?? 1
+
+/** Quanto o card sobe, em pixels. Em Tecnologias é mais, para se perceber que o card inteiro se move. */
+const subidas: Record<string, { completo: number; simples: number }> = {
+  [secaoCompetencias]: { completo: 48, simples: 20 },
+  [secaoTecnologias]: { completo: 120, simples: 56 },
+}
+
+/** Cards que se montam com a rolagem, por seção. */
+const secoesQueSeMontam = [
+  { secao: secaoCompetencias, titulos: competencias.map((card) => card.titulo) },
+  { secao: secaoTecnologias, titulos: tecnologias.map((item) => item.titulo) },
 ]
 const canais = [
   { nome: 'LinkedIn', endereco: 'https://www.linkedin.com/in/diegoj-soares' },
@@ -91,8 +109,8 @@ for (const javaScriptEnabled of [true, false]) {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText([nome])
       await expect(page.getByText(atuacao, { exact: true })).toBeVisible()
       await expect(page.getByRole('heading', { level: 2 })).toHaveText([
-        'Competências',
-        'Tecnologias e práticas que aplico',
+        secaoCompetencias,
+        secaoTecnologias,
       ])
       const secao = page.getByRole('region', { name: 'Competências' })
       const cards = secao.getByRole('listitem')
@@ -114,9 +132,23 @@ for (const javaScriptEnabled of [true, false]) {
         expect(Math.min(...pesos.slice(1))).toBeGreaterThan(pesos[0])
         for (const ferramenta of ferramentas) expect(texto).toContain(ferramenta)
       }
-      await expect(
-        page.getByRole('region', { name: 'Tecnologias e práticas que aplico' }).getByRole('listitem'),
-      ).toHaveText(tecnologias)
+
+      const secaoEscura = page.getByRole('region', { name: secaoTecnologias })
+      const itens = secaoEscura.getByRole('listitem')
+      await expect(itens).toHaveCount(10)
+      await expect(secaoEscura.getByRole('heading', { level: 3 })).toHaveText(
+        tecnologias.map((item) => item.titulo),
+      )
+      for (const [i, { titulo, texto }] of tecnologias.entries()) {
+        await expect(itens.nth(i).getByRole('heading')).toHaveText([titulo])
+        await expect(itens.nth(i).getByRole('paragraph')).toHaveText([texto])
+        await expect(itens.nth(i).locator('h3 + p')).toHaveCount(1)
+        // Uma só frase, curta e diferente de tudo o que está em Competências.
+        expect(texto).toMatch(/^[^.!?]+\.$/)
+        expect(texto.split(' ').length).toBeLessThanOrEqual(12)
+        for (const card of competencias) expect([card.titulo, card.texto]).not.toContain(texto)
+      }
+      await expect(secaoEscura).not.toContainText('React')
 
       await expect(page).toHaveTitle('Diego Soares: Desenvolvedor de Software Full Stack')
       await expect(page.locator('meta[name="description"]')).toHaveAttribute(
@@ -143,7 +175,8 @@ for (const javaScriptEnabled of [true, false]) {
         .locator('[data-ilustracao]')
         .evaluateAll((lista) => lista.forEach((e) => ((e as HTMLElement).style.display = 'none')))
       expect(contar(await secao.innerText())).toBeLessThanOrEqual(100)
-      expect(contar(await page.locator('body').innerText())).toBeLessThanOrEqual(140)
+      expect(contar(await secaoEscura.innerText())).toBeLessThanOrEqual(120)
+      expect(contar(await page.locator('body').innerText())).toBeLessThanOrEqual(230)
       const leituraRapida = [
         await page.locator('header').innerText(),
         ...competencias.flatMap((card) => [card.titulo, ...card.ferramentas]),
@@ -156,49 +189,77 @@ for (const javaScriptEnabled of [true, false]) {
         await page.setViewportSize(tela)
         await page.goto('/')
         await page.evaluate(() => document.fonts.ready)
-        await expect(page.locator('[data-ilustracao]')).toHaveCount(6)
+        const secao = page.getByRole('region', { name: secaoCompetencias })
+        await expect(secao.locator('[data-ilustracao]')).toHaveCount(6)
         for (const { titulo } of competencias) {
           await test.step(titulo, async () => {
-            const ilustracao = cardDe(page, titulo).locator('[data-ilustracao]')
-            await expect(ilustracao).toHaveAttribute('aria-hidden', 'true')
-            await expect(
-              ilustracao.locator('a, button, input, select, textarea, summary, [tabindex], [role]'),
-            ).toHaveCount(0)
-
-            const pecas = ilustracao.locator('[data-peca]')
-            expect(await pecas.count()).toBeGreaterThanOrEqual(3)
-            expect(await pecas.count()).toBeLessThanOrEqual(5)
-            await expect(ilustracao.locator('[data-peca][data-principal]')).toHaveCount(1)
-
-            // Com o card inteiro na tela, a ilustração está montada.
-            await ilustracao.evaluate((e) => e.closest('li')!.scrollIntoView({ block: 'center' }))
-            await page.waitForTimeout(200)
-            const textos = pecas.locator('xpath=descendant-or-self::*[text()[normalize-space()]]')
+            const { textos } = await conferirIlustracao(page, secaoCompetencias, titulo, 5)
             expect(await textos.count()).toBeGreaterThan(0)
-            const conferirTexto = async (texto: Locator) => {
-              const cor = await texto.evaluate((e) => getComputedStyle(e).color)
-              expect(contraste(cor, await texto.evaluate(fundoReal))).toBeGreaterThanOrEqual(4.5)
-              const medida = await texto.evaluate((e) => {
-                const trecho = document.createRange()
-                trecho.selectNodeContents(e)
-                const t = trecho.getBoundingClientRect()
-                const cabe = (caixa: DOMRect) =>
-                  t.left >= caixa.left && t.right <= caixa.right && t.top >= caixa.top && t.bottom <= caixa.bottom
-                return {
-                  linhas: t.height / parseFloat(getComputedStyle(e).fontSize),
-                  naPeca: cabe(e.closest('[data-peca]')!.getBoundingClientRect()),
-                  naIlustracao: cabe(e.closest('[data-ilustracao]')!.getBoundingClientRect()),
-                }
-              })
-              expect(medida.linhas).toBeLessThan(2)
-              expect(medida).toMatchObject({ naPeca: true, naIlustracao: true })
+          })
+        }
+      })
+
+      test(`ilustrações de Tecnologias em ${tela.width}px`, async ({ page }) => {
+        await page.setViewportSize(tela)
+        await page.goto('/')
+        await page.evaluate(() => document.fonts.ready)
+        const secao = page.getByRole('region', { name: secaoTecnologias })
+        await expect(secao.locator('[data-ilustracao]')).toHaveCount(10)
+        for (const { titulo } of tecnologias) {
+          await test.step(titulo, async () => {
+            const { ilustracao } = await conferirIlustracao(page, secaoTecnologias, titulo, 4)
+            const simbolos = ilustracao.locator('img[src^="/icones/"]')
+            await expect(simbolos).toHaveCount(simbolosDe(titulo))
+            for (const simbolo of await simbolos.all()) {
+              await expect(simbolo).toHaveAttribute('alt', '')
+              await expect
+                .poll(() => simbolo.evaluate((e) => (e as HTMLImageElement).naturalWidth))
+                .toBeGreaterThan(0)
             }
-            await Promise.all((await textos.all()).map(conferirTexto))
           })
         }
       })
     }
   })
+}
+
+/** Confere o que vale para toda ilustração e devolve os textos dela, para quem exige algum. */
+async function conferirIlustracao(page: Page, secao: string, titulo: string, maximoDePecas: number) {
+  const ilustracao = cardDe(page, secao, titulo).locator('[data-ilustracao]')
+  await expect(ilustracao).toHaveAttribute('aria-hidden', 'true')
+  await expect(
+    ilustracao.locator('a, button, input, select, textarea, summary, [tabindex], [role]'),
+  ).toHaveCount(0)
+
+  const pecas = ilustracao.locator('[data-peca]')
+  expect(await pecas.count()).toBeGreaterThanOrEqual(3)
+  expect(await pecas.count()).toBeLessThanOrEqual(maximoDePecas)
+  await expect(ilustracao.locator('[data-peca][data-principal]')).toHaveCount(1)
+
+  // Com o card inteiro na tela, a ilustração está montada.
+  await ilustracao.evaluate((e) => e.closest('li')!.scrollIntoView({ block: 'center' }))
+  await page.waitForTimeout(200)
+  const textos = pecas.locator('xpath=descendant-or-self::*[text()[normalize-space()]]')
+  const conferirTexto = async (texto: Locator) => {
+    const cor = await texto.evaluate((e) => getComputedStyle(e).color)
+    expect(contraste(cor, await texto.evaluate(fundoReal))).toBeGreaterThanOrEqual(4.5)
+    const medida = await texto.evaluate((e) => {
+      const trecho = document.createRange()
+      trecho.selectNodeContents(e)
+      const t = trecho.getBoundingClientRect()
+      const cabe = (caixa: DOMRect) =>
+        t.left >= caixa.left && t.right <= caixa.right && t.top >= caixa.top && t.bottom <= caixa.bottom
+      return {
+        linhas: t.height / parseFloat(getComputedStyle(e).fontSize),
+        naPeca: cabe(e.closest('[data-peca]')!.getBoundingClientRect()),
+        naIlustracao: cabe(e.closest('[data-ilustracao]')!.getBoundingClientRect()),
+      }
+    })
+    expect(medida.linhas).toBeLessThan(2)
+    expect(medida).toMatchObject({ naPeca: true, naIlustracao: true })
+  }
+  await Promise.all((await textos.all()).map(conferirTexto))
+  return { ilustracao, textos }
 }
 
 test('links', async ({ page }) => {
@@ -224,7 +285,7 @@ test('links', async ({ page }) => {
   await expect(pausar).toHaveCSS('outline-style', 'solid')
   await expect(pausar).toHaveCSS('outline-width', '3px')
 
-  // O botão de pausa é o último: nada em Competências recebe foco.
+  // O botão de pausa é o último: nada em Competências nem em Tecnologias recebe foco.
   await page.keyboard.press('Tab')
   expect(await page.evaluate(() => !!document.activeElement?.closest('main section'))).toBe(false)
   await expect(
@@ -232,7 +293,7 @@ test('links', async ({ page }) => {
   ).toHaveCount(0)
 })
 
-test('teclado atravessa Competências', async ({ page }) => {
+test('teclado atravessa a página', async ({ page }) => {
   await page.setViewportSize(computador)
   await page.goto('/')
   // Logo na abertura, o navegador pode ignorar a tecla.
@@ -259,36 +320,49 @@ test('teclado atravessa Competências', async ({ page }) => {
       anterior = await page.evaluate(() => scrollY)
     }
     expect(await secao.evaluate((e) => e.getBoundingClientRect().bottom <= innerHeight)).toBe(true)
+
+    // Continua por Tecnologias até o fim da página.
+    const noFim = () =>
+      page.evaluate(() => scrollY >= document.documentElement.scrollHeight - innerHeight - 1)
+    for (let i = 0; i < 6 && !(await noFim()); i++) {
+      await page.keyboard.press(tecla)
+      await expect.poll(() => page.evaluate((anterior) => scrollY > anterior, anterior)).toBe(true)
+      await esperarRolagemParar(page)
+      anterior = await page.evaluate(() => scrollY)
+    }
+    expect(await noFim()).toBe(true)
   }
 })
 
 for (const tela of telasDosCards) {
-  test(`Competências cabe em ${tela.width}px`, async ({ page }) => {
-    await page.setViewportSize(tela)
-    await page.goto('/')
-    await page.evaluate(() => document.fonts.ready)
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(tela.width)
+  for (const secao of [secaoCompetencias, secaoTecnologias]) {
+    test(`${secao} cabe em ${tela.width}px`, async ({ page }) => {
+      await page.setViewportSize(tela)
+      await page.goto('/')
+      await page.evaluate(() => document.fonts.ready)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(tela.width)
 
-    const cortados = await page
-      .getByRole('region', { name: 'Competências' })
-      .locator('h2, h3, p')
-      .evaluateAll((lista) =>
-        lista
-          .filter((e) => {
-            const texto = e.getBoundingClientRect()
-            const caixa = (e.closest('li > *') ?? e.parentElement!).getBoundingClientRect()
-            return (
-              e.scrollWidth > e.clientWidth ||
-              texto.left < caixa.left ||
-              texto.right > caixa.right ||
-              texto.top < caixa.top ||
-              texto.bottom > caixa.bottom
-            )
-          })
-          .map((e) => e.textContent),
-      )
-    expect(cortados).toEqual([])
-  })
+      const cortados = await page
+        .getByRole('region', { name: secao })
+        .locator('h2, h3, p')
+        .evaluateAll((lista) =>
+          lista
+            .filter((e) => {
+              const texto = e.getBoundingClientRect()
+              const caixa = (e.closest('li > *') ?? e.parentElement!).getBoundingClientRect()
+              return (
+                e.scrollWidth > e.clientWidth ||
+                texto.left < caixa.left ||
+                texto.right > caixa.right ||
+                texto.top < caixa.top ||
+                texto.bottom > caixa.bottom
+              )
+            })
+            .map((e) => e.textContent),
+        )
+      expect(cortados).toEqual([])
+    })
+  }
 }
 
 for (const tela of [celular, tablet, computador]) {
@@ -385,9 +459,29 @@ for (const tela of [celular, computador]) {
   })
 }
 
+/** Lê os cards de cada linha da lista. */
+function lerLinhas(page: Page, secao: string) {
+  const lista = page.getByRole('region', { name: secao }).getByRole('list')
+  return lista.evaluate((e) => {
+    const area = e.getBoundingClientRect()
+    // O item da lista fica parado. O card é o que está dentro dele, e pode estar deslocado pela rolagem.
+    const cartoes = [...e.children].map((item) => {
+      const { top, right } = item.getBoundingClientRect()
+      return { top, right, altura: Math.round(item.firstElementChild!.getBoundingClientRect().height) }
+    })
+    return [...new Set(cartoes.map((cartao) => cartao.top))].map((topo) => {
+      const linha = cartoes.filter((cartao) => cartao.top === topo)
+      return {
+        cartoes: linha.length,
+        alturas: new Set(linha.map((cartao) => cartao.altura)).size,
+        sobra: Math.round(area.right - Math.max(...linha.map((cartao) => cartao.right))),
+      }
+    })
+  })
+}
+
 test('cartões em linhas inteiras', async ({ page }) => {
   await page.goto('/')
-  const lista = page.getByRole('region', { name: 'Competências' }).getByRole('list')
   for (const [width, porLinha] of [
     [360, [1, 1, 1, 1, 1, 1]],
     [768, [2, 2, 2]],
@@ -395,23 +489,64 @@ test('cartões em linhas inteiras', async ({ page }) => {
     [1280, [3, 3]],
   ] as const) {
     await page.setViewportSize({ width, height: 800 })
-    const linhas = await lista.evaluate((e) => {
-      const area = e.getBoundingClientRect()
-      // O item da lista fica parado. O card é o que está dentro dele, e pode estar deslocado pela rolagem.
-      const cartoes = [...e.children].map((item) => {
-        const { top, right } = item.getBoundingClientRect()
-        return { top, right, altura: Math.round(item.firstElementChild!.getBoundingClientRect().height) }
-      })
-      return [...new Set(cartoes.map((cartao) => cartao.top))].map((topo) => {
-        const linha = cartoes.filter((cartao) => cartao.top === topo)
-        return {
-          cartoes: linha.length,
-          alturas: new Set(linha.map((cartao) => cartao.altura)).size,
-          sobra: Math.round(area.right - Math.max(...linha.map((cartao) => cartao.right))),
-        }
-      })
-    })
+    const linhas = await lerLinhas(page, secaoCompetencias)
     expect(linhas).toEqual(porLinha.map((cartoes) => ({ cartoes, alturas: 1, sobra: 0 })))
+  }
+})
+
+/** Cards por linha em Tecnologias, conforme a largura da tela. */
+const linhasDeTecnologias = [
+  [360, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+  [768, [1, 2, 2, 2, 2, 1]],
+  [1024, [2, 3, 3, 2]],
+  [1280, [2, 3, 3, 2]],
+] as const
+
+test('Tecnologias em linhas inteiras e com o mesmo peso', async ({ page }) => {
+  await page.goto('/')
+  const secao = page.getByRole('region', { name: secaoTecnologias })
+  for (const [width, porLinha] of linhasDeTecnologias) {
+    await page.setViewportSize({ width, height: 800 })
+    const linhas = await lerLinhas(page, secaoTecnologias)
+    expect(linhas).toEqual(porLinha.map((cartoes) => ({ cartoes, alturas: 1, sobra: 0 })))
+
+    const { colunas, vaos, cores } = await secao.getByRole('list').evaluate((e) => {
+      const espaco = parseFloat(getComputedStyle(e).columnGap)
+      const areas = [...e.children].map((item) => item.getBoundingClientRect())
+      const menor = Math.min(...areas.map((area) => area.width))
+      return {
+        // Quantas colunas cada item ocupa.
+        colunas: areas.map((area) => (area.width + espaco) / (menor + espaco)),
+        // Espaço entre um item e o anterior da mesma linha.
+        vaos: areas.flatMap((area, i) =>
+          i > 0 && areas[i - 1].top === area.top ? [area.left - areas[i - 1].right - espaco] : [],
+        ),
+        cores: [...new Set([...e.children].map((item) => getComputedStyle(item.firstElementChild!).backgroundColor))],
+      }
+    })
+    const largo = width >= 768 ? 2 : 1
+    for (const [i, ocupadas] of colunas.entries()) expect(ocupadas).toBeCloseTo(i % 9 === 0 ? largo : 1, 1)
+    for (const vao of vaos) expect(Math.abs(vao)).toBeLessThan(0.5)
+    expect(cores).toEqual(['rgb(25, 32, 45)'])
+
+    // Os nomes se distinguem das frases pelo tamanho e pelo peso, e não competem com o de Diego.
+    const letras = (alvo: Locator) =>
+      alvo.evaluateAll((lista) => {
+        const unicos = new Set(
+          lista.map((e) => {
+            const { fontSize, fontWeight } = getComputedStyle(e)
+            return `${parseFloat(fontSize)} ${fontWeight}`
+          }),
+        )
+        return [...unicos].map((letra) => letra.split(' ').map(Number))
+      })
+    const nomes = await letras(secao.getByRole('heading', { level: 3 }))
+    const frases = await letras(secao.getByRole('paragraph'))
+    const [[tamanhoDeDiego]] = await letras(page.getByRole('heading', { level: 1 }))
+    expect([nomes.length, frases.length]).toEqual([1, 1])
+    expect(nomes[0][0]).toBeGreaterThan(frases[0][0])
+    expect(nomes[0][1]).toBeGreaterThan(frases[0][1])
+    expect(nomes[0][0]).toBeLessThan(tamanhoDeDiego)
   }
 })
 
@@ -653,45 +788,69 @@ function deslocamentos(page: Page) {
 }
 
 for (const tela of [celular, tablet, computador]) {
+  test(`movimento reduzido em Tecnologias, ${tela.width}px`, async ({ page }) => {
+    await page.setViewportSize(tela)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await gravarDeslocamentos(page)
+    await page.goto('/')
+    for (const { titulo, texto } of tecnologias) {
+      for (const avanco of [0, 0.25, 0.5, 0.75, 1]) {
+        const card = await rolarAte(page, secaoTecnologias, titulo, avanco)
+        conferirMontado(card)
+        expect(card.problemas).toEqual([])
+      }
+      const card = cardDe(page, secaoTecnologias, titulo)
+      await expect(card.getByRole('heading', { name: titulo, exact: true })).toBeVisible()
+      await expect(card.getByText(texto, { exact: true })).toBeVisible()
+    }
+    expect(await deslocamentos(page)).toEqual([])
+
+    for (const { titulo } of tecnologias) {
+      await test.step(titulo, () => mudarPreferencia(page, secaoTecnologias, titulo))
+    }
+  })
+
   test(`movimento reduzido em Competências, ${tela.width}px`, async ({ page }) => {
     await page.setViewportSize(tela)
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await gravarDeslocamentos(page)
     await page.goto('/')
     for (const { titulo } of competencias) {
-      for (const avanco of [0, 0.25, 0.5, 0.75, 1]) conferirMontado(await rolarAte(page, titulo, avanco))
+      for (const avanco of [0, 0.25, 0.5, 0.75, 1]) conferirMontado(await rolarAte(page, secaoCompetencias, titulo, avanco))
     }
     expect(await deslocamentos(page)).toEqual([])
 
-    // Com a página aberta, no meio do movimento.
     for (const { titulo } of competencias) {
-      await test.step(titulo, async () => {
-        const altura = async () => (await lerCard(page, titulo)).y
-        await rolarAte(page, titulo, 0.5)
-        await page.emulateMedia({ reducedMotion: 'no-preference' })
-        await expect.poll(altura).toBeGreaterThan(1)
-        await page.emulateMedia({ reducedMotion: 'reduce' })
-        await expect.poll(altura).toBe(0)
-        conferirMontado(await rolarAte(page, titulo, 0.3))
-        await page.emulateMedia({ reducedMotion: 'no-preference' })
-        await expect.poll(altura).toBeGreaterThan(1)
-        await page.emulateMedia({ reducedMotion: 'reduce' })
-        await expect.poll(altura).toBe(0)
-      })
+      await test.step(titulo, () => mudarPreferencia(page, secaoCompetencias, titulo))
     }
   })
 }
 
-function cardDe(page: Page, titulo: string) {
+/** Liga e desliga o movimento reduzido com a página aberta, no meio do movimento do card. */
+async function mudarPreferencia(page: Page, secao: string, titulo: string) {
+  const altura = async () => (await lerCard(page, secao, titulo)).y
+  await rolarAte(page, secao, titulo, 0.5)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect.poll(altura).toBeGreaterThan(1)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect.poll(altura).toBe(0)
+  conferirMontado(await rolarAte(page, secao, titulo, 0.3))
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect.poll(altura).toBeGreaterThan(1)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect.poll(altura).toBe(0)
+}
+
+function cardDe(page: Page, secao: string, titulo: string) {
   return page
-    .getByRole('region', { name: 'Competências' })
+    .getByRole('region', { name: secao })
     .getByRole('listitem')
     .filter({ has: page.getByRole('heading', { name: titulo, exact: true }) })
 }
 
 /** Lê o que o card mostra neste instante. */
-function lerCard(page: Page, titulo: string) {
-  return cardDe(page, titulo).evaluate((item) => {
+function lerCard(page: Page, secao: string, titulo: string) {
+  return cardDe(page, secao, titulo).evaluate((item) => {
     const mover = (e: Element) => {
       const { a, b, c, d, e: x, f: y } = new DOMMatrix(getComputedStyle(e).transform)
       return { x, y, escala: a, torto: b !== 0 || c !== 0 || a !== d }
@@ -719,9 +878,11 @@ function lerCard(page: Page, titulo: string) {
       }
       return achados.map((achado) => `${e.tagName} ${achado}`)
     })
-    const { bottom } = item.getBoundingClientRect()
+    const { top, bottom } = item.getBoundingClientRect()
     return {
       inteiro: bottom <= innerHeight,
+      /** Distância real até o lugar final, qualquer que seja a causa. */
+      desvio: area.top - top,
       ...mover(card),
       pecas: [...card.querySelectorAll('[data-peca]')].map((e) => ({
         ...mover(e),
@@ -739,13 +900,13 @@ function lerCard(page: Page, titulo: string) {
 type Card = Awaited<ReturnType<typeof lerCard>>
 
 /** Rola até um ponto do percurso do card: 0 é quando ele começa a aparecer, e 1, quando está inteiro. */
-async function rolarAte(page: Page, titulo: string, avanco: number) {
-  await cardDe(page, titulo).evaluate((item, avanco) => {
+async function rolarAte(page: Page, secao: string, titulo: string, avanco: number) {
+  await cardDe(page, secao, titulo).evaluate((item, avanco) => {
     const { top, height } = item.getBoundingClientRect()
     scrollTo(0, top + scrollY + height * avanco - innerHeight)
   }, avanco)
   await esperarQuadros(page)
-  return lerCard(page, titulo)
+  return lerCard(page, secao, titulo)
 }
 
 /** Alguns quadros, para o movimento acompanhar. Com o computador ocupado, só o tempo não garante que eles ocorreram. */
@@ -777,6 +938,7 @@ async function esperarJavaScript(page: Page) {
 }
 
 function conferirMontado(card: Card) {
+  expect(Math.abs(card.desvio)).toBeLessThan(0.5)
   for (const parte of [card, ...card.pecas]) {
     // Sobra menos de meio pixel, porque o navegador arredonda a medida da rolagem.
     expect(Math.hypot(parte.x, parte.y)).toBeLessThan(0.5)
@@ -785,9 +947,12 @@ function conferirMontado(card: Card) {
 }
 
 for (const tela of [celular, tablet, computador, { width: 1280, height: 3000 }]) {
-  for (const { titulo } of competencias) {
+  for (const { secao, titulo } of secoesQueSeMontam.flatMap(({ secao, titulos }) =>
+    titulos.map((titulo) => ({ secao, titulo })),
+  )) {
     test(`${titulo}: movimento na rolagem em ${tela.width} x ${tela.height}px`, async ({ page }) => {
       const completo = tela.width >= 1024
+      const maximo = subidas[secao][completo ? 'completo' : 'simples']
       await page.setViewportSize(tela)
       await page.goto('/')
       await page.evaluate(() => document.fonts.ready)
@@ -795,9 +960,9 @@ for (const tela of [celular, tablet, computador, { width: 1280, height: 3000 }])
 
       const pontos = [-0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.98, 1.01, 1.2]
       const descida: Card[] = []
-      for (const ponto of pontos) descida.push(await rolarAte(page, titulo, ponto))
+      for (const ponto of pontos) descida.push(await rolarAte(page, secao, titulo, ponto))
       const subida: Card[] = []
-      for (const ponto of pontos.toReversed()) subida.unshift(await rolarAte(page, titulo, ponto))
+      for (const ponto of pontos.toReversed()) subida.unshift(await rolarAte(page, secao, titulo, ponto))
 
       const medidas = (card: Card) =>
         [card, ...card.pecas].map(({ x, y, escala }) => [x, y, escala].map((n) => n.toFixed(2)).join(' '))
@@ -809,7 +974,7 @@ for (const tela of [celular, tablet, computador, { width: 1280, height: 3000 }])
         expect(card.torto || card.pecas.some((peca) => peca.torto)).toBe(false)
         expect([card.x, card.escala]).toEqual([0, 1])
         expect(card.y).toBeGreaterThanOrEqual(0)
-        expect(card.y).toBeLessThanOrEqual(completo ? 48 : 20)
+        expect(card.y).toBeLessThanOrEqual(maximo)
         for (const peca of card.pecas) {
           const distancia = Math.hypot(peca.x, peca.y)
           expect(distancia).toBeLessThanOrEqual(completo ? 40 : peca.principal ? 16 : 0)
@@ -822,7 +987,7 @@ for (const tela of [celular, tablet, computador, { width: 1280, height: 3000 }])
 
       // O movimento existe, segue a rolagem e chega ao fim aos poucos.
       const alturas = descida.map((card) => card.y)
-      expect(alturas[0]).toBe(completo ? 48 : 20)
+      expect(alturas[0]).toBe(maximo)
       expect(alturas).toEqual(alturas.toSorted((a, b) => b - a))
       expect(new Set(alturas).size).toBeGreaterThan(8)
       const percursos = descida[0].pecas.map((_, i) =>
@@ -841,10 +1006,10 @@ for (const tela of [celular, tablet, computador, { width: 1280, height: 3000 }])
       }
 
       // Com a rolagem parada no meio, nada se move.
-      const parado = medidas(await rolarAte(page, titulo, 0.5))
+      const parado = medidas(await rolarAte(page, secao, titulo, 0.5))
       for (let i = 0; i < 3; i++) {
         await page.waitForTimeout(150)
-        expect(medidas(await lerCard(page, titulo))).toEqual(parado)
+        expect(medidas(await lerCard(page, secao, titulo))).toEqual(parado)
       }
 
       // A roda do mouse move a página na distância normal.
@@ -859,7 +1024,7 @@ for (const tela of [celular, tablet, computador, { width: 1280, height: 3000 }])
       for (const parte of [0.5, 1, 0, 1]) {
         await page.evaluate((parte) => scrollTo(0, (document.body.scrollHeight - innerHeight) * parte), parte)
         await esperarQuadros(page)
-        const card = await lerCard(page, titulo)
+        const card = await lerCard(page, secao, titulo)
         if (parte === 1) expect(card.inteiro).toBe(true)
         if (card.inteiro) conferirMontado(card)
       }
@@ -867,26 +1032,38 @@ for (const tela of [celular, tablet, computador, { width: 1280, height: 3000 }])
   }
 }
 
+function separarEmLinhas(secao: string, cards: readonly { titulo: string }[], porLinha: readonly number[]) {
+  let inicio = 0
+  return porLinha.map((quantos) => {
+    const linha = cards.slice(inicio, (inicio += quantos)).map((card) => card.titulo)
+    return { secao, linha }
+  })
+}
+
 for (const tela of [tablet, computador]) {
   test(`cards da mesma linha em ${tela.width}px`, async ({ page }) => {
     const completo = tela.width >= 1024
-    const colunas = completo ? 3 : 2
     await page.setViewportSize(tela)
     await page.goto('/')
     await page.evaluate(() => document.fonts.ready)
     await esperarJavaScript(page)
-    for (let i = 0; i < competencias.length; i += colunas) {
-      const linha = competencias.slice(i, i + colunas).map((card) => card.titulo)
+    const [, porLinha] = linhasDeTecnologias.find(([width]) => width === tela.width)!
+    const linhas = [
+      ...separarEmLinhas(secaoCompetencias, competencias, completo ? [3, 3] : [2, 2, 2]),
+      ...separarEmLinhas(secaoTecnologias, tecnologias, porLinha),
+    ]
+    for (const { secao, linha } of linhas) {
+      const subida = subidas[secao].completo
       const alturas = async (avanco: number) => {
-        await rolarAte(page, linha[0], avanco)
-        return Promise.all(linha.map(async (titulo) => (await lerCard(page, titulo)).y))
+        await rolarAte(page, secao, linha[0], avanco)
+        return Promise.all(linha.map(async (titulo) => (await lerCard(page, secao, titulo)).y))
       }
       if (completo) {
         // Cada coluna começa depois da anterior, e todas já se movem aos 10% do percurso.
         const [primeira, ...outras] = await alturas(0.04)
-        expect(primeira).toBeLessThan(48)
-        expect(outras).toEqual(outras.map(() => 48))
-        expect(Math.max(...(await alturas(0.12)))).toBeLessThan(48)
+        expect(primeira).toBeLessThan(subida)
+        expect(outras).toEqual(outras.map(() => subida))
+        expect(Math.max(...(await alturas(0.12)))).toBeLessThan(subida)
         const meio = await alturas(0.5)
         expect(meio).toEqual(meio.toSorted((a, b) => a - b))
         expect(new Set(meio).size).toBe(linha.length)
@@ -900,74 +1077,78 @@ for (const tela of [tablet, computador]) {
   })
 }
 
-test('o movimento muda em 1024px', async ({ page }) => {
-  await page.goto('/')
-  await esperarJavaScript(page)
-  for (const width of [1023, 1024, 1023, 1024]) {
-    await page.setViewportSize({ width, height: 800 })
-    // A largura muda a posição do card, por isso a rolagem é refeita.
-    for (const { titulo } of competencias) {
-      await expect
-        .poll(async () => {
-          const card = await rolarAte(page, titulo, 0.05)
-          return {
-            movidas: card.pecas.filter((peca) => Math.hypot(peca.x, peca.y) > 1).length,
-            todas: card.pecas.every((peca) => Math.hypot(peca.x, peca.y) > 1),
-            passaDe20px: card.y > 20,
-          }
-        })
-        .toEqual(
-          width === 1024
-            ? { movidas: await cardDe(page, titulo).locator('[data-peca]').count(), todas: true, passaDe20px: true }
-            : { movidas: 1, todas: false, passaDe20px: false },
-        )
+for (const { secao, titulos } of secoesQueSeMontam) {
+  test(`o movimento de ${secao} muda em 1024px`, async ({ page }) => {
+    await page.goto('/')
+    await esperarJavaScript(page)
+    for (const width of [1023, 1024, 1023, 1024]) {
+      await page.setViewportSize({ width, height: 800 })
+      // A largura muda a posição do card, por isso a rolagem é refeita.
+      for (const titulo of titulos) {
+        await expect
+          .poll(async () => {
+            const card = await rolarAte(page, secao, titulo, 0.05)
+            return {
+              movidas: card.pecas.filter((peca) => Math.hypot(peca.x, peca.y) > 1).length,
+              todas: card.pecas.every((peca) => Math.hypot(peca.x, peca.y) > 1),
+              passaDaSimples: card.y > subidas[secao].simples,
+            }
+          })
+          .toEqual(
+            width === 1024
+              ? { movidas: await cardDe(page, secao, titulo).locator('[data-peca]').count(), todas: true, passaDaSimples: true }
+              : { movidas: 1, todas: false, passaDaSimples: false },
+          )
+      }
     }
-  }
-})
+  })
+}
 
 for (const tela of [celular, computador]) {
   for (const avanco of [0.5, 1.2]) {
-    test(`recarregar com o card em ${avanco * 100}% do percurso, ${tela.width}px`, async ({ page }) => {
-      await page.setViewportSize(tela)
-      // Anota, a cada quadro, quanto o card está fora do lugar enquanto aparece na tela.
-      await page.addInitScript(() => {
-        const desvios: Record<string, number[]> = {}
-        Object.assign(window, { desvios })
-        const anotar = () => {
-          for (const ilustracao of document.querySelectorAll('[data-ilustracao]')) {
-            const item = ilustracao.closest('li')!
-            const { top, bottom } = item.getBoundingClientRect()
-            const desvio = item.firstElementChild!.getBoundingClientRect().top - top
-            const anotados = (desvios[item.querySelector('h3')!.textContent!] ??= [])
-            if (top < innerHeight && bottom > 0 && desvio !== anotados.at(-1)) anotados.push(desvio)
+    for (const { secao, titulos } of secoesQueSeMontam) {
+      test(`recarregar com o card em ${avanco * 100}% do percurso em ${secao}, ${tela.width}px`, async ({ page }) => {
+        await page.setViewportSize(tela)
+        // Anota, a cada quadro, quanto o card está fora do lugar enquanto aparece na tela.
+        await page.addInitScript(() => {
+          const desvios: Record<string, number[]> = {}
+          Object.assign(window, { desvios })
+          const anotar = () => {
+            for (const ilustracao of document.querySelectorAll('[data-ilustracao]')) {
+              const item = ilustracao.closest('li')!
+              const { top, bottom } = item.getBoundingClientRect()
+              const desvio = item.firstElementChild!.getBoundingClientRect().top - top
+              const anotados = (desvios[item.querySelector('h3')!.textContent!] ??= [])
+              if (top < innerHeight && bottom > 0 && desvio !== anotados.at(-1)) anotados.push(desvio)
+            }
+            requestAnimationFrame(anotar)
           }
           requestAnimationFrame(anotar)
-        }
-        requestAnimationFrame(anotar)
-      })
-      await page.goto('/')
-      for (const { titulo } of competencias) {
-        await test.step(titulo, async () => {
-          await rolarAte(page, titulo, avanco)
-          const antes = await page.evaluate(() => scrollY)
-          await page.reload()
-          await page.waitForTimeout(600)
-          expect(Math.abs((await page.evaluate(() => scrollY)) - antes)).toBeLessThanOrEqual(1)
-          const desvios = await page.evaluate(
-            (titulo) => (window as unknown as { desvios: Record<string, number[]> }).desvios[titulo],
-            titulo,
-          )
-          if (avanco > 1) {
-            expect(desvios.every((desvio) => Math.abs(desvio) < 0.5)).toBe(true)
-          } else {
-            expect(desvios.at(-1)).toBeGreaterThan(1)
-            expect(desvios.length).toBeLessThanOrEqual(2)
-            expect(Math.max(...desvios)).toBeLessThanOrEqual(48)
-          }
-          expect(desvios.length).toBeGreaterThan(0)
         })
-      }
-    })
+        await page.goto('/')
+        for (const titulo of titulos) {
+          await test.step(titulo, async () => {
+            await rolarAte(page, secao, titulo, avanco)
+            const antes = await page.evaluate(() => scrollY)
+            await page.reload()
+            await page.waitForTimeout(600)
+            expect(Math.abs((await page.evaluate(() => scrollY)) - antes)).toBeLessThanOrEqual(1)
+            const desvios = await page.evaluate(
+              (titulo) => (window as unknown as { desvios: Record<string, number[]> }).desvios[titulo],
+              titulo,
+            )
+            if (avanco > 1) {
+              expect(desvios.every((desvio) => Math.abs(desvio) < 0.5)).toBe(true)
+            } else {
+              expect(desvios.at(-1)).toBeGreaterThan(1)
+              expect(desvios.length).toBeLessThanOrEqual(2)
+              expect(Math.max(...desvios)).toBeLessThanOrEqual(subidas[secao].completo)
+            }
+            expect(desvios.length).toBeGreaterThan(0)
+          })
+        }
+      })
+    }
   }
 }
 
@@ -976,36 +1157,60 @@ for (const falha of ['desligado', 'bloqueado']) {
     test.use({ javaScriptEnabled: falha !== 'desligado' })
 
     for (const tela of [celular, computador]) {
-      test(`Competências montada em ${tela.width}px`, async ({ page }) => {
-        let recusados = 0
-        if (falha === 'bloqueado') {
-          await page.route(/\.js(\?|$)/, (rota) => {
-            recusados++
-            return rota.abort()
-          })
-        }
-        await page.setViewportSize(tela)
-        await page.goto('/')
-        for (const { titulo } of competencias) {
-          for (const avanco of [0, 0.25, 0.5, 0.75, 1, 1.2]) {
-            const card = await rolarAte(page, titulo, avanco)
-            conferirMontado(card)
-            expect(card.problemas).toEqual([])
+      for (const [nomeDaSecao, cards] of [
+        [secaoCompetencias, competencias],
+        [secaoTecnologias, tecnologias],
+      ] as const) {
+        test(`${nomeDaSecao}: tudo montado em ${tela.width}px`, async ({ page }) => {
+          let recusados = 0
+          if (falha === 'bloqueado') {
+            await page.route(/\.js(\?|$)/, (rota) => {
+              recusados++
+              return rota.abort()
+            })
           }
-        }
-        const secao = page.getByRole('region', { name: 'Competências' })
-        for (const { titulo, texto } of competencias) {
-          await expect(secao.getByRole('heading', { name: titulo, exact: true })).toBeVisible()
-          await expect(secao.getByText(texto, { exact: true })).toBeVisible()
-        }
-        await expect(secao.locator('[data-ilustracao]')).toHaveCount(6)
-        for (const ilustracao of await secao.locator('[data-ilustracao]').all()) {
-          await expect(ilustracao).toBeVisible()
-        }
-        for (const peca of await secao.locator('[data-peca]').all()) await expect(peca).toBeVisible()
-        if (falha === 'bloqueado') expect(recusados).toBeGreaterThan(0)
-      })
+          await page.setViewportSize(tela)
+          await page.goto('/')
+          for (const { titulo } of cards) {
+            for (const avanco of [0, 0.25, 0.5, 0.75, 1, 1.2]) {
+              const card = await rolarAte(page, nomeDaSecao, titulo, avanco)
+              conferirMontado(card)
+              expect(card.problemas).toEqual([])
+            }
+          }
+          const secao = page.getByRole('region', { name: nomeDaSecao })
+          for (const { titulo, texto } of cards) {
+            await expect(secao.getByRole('heading', { name: titulo, exact: true })).toBeVisible()
+            await expect(secao.getByText(texto, { exact: true })).toBeVisible()
+          }
+          await expect(secao.locator('[data-ilustracao]')).toHaveCount(cards === competencias ? 6 : 10)
+          for (const ilustracao of await secao.locator('[data-ilustracao]').all()) {
+            await expect(ilustracao).toBeVisible()
+          }
+          for (const peca of await secao.locator('[data-peca]').all()) await expect(peca).toBeVisible()
+          if (falha === 'bloqueado') expect(recusados).toBeGreaterThan(0)
+        })
+      }
     }
+  })
+}
+
+for (const tela of [celular, computador]) {
+  test(`Tecnologias sem os símbolos em ${tela.width}px`, async ({ page }) => {
+    let recusados = 0
+    await page.route('**/icones/**', (rota) => {
+      recusados++
+      return rota.abort()
+    })
+    await page.setViewportSize(tela)
+    await page.goto('/')
+    for (const { titulo, texto } of tecnologias) {
+      expect((await rolarAte(page, secaoTecnologias, titulo, 1.01)).problemas).toEqual([])
+      const card = cardDe(page, secaoTecnologias, titulo)
+      await expect(card.getByRole('heading', { name: titulo, exact: true })).toBeVisible()
+      await expect(card.getByText(texto, { exact: true })).toBeVisible()
+    }
+    expect(recusados).toBeGreaterThan(0)
   })
 }
 
@@ -1105,11 +1310,18 @@ test('acessibilidade', async ({ page }) => {
 
   const secao = page.getByRole('region', { name: 'Competências' })
   for (const { titulo, cor } of competencias) {
-    expect(await cardDe(page, titulo).locator('h3').evaluate(fundoReal)).toBe(cor)
+    expect(await cardDe(page, secaoCompetencias, titulo).locator('h3').evaluate(fundoReal)).toBe(cor)
   }
   const textos = secao.locator('h2, h3, p, strong')
   await expect(textos).toHaveCount(1 + 2 * 6 + competencias.flatMap((card) => card.ferramentas).length)
   for (const texto of await textos.all()) {
+    const cor = await texto.evaluate((e) => getComputedStyle(e).color)
+    expect(contraste(cor, await texto.evaluate(fundoReal))).toBeGreaterThanOrEqual(4.5)
+  }
+
+  const textosEscuros = page.getByRole('region', { name: secaoTecnologias }).locator('h2, h3, p')
+  await expect(textosEscuros).toHaveCount(1 + 2 * tecnologias.length)
+  for (const texto of await textosEscuros.all()) {
     const cor = await texto.evaluate((e) => getComputedStyle(e).color)
     expect(contraste(cor, await texto.evaluate(fundoReal))).toBeGreaterThanOrEqual(4.5)
   }
@@ -1155,52 +1367,44 @@ function contraste(a: string, b: string) {
   return (claro + 0.05) / (escuro + 0.05)
 }
 
-// Proteção: a seção clara fica logo acima e não pode mudar o fundo, a lista nem a entrada de Tecnologias.
-test('Tecnologias continua como antes', async ({ page }) => {
+// A seção clara fica logo acima e não pode mudar o fundo de Tecnologias. O movimento dos cards tem teste próprio.
+test('Tecnologias em fundo escuro, com os itens inteiros e a seção parada', async ({ page }) => {
   await page.setViewportSize(computador)
   await page.goto('/')
-  const secao = page.getByRole('region', { name: 'Tecnologias e práticas que aplico' })
+  const secao = page.getByRole('region', { name: secaoTecnologias })
   const itens = secao.getByRole('listitem')
-  // Posição na página, sem depender da rolagem.
-  const altura = () => secao.evaluate((e) => e.getBoundingClientRect().top + scrollY)
 
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(16, 21, 31)')
   expect(await secao.evaluate(fundoReal)).toBe('rgb(16, 21, 31)')
 
-  // Fora da tela, espera 28px abaixo do lugar final.
-  await page.waitForTimeout(300)
-  const antes = await altura()
-  const final = await secao.evaluate((e) => {
-    let topo = 0
-    for (let p: Element | null = e; p; p = (p as HTMLElement).offsetParent) topo += (p as HTMLElement).offsetTop
-    return topo
-  })
-  expect(Math.abs(antes - final - 28)).toBeLessThan(1)
-
-  await secao.scrollIntoViewIfNeeded()
-  await expect.poll(async () => Math.abs((await altura()) - final)).toBeLessThan(1)
-  await expect(itens).toHaveCount(12)
-  for (const item of await itens.all()) {
-    await item.scrollIntoViewIfNeeded()
-    await expect(item).toBeInViewport({ ratio: 1 })
-  }
-
-  // Não se repete: nenhum quadro sai do lugar ao subir e descer de novo.
-  await page.waitForTimeout(900)
+  // A seção não sai do lugar desde a abertura, ao descer, subir e descer de novo.
+  await page.evaluate(() => document.fonts.ready)
+  await esperarJavaScript(page)
   const desvio = await secao.evaluate(async (e) => {
     const quadro = () => new Promise(requestAnimationFrame)
+    let final = 0
+    for (let p: Element | null = e; p; p = (p as HTMLElement).offsetParent) final += (p as HTMLElement).offsetTop
     const parado = e.getBoundingClientRect().top + scrollY
     let maior = 0
-    for (const destino of [0, document.body.scrollHeight, 0, document.body.scrollHeight]) {
+    for (const destino of [document.body.scrollHeight, 0, document.body.scrollHeight]) {
       scrollTo(0, destino)
       for (let i = 0; i < 20; i++) {
         await quadro()
         maior = Math.max(maior, Math.abs(e.getBoundingClientRect().top + scrollY - parado))
       }
     }
-    return maior
+    return { noInicio: Math.abs(parado - final), naRolagem: maior }
   })
-  expect(desvio).toBeLessThan(0.1)
+  // O navegador arredonda `offsetTop` para pixels inteiros.
+  expect(desvio.noInicio).toBeLessThan(1)
+  expect(desvio.naRolagem).toBeLessThan(0.1)
+
+  await expect(itens).toHaveCount(10)
+  for (const item of await itens.all()) {
+    // No meio da tela. Encostado na borda, o arredondamento da rolagem deixa centésimos de pixel de fora.
+    await item.evaluate((e) => e.scrollIntoView({ block: 'center' }))
+    await expect(item).toBeInViewport({ ratio: 1 })
+  }
 })
 
 /** Primeira cor de fundo sólida atrás do elemento. */

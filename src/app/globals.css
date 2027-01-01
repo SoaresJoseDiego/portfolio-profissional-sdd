@@ -4,6 +4,7 @@
 @theme {
   --color-fundo: #10151f;
   --color-cartao: #19202d;
+  --color-painel: #232d3f;
   --color-branco: #f5f7fa;
   --color-cinza: #a3acbc;
   --color-traco: #7c8798;
@@ -211,8 +212,7 @@
     animation: none !important;
   }
 
-  .icone,
-  .entrada {
+  .icone {
     transform: none !important;
   }
 }
