@@ -30,6 +30,7 @@ Esta tabela é o registro das aprovações, inclusive a exigida pelo CS-007.
 | Visual do topo pronto, no celular e no computador | Decidir vendo a página | Fim da Etapa 7 | Aprovado, 2027-01-01 |
 | Hospedagem: Vercel ou Cloudflare Pages, e forma de publicar: envio da pasta `out` ou repositório conectado | Vercel | Na Etapa 8, antes de publicar | Pendente |
 | Cinco competências e descrição de busca novas | Ver [data-model.md](./data-model.md) | Definido | Aprovadas e confirmadas como verdadeiras, 2027-01-01 |
+| Visual das cinco competências, e etiqueta "ASP.NET" ou "ASP.NET Core" | Decidir vendo a página | Antes da T035 | Aprovado, com a etiqueta "ASP.NET" mantida, 2027-01-01 |
 | Outros textos da página, título de busca e nomes do botão de pausa | Ver [data-model.md](./data-model.md) | Na Etapa 8, antes de publicar | Pendente |
 | Merge de `feature/home` na `main` | Só depois da aprovação dos textos | Na Etapa 8 | Pendente |
 
