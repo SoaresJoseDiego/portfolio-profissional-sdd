@@ -1,0 +1,37 @@
+/* Lê classes só em `src`, para ignorar os exemplos de código das skills. */
+@import 'tailwindcss' source('..');
+
+@theme {
+  --color-fundo: #10151f;
+  --color-cartao: #19202d;
+  --color-branco: #f5f7fa;
+  --color-cinza: #a3acbc;
+  --color-traco: #7c8798;
+  --color-foco: #ffd166;
+  --font-sans: var(--fonte-archivo), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-fundo);
+    color: var(--color-branco);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 3px;
+  }
+}
+
+/* Com movimento reduzido, os blocos já aparecem no lugar final. */
+@media (prefers-reduced-motion: reduce) {
+  .entrada {
+    transform: none !important;
+  }
+}

@@ -31,6 +31,4 @@
 
 ## Observações
 
-- Os dois itens abertos dependem das respostas de Diego sobre as competências (RF-003) e o idioma
-  da página (RF-007).
 - As tecnologias citadas no RF-004 são conteúdo da página, não escolhas de implementação.

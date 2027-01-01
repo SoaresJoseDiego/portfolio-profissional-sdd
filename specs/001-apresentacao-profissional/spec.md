@@ -27,6 +27,11 @@ Em até 30 segundos, o recrutador DEVE conseguir compreender:
 - Q: Quais são as três a cinco competências que Diego consegue defender em uma entrevista? → A: As
   quatro listadas no RF-003.
 - Q: Em qual idioma a página será oferecida? → A: Português do Brasil.
+- Q: O Spec-Driven Development (SDD) entra na página? → A: Sim, como conhecimento e habilidade, na
+  lista do RF-004.
+- Q: Qual é o título do bloco que lista as tecnologias e o SDD? → A: "Tecnologias e práticas que aplico".
+- Q: Como verificar o objetivo dos 30 segundos? → A: Sem teste com pessoas: no máximo 100 palavras
+  visíveis, e o essencial do topo visível sem rolar.
 
 ## Cenários de Usuário e Testes *(obrigatório)*
 
@@ -38,20 +43,23 @@ e o que ele domina, para decidir se o perfil atende à vaga que procuro preenche
 **Motivo da prioridade**: é o objetivo central da página. Sem isso, o contato e a descoberta não
 geram valor.
 
-**Teste independente**: mostrar a página por 30 segundos a uma pessoa que não conhece Diego e pedir
-que ela diga o nome, a atuação e as competências apresentadas.
+**Teste independente**: contar o texto visível da página, que tem no máximo 100 palavras, e abrir a
+página em 360 x 640px para confirmar que nome, atuação e os links do LinkedIn e do GitHub aparecem
+sem rolar.
 
 **Cenários de aceitação**:
 
 1. **Dado** que o recrutador abriu a página, **quando** ela termina de carregar, **então** o nome
-   "Diego Soares" e a atuação "Desenvolvedor de Software Full Stack, com foco em back-end .NET"
-   estão visíveis sem rolar a página, inclusive em uma tela de 360 x 640px.
+   "Diego Soares", a atuação "Desenvolvedor de Software Full Stack, com foco em back-end .NET" e os
+   links do LinkedIn e do GitHub estão visíveis sem rolar a página, inclusive em uma tela de
+   360 x 640px.
 2. **Dado** que o recrutador está na página, **quando** consulta as competências, **então** encontra
    as quatro competências do RF-003, todas aprovadas por Diego.
-3. **Dado** que o recrutador está na página, **quando** consulta as tecnologias profissionais,
-   **então** encontra todas as tecnologias listadas no RF-004.
-4. **Dado** que o recrutador lê as tecnologias, **quando** vê o título do grupo, **então** entende
-   que são tecnologias que Diego domina, e não uma lista do que foi usado para construir o site.
+3. **Dado** que o recrutador está na página, **quando** consulta as tecnologias e práticas,
+   **então** encontra todas as listadas no RF-004.
+4. **Dado** que o recrutador lê as tecnologias e práticas, **quando** vê o título "Tecnologias e
+   práticas que aplico", **então** entende que são as que Diego aplica, e não uma lista do que foi
+   usado para construir o site.
 5. **Dado** que o recrutador abriu a página, **quando** lê o conteúdo, **então** encontra os textos
    em português do Brasil.
 
@@ -107,6 +115,8 @@ inspeção de um mecanismo de busca.
 - **Texto ampliado em 200%**: nenhum conteúdo ou link é cortado, sobreposto ou perdido.
 - **GitHub ou LinkedIn fora do ar**: a apresentação continua completa, pois não depende deles.
 - **Imagens ou ícones não carregam**: os links continuam identificáveis por texto.
+- **Movimento reduzido**: se o sistema da pessoa pede menos movimento, nada se move na página.
+- **Sem JavaScript**: todo o conteúdo e os dois links aparecem e funcionam.
 - **Conteúdo ainda não aprovado por Diego**: a página não é publicada.
 
 ## Requisitos *(obrigatório)*
@@ -123,11 +133,11 @@ inspeção de um mecanismo de busca.
   2. Acessar e modelar dados através do código com Entity Framework Core/Dapper.
   3. Acessar dados com SQL Server.
   4. Criar telas integradas a APIs com Angular/Next.js e, em mobile, com Flutter.
-- **RF-004**: A página DEVE mencionar estas tecnologias profissionais: C#/.NET, ASP.NET, Azure,
-  Flutter, React, Next.js, Entity Framework Core, Dapper, SQL Server, JavaScript/TypeScript e
-  Angular.
-- **RF-005**: A página DEVE identificar as tecnologias do RF-004 como tecnologias que Diego domina e
-  NÃO DEVE incluir outras só por terem sido usadas na construção do site.
+- **RF-004**: A página DEVE mencionar estas tecnologias e práticas profissionais: C#/.NET, ASP.NET,
+  Azure, Flutter, React, Next.js, Entity Framework Core, Dapper, SQL Server, JavaScript/TypeScript,
+  Angular e Spec-Driven Development (SDD).
+- **RF-005**: A página DEVE apresentar os itens do RF-004 sob o título "Tecnologias e práticas que aplico"
+  e NÃO DEVE incluir outros só por terem sido usados na construção do site.
 - **RF-006**: Cada competência DEVE ser descrita em no máximo uma frase de até 20 palavras.
 - **RF-007**: O conteúdo da página DEVE ser oferecido em português do Brasil.
 
@@ -159,18 +169,18 @@ inspeção de um mecanismo de busca.
 
 - **Perfil profissional**: nome e atuação de Diego.
 - **Competência profissional**: uma frase curta. São as quatro do RF-003.
-- **Tecnologia profissional**: nome de uma tecnologia que Diego domina.
+- **Tecnologia ou prática profissional**: nome de uma tecnologia ou prática de desenvolvimento que
+  Diego aplica.
 - **Canal de contato**: nome do canal e endereço público do perfil.
 
 ## Critérios de Sucesso *(obrigatório)*
 
 ### Resultados Mensuráveis
 
-- **CS-001**: Em um teste com pelo menos 5 pessoas que não conhecem Diego, no mínimo 80% informam
-  corretamente, após 30 segundos na página, o nome, a atuação, pelo menos duas competências e um
-  canal de contato.
-- **CS-002**: No mesmo teste, no mínimo 80% das pessoas localizam um canal de contato em até 10
-  segundos.
+- **CS-001**: O texto visível da página tem no máximo 100 palavras, o que permite ler tudo em cerca
+  de 30 segundos.
+- **CS-002**: Nome, atuação e os links do LinkedIn e do GitHub aparecem sem rolar a página, em
+  360 x 640px.
 - **CS-003**: 100% dos links de contato levam ao perfil correto.
 - **CS-004**: A página não apresenta nenhuma violação conhecida do WCAG 2.2 nível AA, em verificação
   automática e manual, e 100% dos links podem ser usados somente com o teclado.
@@ -186,15 +196,12 @@ inspeção de um mecanismo de busca.
 
 1. **Competências**: definidas no RF-003.
 2. **Idioma**: definido no RF-007.
-
-**Resolvidas com uma premissa, a confirmar**
-
 3. **Frase incompleta**: o pedido termina em "sem descrições extensas ou". Foi considerada somente a
    parte escrita, traduzida no limite do RF-006.
 4. **TypeScript repetido**: o pedido cita "Javascript/Typescript" e "Angular/TypeScript". Para não
    repetir, a página mostra "JavaScript/TypeScript" e "Angular".
-5. **Competências e tecnologias**: foram tratadas como dois grupos: o que Diego faz (RF-003) e as
-   tecnologias que ele domina (RF-004).
+5. **Competências e tecnologias**: são dois grupos: o que Diego faz (RF-003) e as tecnologias e
+   práticas que ele aplica (RF-004).
 
 ## Premissas
 
@@ -202,5 +209,6 @@ inspeção de um mecanismo de busca.
 - GitHub e LinkedIn são os únicos canais de contato. E-mail e telefone não serão exibidos.
 - Os dois perfis são públicos e mantidos por Diego.
 - Estar indexável não garante posição nem prazo de aparição nos resultados de busca.
-- Os limites do RF-006, do CS-001 e do CS-002 são propostas para tornar o pedido verificável.
-- As tecnologias de construção e o local de publicação serão definidos no planejamento técnico.
+- No CS-001, palavra é cada trecho separado por espaço, e 30 segundos supõem uma leitura de cerca de
+  200 palavras por minuto.
+- As tecnologias de construção estão no [plano](./plan.md). Falta Diego escolher a hospedagem.

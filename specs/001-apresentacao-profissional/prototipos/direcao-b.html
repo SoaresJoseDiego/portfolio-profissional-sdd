@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Protótipo da Direção B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body,h1,h2,p,ul{margin:0}ul{padding:0;list-style:none}
+html{-webkit-text-size-adjust:100%}
+.icone{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.junto{white-space:nowrap}
+.sem-icones .etiquetas .icone{display:none}
+.bloco.espera{transform:translateY(28px)}
+.bloco.entra{transform:none;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.bloco.espera,.bloco.entra{transform:none;transition:none}}
+.prototipo{font:400 1rem/1.5 system-ui,sans-serif;background:#fff;color:#222;border-top:3px dashed #767676;padding:1.25rem;display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.prototipo button,.prototipo a{font:inherit;color:#222;background:#fff;border:1px solid #767676;border-radius:6px;padding:.5rem .8rem;text-decoration:none;cursor:pointer}
+.prototipo button[aria-pressed=true]{background:#222;color:#fff}
+.prototipo :focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+:root{--fundo:#10151F;--cartao:#19202D;--branco:#F5F7FA;--cinza:#A3ACBC;--traco:#7C8798;--foco:#FFD166}
+body{background:var(--fundo);color:var(--branco);font-family:Archivo,system-ui,sans-serif;font-size:1.125rem;line-height:1.5}
+.topo,.bloco{max-width:76rem;margin:0 auto;padding-inline:1rem}
+.topo{padding-top:4rem;padding-bottom:2rem}
+h1{font-size:clamp(4.1rem,10.2vw,8.6rem);line-height:.92;letter-spacing:-.045em;font-weight:650;font-stretch:125%}
+.atuacao{color:var(--cinza);margin-top:clamp(1.25rem,2.8vw,2.25rem);font-size:clamp(1.45rem,2.75vw,2.2rem);line-height:1.2;letter-spacing:-.02em;font-weight:500;text-wrap:pretty}
+.contatos{display:flex;gap:.75rem;margin-top:2.25rem}
+.contatos a{color:var(--branco);font-weight:600;text-decoration:none;padding:.75rem 1.3rem;border:1px solid var(--traco);border-radius:4px}
+.contatos a:hover{background:var(--branco);color:var(--fundo)}
+.topo a:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+.bloco{padding-top:4.5rem}
+h2{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.1;letter-spacing:-.03em;font-weight:600;font-stretch:112%;text-wrap:balance}
+.cartoes{display:grid;gap:.75rem;margin-top:1.75rem}
+.cartoes li{background:var(--cartao);border-radius:6px;padding:1.5rem;display:flex;flex-direction:column;gap:1.75rem;font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.3;font-weight:500}
+.cartoes .icone{width:6rem;height:6rem;color:var(--traco);margin-left:-.5rem}
+.cartoes .icone *{vector-effect:non-scaling-stroke;stroke-width:1.5}
+.etiquetas{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.75rem;padding-bottom:5rem;max-width:58rem}
+.etiquetas li{display:flex;align-items:center;gap:.55rem;background:var(--cartao);border-radius:4px;padding:.5rem .9rem}
+.etiquetas .icone{width:1.1rem;height:1.1rem;color:var(--cinza)}
+@media(min-width:48rem){.topo{padding:9rem 2rem 4rem}.bloco{padding:6rem 2rem 0}.cartoes{grid-template-columns:1fr 1fr;gap:1rem}.cartoes li{padding:2.25rem;min-height:20rem;justify-content:space-between}.cartoes .icone{width:9rem;height:9rem}.cartoes li p{max-width:26ch}}
+</style>
+</head>
+<body>
+<main>
+<header class="topo">
+<h1>Diego Soares</h1>
+<p class="atuacao">Desenvolvedor de Software <span class="junto">Full Stack</span>, com foco em <span class="junto">back-end .NET</span></p>
+<div class="contatos">
+<a href="https://www.linkedin.com/in/diegoj-soares" aria-label="LinkedIn de Diego Soares">LinkedIn</a>
+<a href="https://github.com/SoaresJoseDiego" aria-label="GitHub de Diego Soares">GitHub</a>
+</div>
+</header>
+<section class="bloco" aria-labelledby="comp">
+<h2 id="comp">Competências</h2>
+<ul class="cartoes" role="list">
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></svg><p>Criar APIs com ASP.NET.</p></li>
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M21 9H3"/><path d="M21 15H3"/></svg><p>Acessar e modelar dados através do código com Entity Framework Core/Dapper.</p></li>
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg><p>Acessar dados com SQL Server.</p></li>
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14v4"/><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7"/><path d="M7 18h4"/><rect x="15" y="9" width="7" height="12" rx="2"/></svg><p>Criar telas integradas a APIs com Angular/Next.js e, em mobile, com Flutter.</p></li>
+</ul>
+</section>
+<section class="bloco" aria-labelledby="tec">
+<h2 id="tec">Tecnologias e práticas que aplico</h2>
+<ul class="etiquetas" role="list">
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg>C#/.NET</li>
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg>ASP.NET</li>
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9"/></svg>Azure</li>
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>Flutter</li>
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M14 4v4"/><path d="M18 4v4"/><path d="M2 8h20"/></svg>React</li>
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M14 4v4"/><path d="M18 4v4"/><path d="M2 8h20"/></svg>Next.js</li>
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>Entity Framework Core</li>
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>Dapper</li>
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>SQL Server</li>
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M14 4v4"/><path d="M18 4v4"/><path d="M2 8h20"/></svg>JavaScript/TypeScript</li>
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M14 4v4"/><path d="M18 4v4"/><path d="M2 8h20"/></svg>Angular</li>
+<li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Spec-Driven Development (SDD)</li>
+</ul>
+</section>
+</main>
+<!-- Controles do protótipo: não fazem parte da página -->
+<aside class="prototipo" aria-label="Controles do protótipo">
+<strong>Controles do protótipo (não fazem parte da página)</strong>
+<button type="button" id="icones" aria-pressed="true">Ícones nas etiquetas</button>
+<button type="button" id="repetir">Repetir animação</button>
+<a href="direcao-a.html">Ver a Direção A</a>
+</aside>
+<script>
+const blocos=[...document.querySelectorAll('.bloco')];
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.replace('espera','entra');obs.unobserve(e.target)}}),{threshold:.1});
+function preparar(){blocos.forEach(b=>{b.classList.remove('entra');b.classList.add('espera');b.offsetWidth;obs.observe(b)})}
+preparar();
+document.getElementById('repetir').onclick=()=>{scrollTo(0,0);preparar()};
+document.getElementById('icones').onclick=e=>{const sem=document.body.classList.toggle('sem-icones');e.currentTarget.setAttribute('aria-pressed',!sem);document.getElementById('tec').scrollIntoView()};
+</script>
+</body>
+</html>

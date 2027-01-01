@@ -76,3 +76,5 @@ Esta constituição NÃO DEVE definir tecnologias. Essas escolhas DEVEM ficar no
   - **PATCH**: esclarecimento ou correção de texto que não muda o sentido.
 - Todo plano e toda revisão DEVEM verificar a conformidade com esta constituição. Se houver
   conflito, DEVE-SE ajustar o trabalho ou propor uma mudança a Diego.
+
+**Version**: 1.0.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
