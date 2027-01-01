@@ -388,8 +388,8 @@ faltam estão em [tasks.md](./tasks.md).
 | 7. Topo animado | Lighthouse antes. Topo centralizado e botões, ícones e blocos 3D, movimento com pausa, testes novos e Lighthouse depois | Vê o topo no celular e no computador, confere se reconhece cada símbolo, usa a pausa com mouse, toque e teclado e compara as notas |
 | 8. Publicação | Conferência final, escolha da hospedagem, **aprovação dos textos** e publicação. Depois: inspeção no Google Search Console (RF-012, CS-006) | Segue o [quickstart.md](./quickstart.md) |
 
-Os protótipos são descartáveis: servem para a escolha e guiam o visual dos blocos. São apagados
-na Etapa 8, só depois do aval de Diego. O código deles não vai para a página sem ser revisto.
+Os protótipos eram descartáveis: serviram para a escolha e guiaram o visual dos blocos. Foram apagados em
+2027-01-01, com o aval de Diego, e continuam no histórico do Git, no commit `07987c5`.
 
 ## Testes
 
@@ -447,7 +447,6 @@ specs/001-apresentacao-profissional/
 ├── quickstart.md
 ├── contracts/pagina.md
 ├── checklists/requirements.md
-├── prototipos/             # temporária, aguarda o aval de Diego para sair
 └── tasks.md                # criado pelo /speckit-tasks
 ```
 

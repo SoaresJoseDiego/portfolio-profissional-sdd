@@ -19,6 +19,8 @@ Formato: `- [ ] Número [P] [História] Descrição`
 - **Movida**: conferência de Diego de uma fase anterior que passou para a Fase 7, sem mudar de número.
 - **Reaberta**: já tinha sido concluída, mas precisa ser refeita. O motivo está na própria tarefa. Ela mantém
   o número e fica na Fase 7, na ordem em que deve ser feita.
+- **Protótipos**: as tarefas que citam `prototipos/` são o registro do que foi feito. A pasta foi apagada na
+  T056 e continua no histórico do Git, no commit `07987c5`.
 - Os números não seguem a ordem de execução na Fase 7 em diante. Vale a ordem em que as tarefas aparecem.
 
 ## Regras para todas as tarefas
@@ -226,7 +228,7 @@ das T023, T026 e T034.
 
 **Objetivo**: publicar só o que Diego aprovou.
 
-- [ ] T056 **PARADA**, só depois da T023: perguntar a Diego se os protótipos podem ser apagados. Só com o "sim" dele, apagar `specs/001-apresentacao-profissional/prototipos/` e tirar a pasta da estrutura em `specs/001-apresentacao-profissional/plan.md`
+- [X] T056 **PARADA**, só depois da T023: perguntar a Diego se os protótipos podem ser apagados. Só com o "sim" dele, apagar `specs/001-apresentacao-profissional/prototipos/` e tirar a pasta da estrutura em `specs/001-apresentacao-profissional/plan.md`
 - [ ] T035 Fazer a "Conferência manual, antes de publicar" de `specs/001-apresentacao-profissional/quickstart.md`, inclusive texto em 200%, leitor de tela e página sem JavaScript. Corrigir o que falhar. A aprovação dos textos fica para a T036
 - [ ] T036 **PARADA**: Diego escolhe a hospedagem e a forma de publicar, por envio da pasta `out` ou pelo repositório conectado, e aprova todos os textos, o título e a descrição de busca. Registrar as respostas, com data, em "Decisões de Diego" de `specs/001-apresentacao-profissional/plan.md` (RF-014, CS-007)
 - [ ] T057 **PARADA**: pedir a Diego o aval para o merge de `feature/home` na `main`, só depois da T036. Avisar antes se o repositório já estiver conectado à hospedagem, porque nesse caso o merge publica o site e precisa também do aval da T037. Registrar a resposta em "Decisões de Diego" de `specs/001-apresentacao-profissional/plan.md`
