@@ -12,7 +12,7 @@ fim, os ícones do topo, que ficam no código do bloco.
 | Nome | Obrigatório, RF-001 | Diego Soares |
 | Atuação | Obrigatório, RF-002 | Desenvolvedor de Software Full Stack, com foco em back-end .NET |
 | Canais de contato | Exatamente 2 | Ver abaixo |
-| Competências | Exatamente 4 | Ver abaixo |
+| Competências | Exatamente 5 | Ver abaixo |
 | Tecnologias e práticas | Exatamente 12, sem repetição | Ver abaixo |
 
 ## Canal de contato
@@ -28,10 +28,13 @@ Tem nome visível, endereço completo com `https` e nome acessível.
 
 Campo **Frase**: obrigatório, uma frase de até 20 palavras (RF-006), igual à do RF-003:
 
-- Criar APIs com ASP.NET.
-- Acessar e modelar dados através do código com Entity Framework Core/Dapper.
-- Acessar dados com SQL Server.
-- Criar telas integradas a APIs com Angular/Next.js e, em mobile, com Flutter.
+- Desenvolver APIs REST com ASP.NET Core.
+- Modelar dados com Entity Framework Core e criar consultas com Dapper.
+- Criar tabelas, consultas e procedures em SQL Server.
+- Criar telas com Angular e Next.js e aplicativos com Flutter, integrados a APIs.
+- Trabalhar com Azure App Service e Functions e criar pipelines de CI/CD com testes unitários.
+
+Diego confirmou que todas são verdadeiras e aprovou os textos em 2027-01-01.
 
 Os ícones não ficam neste arquivo, porque são visuais. Ver [Ícones](./plan.md#ícones).
 
@@ -52,7 +55,7 @@ escritos na tela e não entram na conta das 100 palavras.
 
 ## Textos novos, para Diego aprovar
 
-O título do bloco de tecnologias já foi aprovado em 2026-12-31. Os outros textos são propostas
+O título do bloco de tecnologias foi aprovado em 2026-12-31, e a descrição na busca, em 2027-01-01. Os outros textos são propostas
 feitas só com informações da spec.
 
 | Onde | Proposta |
@@ -61,7 +64,7 @@ feitas só com informações da spec.
 | Título do bloco de tecnologias | Tecnologias e práticas que aplico (aprovado) |
 | Título na busca e na aba | Diego Soares: Desenvolvedor de Software Full Stack |
 | Nomes do botão de pausa | Pausar animação / Retomar animação |
-| Descrição na busca | Diego Soares é Desenvolvedor de Software Full Stack, com foco em back-end .NET. |
+| Descrição na busca | Portfólio de Diego Soares, desenvolvedor full stack com foco em .NET, SQL Server, Angular, Next.js e Flutter. (aprovada) |
 
 ## Ícone do topo
 

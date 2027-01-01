@@ -29,7 +29,8 @@ Esta tabela é o registro das aprovações, inclusive a exigida pelo CS-007.
 | Símbolo do Next.js no topo, mesmo com a regra da Vercel que pede uma frase visível e autorização para parte dos usos | Trocar pela sigla "N". Ver [risco aceito](./research.md#risco-conhecido-e-aceito) | Definido | Manter o símbolo, com o risco aceito e sem frase visível, 2027-01-01 |
 | Visual do topo pronto, no celular e no computador | Decidir vendo a página | Fim da Etapa 7 | Aprovado, 2027-01-01 |
 | Hospedagem: Vercel ou Cloudflare Pages, e forma de publicar: envio da pasta `out` ou repositório conectado | Vercel | Na Etapa 8, antes de publicar | Pendente |
-| Textos da página, título e descrição de busca, e nomes do botão de pausa | Ver [data-model.md](./data-model.md) | Na Etapa 8, antes de publicar | Pendente |
+| Cinco competências e descrição de busca novas | Ver [data-model.md](./data-model.md) | Definido | Aprovadas e confirmadas como verdadeiras, 2027-01-01 |
+| Outros textos da página, título de busca e nomes do botão de pausa | Ver [data-model.md](./data-model.md) | Na Etapa 8, antes de publicar | Pendente |
 | Merge de `feature/home` na `main` | Só depois da aprovação dos textos | Na Etapa 8 | Pendente |
 
 ## Contexto Técnico
@@ -146,11 +147,13 @@ protótipos. Das referências vêm só princípios gerais, sem textos, marcas, i
 │     [LinkedIn] [GitHub]      │
 ├──────────────────────────────┤
 │ Competências                 │
+│ ┌───────┐┌───────┐┌────────┐ │
+│ │(ícone)││(ícone)││(ícone) │ │
+│ │ APIs… ││ Dados…││ SQL…   │ │
+│ └───────┘└───────┘└────────┘ │
 │ ┌────────────┐┌────────────┐ │
-│ │ (ícone)    ││ (ícone)    │ │
-│ │ Criar APIs…││ Acessar…   │ │
+│ │ Telas…     ││ Azure…     │ │
 │ └────────────┘└────────────┘ │
-│ (mais dois cartões)          │
 │ Tecnologias e práticas que…  │
 │ (tag) (tag) (tag)            │
 └──────────────────────────────┘
@@ -162,7 +165,8 @@ protótipos. Das referências vêm só princípios gerais, sem textos, marcas, i
 - Nome, atuação e os dois links cabem sem rolar em 360 x 640px (CS-002).
 - Sem numeração nos cartões, pois as competências não são uma sequência.
 - O topo tem animação só na Direção B, conforme a spec de 2027-01-01.
-- Na página, os cartões ficam em uma coluna no celular e em duas nas telas maiores.
+- Na página, os cinco cartões sempre preenchem linhas inteiras: um por linha no celular. A partir de 768px, dois,
+  dois e um na largura toda. A partir de 1024px, três em cima e dois mais largos embaixo.
 
 ## Ícones
 
@@ -173,10 +177,11 @@ Os ícones vêm do `lucide-react`, são decorativos e nunca substituem o texto.
 
 | Onde | Ícones propostos |
 |------|------------------|
-| Criar APIs | `Webhook` |
-| Acessar e modelar dados | `TableProperties` |
-| Acessar dados com SQL Server | `Database` |
-| Criar telas | `MonitorSmartphone` |
+| Desenvolver APIs REST | `Webhook` |
+| Modelar dados | `TableProperties` |
+| Criar tabelas, consultas e procedures | `Database` |
+| Criar telas e aplicativos | `MonitorSmartphone` |
+| Trabalhar com Azure e CI/CD | `CloudUpload` |
 | Etiquetas, um por tipo de tecnologia | `Server` (C#/.NET, ASP.NET), `Cloud` (Azure), `Database` (Entity Framework Core, Dapper, SQL Server), `AppWindow` (React, Next.js, Angular, JavaScript/TypeScript), `Smartphone` (Flutter), `FileText` (Spec-Driven Development) |
 | Botão de pausa e indicador de rolagem | `Pause`, `Play` e `ChevronDown` |
 
@@ -382,7 +387,7 @@ faltam estão em [tasks.md](./tasks.md).
 | 1. Direções | Dois protótipos em HTML, com a skill `frontend-design`, os textos reais, os ícones e uma prévia da animação, em 360px e no computador | Abre os dois no navegador, **escolhe um** e decide se as etiquetas têm ícone. Sem a escolha, a Etapa 2 não começa |
 | 2. Base | Projeto Next.js, estilos da direção escolhida, arquivo de conteúdo, título e descrição de busca | Lê todos os textos em um arquivo só e abre a página ainda sem os blocos |
 | 3. Topo | Nome, atuação e links, com os testes de links e de 360px | Usa os links com mouse, toque e teclado |
-| 4. Competências | Quatro cartões com ícones, e o teste de conteúdo | Compara com o RF-003 |
+| 4. Competências | Cinco cartões com ícones (eram quatro até 2027-01-01), e o teste de conteúdo | Compara com o RF-003 |
 | 5. Tecnologias | Doze etiquetas, com ícones se aprovados, ampliando o teste de conteúdo, e o teste de acessibilidade na página completa | Compara com o RF-004 |
 | 6. Animação | Lighthouse sem animação, entrada dos dois blocos com `motion`, teste de movimento reduzido e nova medição | Vê o movimento, testa com movimento reduzido e compara as duas notas |
 | 7. Topo animado | Lighthouse antes. Topo centralizado e botões, ícones e blocos 3D, movimento com pausa, testes novos e Lighthouse depois | Vê o topo no celular e no computador, confere se reconhece cada símbolo, usa a pausa com mouse, toque e teclado e compara as notas |
@@ -398,16 +403,16 @@ negócio.
 
 | Teste | Por que existe |
 |-------|----------------|
-| **Conteúdo**: nome, atuação, 4 competências, 12 tecnologias e práticas, idioma, título e descrição. Roda com e sem JavaScript, e confere que nada está transparente nem bloqueia a indexação. Conta as palavras visíveis: no máximo 100 (CS-001) | Um texto que some ou muda sem querer afeta o objetivo central e a verdade do conteúdo. A animação não pode esconder nada, e um bloqueio tiraria a página das buscas. O limite de palavras protege a leitura em 30 segundos |
+| **Conteúdo**: nome, atuação, 5 competências, 12 tecnologias e práticas, idioma, título e descrição. Roda com e sem JavaScript, e confere que nada está transparente nem bloqueia a indexação. Conta as palavras visíveis: no máximo 100 (CS-001) | Um texto que some ou muda sem querer afeta o objetivo central e a verdade do conteúdo. A animação não pode esconder nada, e um bloqueio tiraria a página das buscas. O limite de palavras protege a leitura em 30 segundos |
 | **Links**: endereço exato, nome acessível, alcance por Tab e foco visível. **Ampliar**: o botão de pausa é o próximo na ordem | Um link errado faz Diego perder o contato, e o erro não aparece no build |
-| **Tela de 360 x 640px**: sem rolagem horizontal. Nome, atuação e os links do LinkedIn e do GitHub visíveis sem rolar (CS-002). **Ampliar** com o botão de pausa e o indicador (RF-025, RF-029). A altura do topo e o indicador também são conferidos em 1280 x 800px (RF-028) | Um ajuste visual pode quebrar o celular sem ninguém notar no computador |
+| **Tela de 360 x 640px**: sem rolagem horizontal. Nome, atuação e os links do LinkedIn e do GitHub visíveis sem rolar (CS-002). **Ampliar** com o botão de pausa e o indicador (RF-025, RF-029). A altura do topo e o indicador também são conferidos em 1280 x 800px (RF-028). Os cartões de competências preenchem linhas inteiras de 360 a 1280px (RF-003) | Um ajuste visual pode quebrar o celular sem ninguém notar no computador |
 | **Movimento reduzido**: com essa preferência ligada, os dois blocos já aparecem no lugar final e não saem dele. **Ampliar** com os ícones, o indicador, o mouse e a ausência do botão (CS-009) | A spec exige que nada se mova, e um salto de poucos pixels é difícil de notar a olho |
 | **Ícones sem cobrir nada (novo)**: em 360 x 640px, 1024 x 768px e 1280 x 800px, durante a entrada, em vários pontos da flutuação e com o mouse nos cantos. Confere que os ícones reagem ao mouse e que nome, atuação e links não saem do lugar (RF-020). Também confere dez ícones no computador e cinco no celular (CS-008, RF-022) | Uma sobreposição pode durar só um instante do ciclo e passar despercebida |
 | **Pausa (novo)**: aciona pelo teclado, move o mouse, confere que nada mudou de lugar e retoma. Confere os dois nomes do botão e que a pausa é mantida depois de ligar e desligar o movimento reduzido (CS-010) | São vários movimentos diferentes, e um deles pode continuar depois da pausa |
 | **Acessibilidade com axe**: regras do WCAG até o nível AA. **Ampliar** com o contraste dos dois botões, também com o mouse em cima e com foco (RF-030) | Pega erros de contraste, nomes e estrutura a cada mudança |
 
 O teste dos ícones avança a animação de CSS direto para cada ponto, sem esperar o ciclo inteiro. O teste
-de conteúdo continua valendo sem mudança: os ícones não acrescentam palavras, e a página tem cerca de 70 palavras. Texto
+de conteúdo continua valendo sem mudança: os ícones não acrescentam palavras, e a página tem 90 palavras. Texto
 desenhado dentro de um símbolo não entra na conta. A legibilidade dos símbolos é conferida a olho.
 
 O teste de links não abre o GitHub nem o LinkedIn, pois falharia por motivos externos. O destino real

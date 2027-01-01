@@ -80,7 +80,7 @@ se a fonte derrubar a nota do Lighthouse.
 **Decisão**: usar `lucide-react` 1.98.0, importando só os ícones usados.
 
 **Motivo**: escolha de Diego. Aceita o React 19, inclui no site só os ícones importados e já os
-esconde do leitor de tela. Os nove ícones dos cartões e das etiquetas foram conferidos no pacote
+esconde do leitor de tela. Os dez ícones dos cartões e das etiquetas foram conferidos no pacote
 publicado. O topo usa também `Pause`, `Play` e `ChevronDown`, só nos controles.
 
 **Limites**: os logos de marcas foram removidos na versão 1, e os do GitHub e do LinkedIn não estão no

@@ -25,7 +25,7 @@ Em até 30 segundos, o recrutador DEVE conseguir compreender:
 ### Session 2026-12-31
 
 - Q: Quais são as três a cinco competências que Diego consegue defender em uma entrevista? → A: As
-  quatro listadas no RF-003.
+  listadas no RF-003. Eram quatro e passaram a cinco em 2027-01-01.
 - Q: Em qual idioma a página será oferecida? → A: Português do Brasil.
 - Q: O Spec-Driven Development (SDD) entra na página? → A: Sim, como conhecimento e habilidade, na
   lista do RF-004.
@@ -53,6 +53,8 @@ Em até 30 segundos, o recrutador DEVE conseguir compreender:
   canto inferior direito do topo (RF-025).
 - Pedido de Diego: os links de contato têm o estilo dos dois botões da referência. LinkedIn é o primário,
   no azul oficial da marca, e GitHub é o secundário, na cor padrão da marca (RF-030).
+- Pedido de Diego: as competências passam a ser cinco, com textos novos (RF-003), e a descrição para a busca
+  também muda (RF-013). Ele confirmou que todas são verdadeiras e aprovou esses textos.
 
 ## Cenários de Usuário e Testes *(obrigatório)*
 
@@ -75,7 +77,7 @@ sem rolar.
    links do LinkedIn e do GitHub estão visíveis sem rolar a página, inclusive em uma tela de
    360 x 640px.
 2. **Dado** que o recrutador está na página, **quando** consulta as competências, **então** encontra
-   as quatro competências do RF-003, todas aprovadas por Diego.
+   as cinco competências do RF-003, todas aprovadas por Diego.
 3. **Dado** que o recrutador está na página, **quando** consulta as tecnologias e práticas,
    **então** encontra todas as listadas no RF-004.
 4. **Dado** que o recrutador lê as tecnologias e práticas, **quando** vê o título "Tecnologias e
@@ -164,11 +166,13 @@ inspeção de um mecanismo de busca.
 - **RF-001**: A página DEVE exibir o nome "Diego Soares" como a informação de maior destaque.
 - **RF-002**: A página DEVE exibir a atuação "Desenvolvedor de Software Full Stack, com foco em
   back-end .NET" junto ao nome.
-- **RF-003**: A página DEVE apresentar estas quatro competências profissionais:
-  1. Criar APIs com ASP.NET.
-  2. Acessar e modelar dados através do código com Entity Framework Core/Dapper.
-  3. Acessar dados com SQL Server.
-  4. Criar telas integradas a APIs com Angular/Next.js e, em mobile, com Flutter.
+- **RF-003**: A página DEVE apresentar estas cinco competências profissionais, sem que um cartão pareça sobrar
+  em nenhum tamanho de tela:
+  1. Desenvolver APIs REST com ASP.NET Core.
+  2. Modelar dados com Entity Framework Core e criar consultas com Dapper.
+  3. Criar tabelas, consultas e procedures em SQL Server.
+  4. Criar telas com Angular e Next.js e aplicativos com Flutter, integrados a APIs.
+  5. Trabalhar com Azure App Service e Functions e criar pipelines de CI/CD com testes unitários.
 - **RF-004**: A página DEVE mencionar estas tecnologias e práticas profissionais: C#/.NET, ASP.NET,
   Azure, Flutter, React, Next.js, Entity Framework Core, Dapper, SQL Server, JavaScript/TypeScript,
   Angular e Spec-Driven Development (SDD).
@@ -233,7 +237,9 @@ inspeção de um mecanismo de busca.
 
 - **RF-011**: A página DEVE ser acessível publicamente, sem cadastro ou autenticação.
 - **RF-012**: A página DEVE permitir a indexação por mecanismos de busca.
-- **RF-013**: A página DEVE ter título e descrição próprios que informem o nome e a atuação de Diego.
+- **RF-013**: A página DEVE ter título e descrição próprios que informem o nome e a atuação de Diego. A
+  descrição é "Portfólio de Diego Soares, desenvolvedor full stack com foco em .NET, SQL Server, Angular, Next.js
+  e Flutter."
 - **RF-014**: Todo conteúdo sobre Diego DEVE ser aprovado por ele antes da publicação.
 
 **Qualidade da experiência**
@@ -250,7 +256,7 @@ inspeção de um mecanismo de busca.
 ### Entidades Principais
 
 - **Perfil profissional**: nome e atuação de Diego.
-- **Competência profissional**: uma frase curta. São as quatro do RF-003.
+- **Competência profissional**: uma frase curta. São as cinco do RF-003.
 - **Tecnologia ou prática profissional**: nome de uma tecnologia ou prática de desenvolvimento que
   Diego aplica.
 - **Canal de contato**: nome do canal e endereço público do perfil.

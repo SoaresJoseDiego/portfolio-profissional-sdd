@@ -5,10 +5,11 @@ import { expect, test, type Page } from '@playwright/test'
 const nome = 'Diego Soares'
 const atuacao = 'Desenvolvedor de Software Full Stack, com foco em back-end .NET'
 const competencias = [
-  'Criar APIs com ASP.NET.',
-  'Acessar e modelar dados através do código com Entity Framework Core/Dapper.',
-  'Acessar dados com SQL Server.',
-  'Criar telas integradas a APIs com Angular/Next.js e, em mobile, com Flutter.',
+  'Desenvolver APIs REST com ASP.NET Core.',
+  'Modelar dados com Entity Framework Core e criar consultas com Dapper.',
+  'Criar tabelas, consultas e procedures em SQL Server.',
+  'Criar telas com Angular e Next.js e aplicativos com Flutter, integrados a APIs.',
+  'Trabalhar com Azure App Service e Functions e criar pipelines de CI/CD com testes unitários.',
 ]
 const tecnologias = [
   'C#/.NET',
@@ -66,7 +67,7 @@ for (const javaScriptEnabled of [true, false]) {
       await expect(page).toHaveTitle('Diego Soares: Desenvolvedor de Software Full Stack')
       await expect(page.locator('meta[name="description"]')).toHaveAttribute(
         'content',
-        'Diego Soares é Desenvolvedor de Software Full Stack, com foco em back-end .NET.',
+        'Portfólio de Diego Soares, desenvolvedor full stack com foco em .NET, SQL Server, Angular, Next.js e Flutter.',
       )
       await expect(page.locator('meta[content*="noindex"]')).toHaveCount(0)
 
@@ -154,6 +155,31 @@ for (const tela of [celular, computador]) {
     expect(percurso).toBeLessThanOrEqual(6)
   })
 }
+
+test('cartões em linhas inteiras', async ({ page }) => {
+  await page.goto('/')
+  const lista = page.getByRole('region', { name: 'Competências' }).getByRole('list')
+  for (const [width, porLinha] of [
+    [360, [1, 1, 1, 1, 1]],
+    [768, [2, 2, 1]],
+    [1024, [3, 2]],
+    [1280, [3, 2]],
+  ] as const) {
+    await page.setViewportSize({ width, height: 800 })
+    const linhas = await lista.evaluate((e) => {
+      const area = e.getBoundingClientRect()
+      const cartoes = [...e.children].map((cartao) => cartao.getBoundingClientRect())
+      return [...new Set(cartoes.map((cartao) => cartao.top))].map((topo) => {
+        const linha = cartoes.filter((cartao) => cartao.top === topo)
+        return {
+          cartoes: linha.length,
+          sobra: Math.round(area.right - Math.max(...linha.map((cartao) => cartao.right))),
+        }
+      })
+    })
+    expect(linhas).toEqual(porLinha.map((cartoes) => ({ cartoes, sobra: 0 })))
+  }
+})
 
 for (const tela of telasDosIcones) {
   test(`ícones em ${tela.width} x ${tela.height}px`, async ({ page }) => {

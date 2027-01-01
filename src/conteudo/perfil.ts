@@ -24,10 +24,11 @@ export const perfil = {
   competencias: {
     titulo: 'Competências',
     frases: [
-      'Criar APIs com ASP.NET.',
-      'Acessar e modelar dados através do código com Entity Framework Core/Dapper.',
-      'Acessar dados com SQL Server.',
-      'Criar telas integradas a APIs com Angular/Next.js e, em mobile, com Flutter.',
+      'Desenvolver APIs REST com ASP.NET Core.',
+      'Modelar dados com Entity Framework Core e criar consultas com Dapper.',
+      'Criar tabelas, consultas e procedures em SQL Server.',
+      'Criar telas com Angular e Next.js e aplicativos com Flutter, integrados a APIs.',
+      'Trabalhar com Azure App Service e Functions e criar pipelines de CI/CD com testes unitários.',
     ],
   },
   tecnologias: {
@@ -53,7 +54,8 @@ export const perfil = {
   },
   busca: {
     titulo: 'Diego Soares: Desenvolvedor de Software Full Stack',
-    descricao: 'Diego Soares é Desenvolvedor de Software Full Stack, com foco em back-end .NET.',
+    descricao:
+      'Portfólio de Diego Soares, desenvolvedor full stack com foco em .NET, SQL Server, Angular, Next.js e Flutter.',
   },
 } as const
 
