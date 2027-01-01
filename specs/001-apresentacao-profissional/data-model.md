@@ -2,7 +2,8 @@
 
 **Plano**: [plan.md](./plan.md) | **Spec**: [spec.md](./spec.md)
 
-Não há banco de dados. O modelo descreve o arquivo único `src/conteudo/perfil.ts`.
+Não há banco de dados. O modelo descreve o arquivo único `src/conteudo/perfil.ts` e, no
+fim, os ícones do topo, que ficam no código do bloco.
 
 ## Perfil profissional
 
@@ -39,6 +40,16 @@ Os ícones não ficam neste arquivo, porque são visuais. Ver [Ícones](./plan.m
 Campo **Nome**: obrigatório, na ordem do RF-004: C#/.NET, ASP.NET, Azure, Flutter, React, Next.js, Entity Framework
 Core, Dapper, SQL Server, JavaScript/TypeScript, Angular, Spec-Driven Development (SDD).
 
+## Botão de pausa
+
+Dois nomes lidos pelo leitor de tela, guardados em `perfil.ts` por serem textos da página. Não aparecem
+escritos na tela e não entram na conta das 100 palavras.
+
+| Campo | Conteúdo |
+|-------|----------|
+| Pausar | Pausar animação |
+| Retomar | Retomar animação |
+
 ## Textos novos, para Diego aprovar
 
 O título do bloco de tecnologias já foi aprovado em 2026-12-31. Os outros textos são propostas
@@ -49,7 +60,39 @@ feitas só com informações da spec.
 | Título do bloco de competências | Competências |
 | Título do bloco de tecnologias | Tecnologias e práticas que aplico (aprovado) |
 | Título na busca e na aba | Diego Soares: Desenvolvedor de Software Full Stack |
+| Nomes do botão de pausa | Pausar animação / Retomar animação |
 | Descrição na busca | Diego Soares é Desenvolvedor de Software Full Stack, com foco em back-end .NET. |
+
+## Ícone do topo
+
+É visual e decorativo, por isso fica em `src/blocos/`, não em `perfil.ts`.
+
+| Campo | Regra |
+|-------|-------|
+| Tecnologia | Uma das dez do RF-018, sem repetição e sempre presente no RF-004 |
+| Imagem ou sigla | Exatamente um dos dois. Imagem só se a marca permitir |
+| Lado, posição e tamanho | Cinco ícones de cada lado no computador, em tamanhos e alturas variados |
+| No celular | Sim para .NET, C#, SQL Server, Azure e Flutter. Não para os outros |
+
+| Tecnologia | Conteúdo | No celular |
+|------------|----------|------------|
+| .NET | Sigla ".NET" | Sim |
+| C# | Sigla "C#" | Sim |
+| SQL Server | Sigla "SQL" | Sim |
+| Azure | Sigla "Az" | Sim |
+| Flutter | Sigla "Fl" | Sim |
+| JavaScript | `public/icones/javascript.svg` | Não |
+| TypeScript | `public/icones/typescript.svg` | Não |
+| Angular | `public/icones/angular.svg` | Não |
+| Next.js | `public/icones/nextjs.svg` | Não |
+| Spec-Driven Development | Sigla "SDD" | Não |
+
+Os motivos estão em [Ícones do topo](./plan.md#ícones-do-topo).
+
+## Estado do movimento
+
+`parado` → `ativo` ⇄ `pausado`. Com movimento reduzido, volta a `parado` de qualquer estado. A escolha não
+é guardada: ao recarregar a página, o movimento recomeça. Ver [Estados](./plan.md#estados).
 
 ## Estado do conteúdo
 

@@ -1,7 +1,7 @@
 # Guia de Conferência
 
-Como verificar se a página atende à [spec](./spec.md). Os comandos passam a existir na Etapa 2 do
-[plano](./plan.md#etapas), e o de testes na Etapa 3.
+Como verificar se a página atende à [spec](./spec.md). Os comandos já existem. Os itens
+sobre o topo animado valem depois da Etapa 7 do [plano](./plan.md#etapas).
 
 ## Antes de começar
 
@@ -16,26 +16,35 @@ Como verificar se a página atende à [spec](./spec.md). Os comandos passam a ex
 | `npm run dev` | Abre a página em `http://localhost:3000` para ver mudanças |
 | `npm run lint` | Nenhum erro |
 | `npm run build` | Termina sem erro e cria a pasta `out` |
-| `npm test` | Os testes existentes passam sobre a pasta `out`, inclusive o limite de 100 palavras e o topo sem rolar em 360 x 640px. Rode depois do build |
+| `npm test` | Os testes existentes passam sobre a pasta `out`, inclusive o limite de 100 palavras, o topo sem rolar em 360 x 640px, os ícones sem cobrir nada e a pausa. Rode depois do build |
 
 ## Conferência manual, antes de publicar
 
 1. **Links**: abra os dois e confirme que chegam aos seus perfis.
-2. **Teclado**: use só Tab e Enter. O foco aparece nos dois links.
-3. **360px**: no modo de celular do Chrome, use 360 x 640. Nome, atuação e os dois links aparecem sem
-   rolar, e não há rolagem para o lado.
-4. **Texto em 200%**: aumente o zoom do navegador para 200%. Nada fica cortado ou sobreposto.
+2. **Teclado**: use só Tab e Enter. O foco aparece nos dois links e no botão de pausa, nessa ordem.
+3. **360px**: no modo de celular do Chrome, use 360 x 640. Nome, atuação, os dois links, os
+   cinco ícones, o botão de pausa e o indicador aparecem sem rolar, e não há rolagem para o lado.
+4. **Texto em 200%**: aumente o zoom do navegador para 200%. Nada fica cortado ou
+   sobreposto, inclusive pelos ícones do topo.
 5. **Leitor de tela**: com o Narrador do Windows, os links são lidos como "LinkedIn de Diego Soares" e
-   "GitHub de Diego Soares".
+   "GitHub de Diego Soares", e o botão, como "Pausar animação" ou "Retomar animação". Os ícones do topo não
+   são lidos.
 6. **Movimento reduzido**: no Windows, desligue "Efeitos de animação" em Configurações >
-   Acessibilidade > Efeitos visuais e recarregue. Os blocos aparecem sem se mover.
+   Acessibilidade > Efeitos visuais e recarregue. Nada se move, e o botão de
+   pausa não aparece.
 7. **Sem JavaScript**: desative o JavaScript nas ferramentas do Chrome e recarregue. Todo o conteúdo
-   aparece.
+   aparece, os ícones ficam parados e o botão de pausa não aparece.
 8. **Lighthouse**: sirva a pasta com `npx serve out`, abra uma janela anônima e rode a análise de
-   desempenho para celular 3 vezes. A nota do meio é 90 ou mais. Se não for, siga a
-   [regra de remoção do motion](./plan.md#animação).
-9. **Textos**: leia tudo e registre sua aprovação em
-   [Decisões de Diego](./plan.md#decisões-de-diego).
+   desempenho para celular 3 vezes. A nota do meio é 90 ou mais. Se não for, siga os
+   [passos de simplificação](./plan.md#se-a-nota-ficar-abaixo-de-90).
+9. **Pausa**: no computador, acione o botão e mova o mouse sobre o topo. Ícones e indicador ficam
+   parados. Acione de novo, e o movimento volta. Repita com o teclado e em um celular.
+10. **Topo no computador**: o nome chama mais atenção que os ícones, e o LinkedIn, mais que o GitHub. Passe
+    o mouse nos dois botões e confirme que o texto continua legível.
+11. **Marcas**: compare os símbolos com a [lista aprovada](./plan.md#ícones-do-topo) e confira se
+    `public/icones/licencas.txt` tem os créditos.
+12. **Textos**: leia tudo e registre sua aprovação em
+    [Decisões de Diego](./plan.md#decisões-de-diego).
 
 ## Depois de publicar
 

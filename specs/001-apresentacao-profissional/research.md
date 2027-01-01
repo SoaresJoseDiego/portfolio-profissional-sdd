@@ -1,8 +1,8 @@
 # Pesquisa: Apresentação Profissional Inicial
 
-**Data**: 2026-12-31 | **Plano**: [plan.md](./plan.md)
+**Data**: 2026-12-31 | **Atualizada em**: 2027-01-01 (seções 6, 7, 10, 11 e 12) | **Plano**: [plan.md](./plan.md)
 
-As versões vêm do registro do npm e da documentação oficial, consultados nesta data.
+As versões vêm do registro do npm e da documentação oficial, consultados em 2026-12-31.
 
 ## 1. Compatibilidade das versões
 
@@ -80,7 +80,8 @@ se a fonte derrubar a nota do Lighthouse.
 **Decisão**: usar `lucide-react` 1.98.0, importando só os ícones usados.
 
 **Motivo**: escolha de Diego. Aceita o React 19, inclui no site só os ícones importados e já os
-esconde do leitor de tela. Os nove ícones propostos no plano foram conferidos no pacote publicado.
+esconde do leitor de tela. Os nove ícones dos cartões e das etiquetas foram conferidos no pacote
+publicado. O topo usa também `Pause`, `Play` e `ChevronDown`, só nos controles.
 
 **Limites**: os logos de marcas foram removidos na versão 1, e os do GitHub e do LinkedIn não estão no
 pacote. O componente base é marcado como de cliente, conforme o código publicado.
@@ -93,15 +94,26 @@ pacote. O componente base é marcado como de cliente, conforme o código publica
 
 ## 7. Animação
 
-**Decisão**: usar `motion` 15.1.0, com `whileInView` só na posição, em um único componente de
-cliente.
+**Decisão**: manter o `motion` 15.1.0. Nos blocos de Competências e Tecnologias, `whileInView` só na
+posição. No topo, CSS para a flutuação e Motion para a entrada e a reação ao mouse.
 
 **Motivo**: escolha de Diego. Aceita o React 19 e desliga animações de posição quando o sistema pede
 menos movimento. A documentação diz que o estado inicial vai para o HTML gerado. Por isso, a
 transparência não é animada: sem JavaScript, o conteúdo ficaria escondido.
 
+**Topo**:
+
+- A flutuação em CSS muda só `transform`, não ocupa o JavaScript a cada quadro e para com
+  `animation-play-state`.
+- `useAnimate` devolve controles com `pause()` e `play()`, usados na entrada. `useMotionValue` e
+  `useSpring` suavizam a reação ao mouse, e `jump()` congela a posição na pausa. Os métodos foram
+  conferidos nos tipos do pacote instalado.
+- O `useReducedMotion` da versão instalada lê a preferência uma vez e não atualiza se ela mudar com a
+  página aberta. Por isso, o topo acompanha a preferência com `matchMedia`.
+
 **Alternativas**:
 
+- Flutuação também com Motion: recusada, porque faria o JavaScript trabalhar sem parar.
 - `LazyMotion` com `domAnimation`: soma perto de 29 KB, pouco menos que os 33 KB do uso comum. A
   documentação não confirma que aceita `whileInView`.
 - `useAnimate` mínimo: só 3,3 KB, mas com código mais manual. É uma opção se Diego quiser manter a
@@ -150,5 +162,69 @@ imagem deles e não será usado. A Direção A tem faixas próprias.
 **polar.sh**: não foi vista. O navegador bloqueou o acesso, e a leitura automática devolveu só texto.
 A Direção B segue apenas a descrição de Diego.
 
+**Framer Plugins**, em [supahero.io](https://supahero.io/hero/framer-plugins): vista no navegador em
+2027-01-01. Princípios aproveitados: fundo escuro, título e botões no centro, blocos arredondados com
+volume nas laterais, em tamanhos e alturas variados, e espaço vazio em volta do texto. Textos, logos,
+imagens e menu não serão usados.
+
 **Contraste**: os valores do plano foram calculados com a fórmula do WCAG. Os protótipos e a página
 final serão conferidos de novo.
+
+## 11. Ícones das tecnologias e marcas
+
+Consulta feita em 2027-01-01. É uma leitura das regras publicadas, não um parecer jurídico.
+
+**Decisão**: usar o símbolo só quando a regra da marca permite este uso: dentro de um bloco 3D, em
+movimento, no topo de um site pessoal. Nos outros casos, usar a sigla (RF-027).
+
+**Sobre o Devicon**: a versão 2.18.0 tem licença MIT, que cobre os arquivos, não as marcas. O próprio
+projeto pede para seguir a regra de cada marca.
+
+| Marca | O que a regra diz | Decisão |
+|-------|-------------------|---------|
+| JavaScript | O logo da comunidade tem licença MIT e uso livre | Símbolo do Devicon |
+| TypeScript | O logo azul serve para divulgação própria. Não pode ter a forma alterada nem virar logo de produto | Símbolo do pacote oficial, porque o Devicon usa outro azul, `#007ACC` |
+| Angular | Licença CC BY 4.0. A versão colorida é aceita quando é preciso um ícone com cor | Símbolo do Devicon, que é o logo atual, com crédito |
+| Next.js | O símbolo sozinho vale onde só aparecem ícones de várias marcas. Não pode ser modificado nem sugerir apoio | Símbolo do Devicon, comparado com o oficial antes do uso |
+| .NET | O repositório da marca permite o logo em conteúdo sobre .NET, com 50px no mínimo e margem livre | Sigla: com a margem, o bloco passaria de 70px e não caberia no celular. O Devicon traz logos antigos |
+| C# | Os ícones oficiais representam a linguagem, sem alteração nem adorno | Sigla: o bloco 3D pode ser visto como adorno |
+| SQL Server e Azure | Logos e ícones exigem licença, e animar é proibido. Os ícones de arquitetura do Azure valem só para diagramas, treinamento e documentação | Sigla |
+| Flutter | Permitido em site pessoal, mas não como elemento principal no topo. Pede aviso legal e distância de outros logos | Sigla |
+| Spec Kit | O projeto tem licença MIT, mas o logo só existe em `.webp`, e não foi encontrada regra de uso da marca | Sigla |
+| LinkedIn | O [in] pode ser link para o próprio perfil, em azul, preto ou branco, sem outras palavras ou símbolos. Só valem arquivos do site da marca | Só o nome em texto no botão. O azul do Devicon, `#0076B2`, também não é o oficial |
+| GitHub | O Invertocat pode ser botão para o próprio perfil, sem alteração e sem outras palavras | Só o nome em texto no botão |
+
+**Não confirmado**: a parte final das regras da Vercel, sobre uso e mau uso, não foi lida por completo.
+Ela precisa ser conferida antes de baixar o símbolo do Next.js.
+
+**Alternativas**:
+
+- Pedir autorização às marcas: possível, mas sem prazo garantido.
+- Usar todos os símbolos do Devicon: recusado, porque contraria as regras da Microsoft e do Flutter.
+- Trazer os SVGs para dentro do HTML: recusado, porque os do Angular e do Next.js repetem nomes internos
+  de degradê e um poderia alterar o outro.
+
+**Fontes**: [Devicon](https://github.com/devicons/devicon),
+[logo do JavaScript](https://github.com/voodootikigod/logo.js),
+[TypeScript](https://www.typescriptlang.org/branding/), [Angular](https://angular.dev/press-kit),
+[Next.js](https://vercel.com/geist/brands), [.NET](https://github.com/dotnet/brand),
+[ícones das linguagens .NET](https://github.com/dotnet/brand/tree/main/logo/language-icons),
+[Microsoft](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks),
+[ícones do Azure](https://learn.microsoft.com/en-us/azure/architecture/icons/),
+[Flutter](https://docs.flutter.dev/brand), [Spec Kit](https://github.com/github/spec-kit),
+[LinkedIn](https://brand.linkedin.com/in-logo), [GitHub](https://brand.github.com/foundations/logo).
+
+## 12. Cores dos botões de contato
+
+**Decisão**: LinkedIn em `#0A66C2` e GitHub em `#232925`, os dois com texto branco. O GitHub tem borda
+`#7C8798`.
+
+**Motivo**: `#0A66C2` é o azul usado no código das páginas de marca do LinkedIn. `#232925` é o "Gray 5" da
+paleta principal do GitHub. Os contrastes, calculados com a fórmula do WCAG, estão em
+[plan.md](./plan.md#botões-do-linkedin-e-do-github).
+
+**Alternativas**: `#101411`, o "Gray 6" do GitHub, recusado porque tem 1,02:1 sobre o fundo e sumiria.
+Escurecer o botão do LinkedIn com o mouse em cima, recusado para manter o azul oficial.
+
+**Fontes**: [LinkedIn](https://brand.linkedin.com/in-logo),
+[cores do GitHub](https://brand.github.com/foundations/color).
