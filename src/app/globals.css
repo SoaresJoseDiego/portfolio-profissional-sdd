@@ -8,6 +8,8 @@
   --color-cinza: #a3acbc;
   --color-traco: #7c8798;
   --color-foco: #ffd166;
+  --color-linkedin: #0a66c2;
+  --color-github: #232925;
   --font-sans: var(--fonte-archivo), system-ui, sans-serif;
 }
 
@@ -29,9 +31,157 @@
   }
 }
 
-/* Com movimento reduzido, os blocos já aparecem no lugar final. */
+/* O topo ocupa a tela e cresce se o conteúdo não couber. Os ícones só usam as áreas `inicio` e `fim`, e por
+   isso não cobrem o conteúdo. No celular elas são faixas, e no computador, colunas. */
+.topo {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  overflow-x: clip;
+  grid-template:
+    'inicio' minmax(88px, 1fr)
+    'conteudo' auto
+    'fim' minmax(88px, 1fr)
+    'controles' 60px
+    / minmax(0, 1fr);
+}
+
+@media (width >= 64rem) {
+  .topo {
+    align-items: center;
+    grid-template:
+      'inicio conteudo fim' minmax(460px, 1fr)
+      'controles controles controles' 72px
+      / minmax(240px, 1fr) minmax(0, 34rem) minmax(240px, 1fr);
+  }
+}
+
+/* A folga guarda espaço para o movimento, e assim o ícone nunca sai da sua área. */
+.icone {
+  --lado: var(--lado-m);
+  --x: var(--x-m);
+  --y: var(--y-m);
+  --tamanho: calc(var(--tamanho-m) * 1px);
+  --folga: 10px;
+  position: absolute;
+  grid-area: var(--lado);
+  top: calc(var(--folga) + var(--y) * (100% - var(--tamanho) - 2 * var(--folga)));
+  left: calc(var(--folga) + var(--x) * (100% - var(--tamanho) - 2 * var(--folga)));
+  width: var(--tamanho);
+  height: var(--tamanho);
+  pointer-events: none;
+}
+
+@media (width >= 64rem) {
+  .icone {
+    --lado: var(--lado-c);
+    --x: var(--x-c);
+    --y: var(--y-c);
+    /* Tamanho cheio a partir de 800px de altura. Em telas baixas, diminui até 64px. */
+    --tamanho: clamp(64px, calc(var(--tamanho-c) * 0.125svh), calc(var(--tamanho-c) * 1px));
+    --folga: 18px;
+  }
+}
+
+.seta {
+  grid-area: controles;
+  place-self: center;
+  pointer-events: none;
+}
+
+/* O 3D fica só no bloco. O símbolo aparece como foi baixado. */
+.bloco {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 24%;
+  background: linear-gradient(145deg, #36425a, #1b2332 55%, #141a26);
+  box-shadow:
+    inset 0 1.5px 1px rgb(255 255 255 / 0.28),
+    inset 0 -3px 5px rgb(0 0 0 / 0.45),
+    0 14px 24px -8px rgb(0 0 0 / 0.65);
+  color: var(--color-branco);
+  font-size: calc(var(--tamanho) * 0.3);
+  font-weight: 650;
+  line-height: 1;
+}
+
+.bloco-claro {
+  background: linear-gradient(145deg, #ffffff, #dfe4ec 55%, #b9c1cf);
+  box-shadow:
+    inset 0 1.5px 1px rgb(255 255 255 / 0.9),
+    inset 0 -3px 5px rgb(60 70 90 / 0.35),
+    0 14px 24px -8px rgb(0 0 0 / 0.65);
+  color: var(--color-fundo);
+}
+
+/* Movimento contínuo do topo. Sem `data-movimento` ativo ou pausado, como sem JavaScript, nada se move. */
+[data-movimento='ativo'],
+[data-movimento='pausado'] {
+  .flutua {
+    animation: flutuar 5.4s ease-in-out infinite;
+  }
+
+  .seta {
+    animation: descer 2.4s ease-in-out infinite;
+  }
+
+  /* Tempos e sentidos diferentes, para os ícones não subirem juntos. */
+  .icone:nth-child(3n + 1) .flutua {
+    animation-duration: 6.2s;
+  }
+
+  .icone:nth-child(3n) .flutua {
+    animation-duration: 7s;
+  }
+
+  .icone:nth-child(even) .flutua {
+    animation-direction: reverse;
+  }
+}
+
+[data-movimento='pausado'] :is(.flutua, .seta) {
+  animation-play-state: paused;
+}
+
+@keyframes descer {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes flutuar {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  30% {
+    transform: translate(3px, -7px);
+  }
+
+  70% {
+    transform: translate(-3px, 6px);
+  }
+}
+
+/* Com movimento reduzido, tudo já aparece no lugar final. */
 @media (prefers-reduced-motion: reduce) {
+  .flutua,
+  .seta {
+    animation: none !important;
+  }
+
+  .icone,
   .entrada {
+    transform: none !important;
+  }
+}
+
+/* O HTML já traz os ícones no começo da entrada. Sem JavaScript, ela não acontece. */
+@media (scripting: none) {
+  .icone {
     transform: none !important;
   }
 }

@@ -174,8 +174,8 @@ final serão conferidos de novo.
 
 Consulta feita em 2027-01-01. É uma leitura das regras publicadas, não um parecer jurídico.
 
-**Decisão**: usar o símbolo de toda tecnologia que tem um, no computador e no celular. A sigla fica só para
-Spec-Driven Development, que não tem símbolo próprio (RF-027).
+**Decisão**: usar o símbolo de toda tecnologia que tem um, no computador e no celular. Spec-Driven
+Development usa o logo do Spec Kit (RF-018). A sigla fica só de reserva (RF-027).
 
 **Motivo**: escolha de Diego, para que as tecnologias sejam reconhecidas de imediato. Ela vale mesmo onde a
 regra da marca restringe este uso: dentro de um bloco 3D, em movimento, no topo de um site pessoal.
@@ -183,12 +183,15 @@ regra da marca restringe este uso: dentro de um bloco 3D, em movimento, no topo 
 ### Risco conhecido e aceito
 
 Em 2027-01-01, Diego conheceu as restrições da tabela abaixo e decidiu usar os símbolos de .NET, C#, SQL
-Server, Azure e Flutter mesmo assim. A decisão não muda as regras nem equivale a uma autorização.
+Server, Azure e Flutter mesmo assim. No mesmo dia, depois da leitura completa das regras da Vercel, aceitou também
+o risco do símbolo do Next.js. As decisões não mudam as regras nem equivalem a uma autorização.
 
 - **O que pode acontecer**: uma marca pode pedir a remoção do símbolo ou tomar outra medida.
 - **O que reduz o risco**: arquivos sem alteração, 3D só no bloco, nada que sugira parceria ou apoio e
   [troca rápida pela sigla](./plan.md#trocar-um-símbolo-por-sigla).
-- **O que continua em desacordo**: o bloco 3D, o movimento, o tamanho no celular e a falta de licença da Microsoft.
+- **O que continua em desacordo**: o bloco 3D, o movimento, o tamanho no celular, a falta de licença da
+  Microsoft, a falta do aviso visível pedido pelo Flutter e a falta da frase visível e da autorização pedidas pela
+  Vercel. Diego decidiu não incluir aviso nem frase na página.
 
 ### Regras das marcas
 
@@ -200,22 +203,23 @@ projeto pede para seguir a regra de cada marca.
 | JavaScript | O logo da comunidade tem licença MIT e uso livre | Símbolo do Devicon |
 | TypeScript | O logo azul serve para divulgação própria. Não pode ter a forma alterada nem virar logo de produto | Símbolo do pacote oficial, porque o Devicon usa outro azul, `#007ACC` |
 | Angular | Licença CC BY 4.0. A versão colorida é aceita quando é preciso um ícone com cor | Símbolo do Devicon, que é o logo atual, com crédito |
-| Next.js | O símbolo sozinho vale onde só aparecem ícones de várias marcas. Não pode ser modificado nem sugerir apoio | Símbolo do Devicon, comparado com o oficial antes do uso |
+| Next.js | O símbolo sozinho vale onde só aparecem ícones de várias marcas. Não pode ser modificado nem sugerir apoio. Usos além de descrever a tecnologia pedem autorização por escrito, e o site deve ter uma frase de atribuição em lugar visível | Símbolo do Devicon, igual ao oficial, com risco aceito: não há autorização, e a frase fica só em `public/icones/licencas.txt` |
 | .NET | O repositório da marca permite o logo em conteúdo sobre .NET, com 50px no mínimo e margem livre | Símbolo oficial, com risco aceito: no celular, fica com cerca de 34 a 39px. O Devicon traz logos antigos |
 | C# | Os ícones oficiais representam a linguagem, sem alteração nem adorno | Símbolo oficial, com risco aceito: o bloco 3D pode ser visto como adorno |
 | SQL Server e Azure | Logos e ícones exigem licença, e animar é proibido. Os ícones de arquitetura do Azure valem só para diagramas, treinamento e documentação | Símbolos oficiais, com risco aceito: não há licença, e os blocos se movem |
-| Flutter | Permitido em site pessoal, mas não como elemento principal no topo. Pede aviso legal, margem livre em volta e distância de outros logos | Símbolo oficial, com risco aceito: fica no topo, perto de outros símbolos. O aviso visível depende de Diego |
-| Spec Kit | O projeto tem licença MIT, mas o logo só existe em `.webp`, e não foi encontrada regra de uso da marca | Sigla "SDD": o ícone representa a prática, que não tem símbolo próprio |
+| Flutter | Permitido em site pessoal, mas não como elemento principal no topo. Pede aviso legal, margem livre em volta e distância de outros logos | Símbolo oficial, com risco aceito: fica no topo, perto de outros símbolos. A página não terá o aviso, por decisão de Diego |
+| Spec Kit | O projeto tem licença MIT, mas o logo só existe em `.webp`, e não foi encontrada regra de uso da marca | Logo oficial em `.webp`, sem redesenho nem alteração, por decisão de Diego em 2027-01-01 |
 | LinkedIn | O [in] pode ser link para o próprio perfil, em azul, preto ou branco, sem outras palavras ou símbolos. Só valem arquivos do site da marca | Só o nome em texto no botão. O azul do Devicon, `#0076B2`, também não é o oficial |
 | GitHub | O Invertocat pode ser botão para o próprio perfil, sem alteração e sem outras palavras | Só o nome em texto no botão |
 
-**Não confirmado**: a parte final das regras da Vercel, sobre uso e mau uso, não foi lida por completo.
-Ela precisa ser conferida antes de baixar o símbolo do Next.js.
+**Vercel**: a parte final das regras, sobre uso e mau uso, foi lida em 2027-01-01, antes de o símbolo do Next.js
+ser usado. O resultado está na tabela.
 
-### Arquivos dos cinco símbolos
+### Arquivos dos símbolos
 
-Conferidos em 2027-01-01, em blocos de 48 e 56px. O resultado está em
-[Legibilidade no celular](./plan.md#legibilidade-no-celular).
+Consultados em 2027-01-01. Os cinco do celular foram conferidos em blocos de 48 e 56px, e o do Spec Kit, de 64 a
+120px. Os resultados estão em [Legibilidade no celular](./plan.md#legibilidade-no-celular) e
+[Legibilidade do Spec Kit](./plan.md#legibilidade-do-spec-kit).
 
 | Símbolo | Arquivo | Por que é o atual |
 |---------|---------|-------------------|
@@ -224,12 +228,19 @@ Conferidos em 2027-01-01, em blocos de 48 e 56px. O resultado está em
 | SQL Server | [`1065066-Icon-SQLServer-16x16`](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/1065066-Icon-SQLServer-16x16) | É o ícone da [página do produto](https://www.microsoft.com/en-us/sql-server). Apesar do nome, é um SVG e pode ser ampliado |
 | Azure | [`logo_azure.svg`](https://learn.microsoft.com/en-us/media/logos/logo_azure.svg) | Vem do site de documentação da Microsoft |
 | Flutter | Logo sem texto, na [página da marca](https://flutter.dev/brand) | É o que a página oferece hoje. O do Devicon tem outras cores |
+| JavaScript | [`javascript-original.svg`](https://github.com/devicons/devicon/blob/v2.18.0/icons/javascript/javascript-original.svg) | Devicon 2.18.0, com o logo da comunidade |
+| TypeScript | `ts-logo-256.svg`, dentro do [pacote oficial](https://www.typescriptlang.org/branding/typescript-design-assets.zip) | É o logo quadrado da página da marca, com o azul `#3178C6` |
+| Angular | [`angular-original.svg`](https://github.com/devicons/devicon/blob/v2.18.0/icons/angular/angular-original.svg) | Devicon 2.18.0, com o logo colorido |
+| Next.js | [`nextjs-original.svg`](https://github.com/devicons/devicon/blob/v2.18.0/icons/nextjs/nextjs-original.svg) | Devicon 2.18.0. Comparado em 2027-01-01 com o [oficial](https://vercel.com/geist/brands) para fundo claro: o desenho é o mesmo |
+| Spec Kit | [`logo_small.webp`](https://github.com/github/spec-kit/blob/main/media/logo_small.webp) | Está no repositório oficial. Tem 200 x 200px e 6 KB, o bastante para o bloco. O `logo_large.webp` tem 47 KB |
 
 A Microsoft não informa a versão dos ícones do SQL Server e do Azure, e o Flutter não informa a do logo.
 "Atual" quer dizer o que os sites oficiais mostram nessa data.
 
 **Alternativas**:
 
+- Sigla "SDD" no lugar do logo do Spec Kit: era a proposta anterior, por ser uma prática. Recusada por Diego.
+  Continua como reserva.
 - Siglas nos cinco: era a proposta anterior, que seguia as regras das marcas. Recusada por Diego. Continua
   pronta para uso, se for preciso remover um símbolo.
 - Pedir autorização às marcas: possível, mas sem prazo garantido.

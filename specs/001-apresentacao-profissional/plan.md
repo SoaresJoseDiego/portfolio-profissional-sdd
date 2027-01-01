@@ -24,10 +24,13 @@ Esta tabela é o registro das aprovações, inclusive a exigida pelo CS-007.
 | Título do bloco de tecnologias | Ver RF-005 | Definido | "Tecnologias e práticas que aplico", 2026-12-31 |
 | Topo animado, no estilo da referência | Ver [Topo Animado](#topo-animado) | Definido na spec | Aprovado como requisito, 2027-01-01 |
 | Símbolos de .NET, C#, SQL Server, Azure e Flutter no topo, no computador e no celular, mesmo com as restrições das marcas | Ver [risco aceito](./research.md#risco-conhecido-e-aceito) | Definido | Usar os símbolos, com o risco aceito, 2027-01-01 |
-| Aviso curto e visível de que o site não tem vínculo com as marcas | Incluir. Ver [Sem sugerir parceria](#sem-sugerir-parceria) | Antes de implementar a Etapa 7 | Pendente |
-| Visual do topo pronto, no celular e no computador | Decidir vendo a página | Fim da Etapa 7 | Pendente |
+| Símbolo de Spec-Driven Development no topo: logo do Spec Kit ou sigla | Sigla, por ser uma prática | Definido | Logo oficial do Spec Kit, sem alteração, 2027-01-01 |
+| Aviso curto e visível de que o site não tem vínculo com as marcas | Incluir, porque o Flutter pede um aviso. Ver [Sem sugerir parceria](#sem-sugerir-parceria) | Definido | Não incluir, 2027-01-01 |
+| Símbolo do Next.js no topo, mesmo com a regra da Vercel que pede uma frase visível e autorização para parte dos usos | Trocar pela sigla "N". Ver [risco aceito](./research.md#risco-conhecido-e-aceito) | Definido | Manter o símbolo, com o risco aceito e sem frase visível, 2027-01-01 |
+| Visual do topo pronto, no celular e no computador | Decidir vendo a página | Fim da Etapa 7 | Aprovado, 2027-01-01 |
 | Hospedagem: Vercel ou Cloudflare Pages, e forma de publicar: envio da pasta `out` ou repositório conectado | Vercel | Na Etapa 8, antes de publicar | Pendente |
 | Textos da página, título e descrição de busca, e nomes do botão de pausa | Ver [data-model.md](./data-model.md) | Na Etapa 8, antes de publicar | Pendente |
+| Merge de `feature/home` na `main` | Só depois da aprovação dos textos | Na Etapa 8 | Pendente |
 
 ## Contexto Técnico
 
@@ -194,7 +197,7 @@ Computador (a partir de 1024px)            Celular e tablet
 │ [.NET]     Diego            [Ng] │       │       Diego        │
 │            Soares      [Az]      │       │       Soares       │
 │    [N]   Desenvolvedor…          │       │   Desenvolvedor…   │
-│        [LinkedIn] [GitHub] [SDD] │       │ [LinkedIn][GitHub] │
+│        [LinkedIn] [GitHub] [Kit] │       │ [LinkedIn][GitHub] │
 │  [Fl]                            │       │   [Az]     [Fl]    │
 │                ⌄              ⏸  │       │         ⌄       ⏸  │
 └──────────────────────────────────┘       └────────────────────┘
@@ -222,7 +225,7 @@ O desenho mostra a ideia, não as posições finais.
 | Movimento | Feito por | Detalhe |
 |-----------|-----------|---------|
 | Flutuação | CSS | Contínua, de 5 a 7 segundos por ciclo, com tempos diferentes. Muda só `transform` |
-| Indicador de rolagem | CSS | Poucos pixels para baixo e para cima |
+| Indicador de rolagem | CSS | No máximo 6px para baixo e para cima |
 | Entrada | Motion | Uma vez, em menos de 1 segundo. Muda posição e tamanho, sem mudar a proporção, girar ou inclinar. Nunca muda a transparência |
 | Reação ao mouse | Motion | Só com mouse e no desenho de computador. Cada ícone se desloca conforme seu tamanho |
 
@@ -242,6 +245,8 @@ O estado fica em um só lugar e controla os quatro movimentos.
 - **Pausar**: a flutuação e o indicador param onde estão (`animation-play-state: paused`), a entrada é
   pausada e a reação ao mouse é congelada na posição atual (CS-010).
 - **Retomar**: tudo continua de onde parou.
+- **Pausa mantida**: se a pessoa pausar, ligar o movimento reduzido e depois desligá-lo com a página aberta, o
+  topo volta a `pausado`, não a `ativo`. Ao recarregar a página, o movimento recomeça.
 - **Botão**: usa os ícones `Pause` e `Play` do Lucide, com nome em `aria-label`. Tem 44 x 44px, fica no
   canto inferior direito e vem depois dos dois links na ordem da tecla Tab. Não usa `aria-pressed`,
   porque o nome já muda.
@@ -252,11 +257,11 @@ O estado fica em um só lugar e controla os quatro movimentos.
 
 ### Ícones do topo
 
-Nove ícones mostram o símbolo da tecnologia e um mostra a sigla (RF-027). O bloco 3D é desenhado com CSS:
+Os dez ícones mostram um símbolo (RF-027). O de Spec-Driven Development é o logo do Spec Kit. O bloco 3D é desenhado com CSS:
 degradê, luz na borda e sombra fixa. O efeito fica só no bloco. As regras das marcas, os endereços dos
 arquivos e o risco aceito estão em [research.md](./research.md#11-ícones-das-tecnologias-e-marcas).
 
-| Tecnologia | O que aparece | Origem do SVG | Situação |
+| Tecnologia | O que aparece | Origem do arquivo | Situação |
 |------------|---------------|---------------|----------|
 | .NET * | Símbolo | Repositório oficial da marca | Risco aceito |
 | C# * | Símbolo | Repositório oficial da marca | Risco aceito |
@@ -266,20 +271,23 @@ arquivos e o risco aceito estão em [research.md](./research.md#11-ícones-das-t
 | JavaScript | Símbolo | Devicon | Licença MIT |
 | TypeScript | Símbolo | Pacote oficial. O azul do Devicon é diferente | Uso permitido |
 | Angular | Símbolo | Devicon | CC BY 4.0, que pede crédito |
-| Next.js | Símbolo | Devicon | Permitido onde só aparecem ícones de várias marcas |
-| Spec-Driven Development | Sigla "SDD" | Não há | É uma prática, sem símbolo próprio |
+| Next.js | Símbolo | Devicon, igual ao oficial | Risco aceito |
+| Spec-Driven Development | Símbolo do Spec Kit, em `.webp` | Repositório oficial do Spec Kit | Licença MIT. Não foi encontrada regra de uso da marca |
 
 \* Aparecem também no celular.
 
 - **Sem alteração**: o símbolo não é recortado, recolorido, arredondado, girado nem recebe sombra, filtro ou
   brilho. O quadrado do .NET mantém os cantos retos. A proporção original é sempre mantida.
 - **Arquivos locais**: ficam em `public/icones/`, exibidos com `next/image`, que serve arquivos `.svg` sem
-  conversão. Como são arquivos separados, os degradês e estilos de um não afetam os do outro.
+  conversão. O `.webp` do Spec Kit precisa da propriedade `unoptimized`, porque a exportação estática não
+  otimiza imagens. Como são arquivos separados, os degradês e estilos de um não afetam os do outro.
 - **Tamanho**: o símbolo ocupa cerca de 70% do bloco, com espaço livre em volta.
 - **Fundo**: bloco escuro para os cinco do celular. O símbolo preto do Next.js pode precisar de um bloco
-  claro, o que se decide vendo a página.
-- **Sigla**: usa cores próprias do site, sem imitar logos, e contraste mínimo de 4,5:1.
-- **Créditos**: `public/icones/licencas.txt` guarda origem, data e licença ou dono de cada arquivo.
+  claro, o que se decide vendo a página. O do Spec Kit fica em bloco escuro, onde a borda branca do
+  logo aparece.
+- **Sigla**: fica só de reserva, para o caso de um símbolo ser removido. Usa cores próprias do site, sem imitar logos, e contraste mínimo de 4,5:1.
+- **Créditos**: `public/icones/licencas.txt` guarda origem, data e licença ou dono de cada arquivo, com o texto
+  da licença MIT para o Devicon e o Spec Kit.
 - Baixar os arquivos faz parte da implementação. O Devicon não vira dependência: são só três arquivos.
 
 #### Legibilidade no celular
@@ -294,6 +302,12 @@ Os cinco SVGs foram conferidos em 2027-01-01, em uma folha de teste com blocos d
 | SQL Server | Legível | O desenho atual é cheio. O antigo, de linhas finas, perde detalhes |
 | Azure | Legível | Sem ressalvas |
 | Flutter | Legível | A parte azul-escura tem menos contraste no bloco escuro, mas a forma continua reconhecível |
+
+#### Legibilidade do Spec Kit
+
+O logo foi conferido em 2027-01-01, no Chrome, em blocos de 64 a 120px, com o símbolo em 70% do bloco. O broto
+é reconhecível em todos, inclusive no de 64px em uma tela comum. Como ele ocupa só o centro do logo, o bloco
+deve ter 80px ou mais, se o espaço permitir. Ele não aparece no celular (RF-022).
 
 #### Trocar um símbolo por sigla
 
@@ -312,11 +326,9 @@ símbolo ou sigla.
 - Os símbolos ficam misturados, sem título como "parceiros", "certificado" ou "apoio" e sem link para as marcas.
 - Nenhum deles aparece maior que o nome, junto do nome ou dentro dos botões.
 - `licencas.txt` diz que as marcas são dos seus donos e que o site não tem vínculo com elas.
-- **Aviso visível, pendente**: a regra do Flutter pede um aviso perto do primeiro uso do logo. Como é texto
-  novo na página e não está na spec, Diego decide. Proposta, em letra pequena no fim da página: "As marcas
-  pertencem aos seus donos. Este site não tem vínculo com elas nem apoio delas." São 16 palavras, e o total
-  ficaria perto de 86. Se aprovado, a spec, o contrato e o modelo de conteúdo são atualizados antes. No fim
-  da página, ele ainda não cumpre à risca a posição e o texto pedidos pelo Flutter.
+- **Sem aviso visível**: a regra do Flutter pede um aviso perto do primeiro uso do logo. Em 2027-01-01, Diego
+  decidiu que a página não terá esse aviso. Ele faz parte do risco aceito. A mesma decisão vale para a frase de
+  atribuição pedida pela Vercel, que fica só em `licencas.txt`.
 
 ### Botões do LinkedIn e do GitHub
 
@@ -376,8 +388,8 @@ faltam estão em [tasks.md](./tasks.md).
 | 7. Topo animado | Lighthouse antes. Topo centralizado e botões, ícones e blocos 3D, movimento com pausa, testes novos e Lighthouse depois | Vê o topo no celular e no computador, confere se reconhece cada símbolo, usa a pausa com mouse, toque e teclado e compara as notas |
 | 8. Publicação | Conferência final, escolha da hospedagem, **aprovação dos textos** e publicação. Depois: inspeção no Google Search Console (RF-012, CS-006) | Segue o [quickstart.md](./quickstart.md) |
 
-Os protótipos são descartáveis: servem para a escolha e guiam o visual dos blocos. São apagados no fim
-da Etapa 5, com o aval de Diego. O código deles não vai para a página sem ser revisto.
+Os protótipos são descartáveis: servem para a escolha e guiam o visual dos blocos. São apagados
+na Etapa 8, só depois do aval de Diego. O código deles não vai para a página sem ser revisto.
 
 ## Testes
 
@@ -388,14 +400,14 @@ negócio.
 |-------|----------------|
 | **Conteúdo**: nome, atuação, 4 competências, 12 tecnologias e práticas, idioma, título e descrição. Roda com e sem JavaScript, e confere que nada está transparente nem bloqueia a indexação. Conta as palavras visíveis: no máximo 100 (CS-001) | Um texto que some ou muda sem querer afeta o objetivo central e a verdade do conteúdo. A animação não pode esconder nada, e um bloqueio tiraria a página das buscas. O limite de palavras protege a leitura em 30 segundos |
 | **Links**: endereço exato, nome acessível, alcance por Tab e foco visível. **Ampliar**: o botão de pausa é o próximo na ordem | Um link errado faz Diego perder o contato, e o erro não aparece no build |
-| **Tela de 360 x 640px**: sem rolagem horizontal. Nome, atuação e os links do LinkedIn e do GitHub visíveis sem rolar (CS-002). **Ampliar** com o botão de pausa e o indicador (RF-025, RF-029) | Um ajuste visual pode quebrar o celular sem ninguém notar no computador |
+| **Tela de 360 x 640px**: sem rolagem horizontal. Nome, atuação e os links do LinkedIn e do GitHub visíveis sem rolar (CS-002). **Ampliar** com o botão de pausa e o indicador (RF-025, RF-029). A altura do topo e o indicador também são conferidos em 1280 x 800px (RF-028) | Um ajuste visual pode quebrar o celular sem ninguém notar no computador |
 | **Movimento reduzido**: com essa preferência ligada, os dois blocos já aparecem no lugar final e não saem dele. **Ampliar** com os ícones, o indicador, o mouse e a ausência do botão (CS-009) | A spec exige que nada se mova, e um salto de poucos pixels é difícil de notar a olho |
-| **Ícones sem cobrir nada (novo)**: em 360 x 640px, 1024 x 768px e 1280 x 800px, em vários pontos da flutuação e com o mouse nos cantos. Também confere dez ícones no computador e cinco no celular (CS-008, RF-022) | Uma sobreposição pode durar só um instante do ciclo e passar despercebida |
-| **Pausa (novo)**: aciona pelo teclado, move o mouse, confere que nada mudou de lugar e retoma. Confere os dois nomes do botão (CS-010) | São vários movimentos diferentes, e um deles pode continuar depois da pausa |
-| **Acessibilidade com axe**: regras do WCAG até o nível AA | Pega erros de contraste, nomes e estrutura a cada mudança |
+| **Ícones sem cobrir nada (novo)**: em 360 x 640px, 1024 x 768px e 1280 x 800px, durante a entrada, em vários pontos da flutuação e com o mouse nos cantos. Confere que os ícones reagem ao mouse e que nome, atuação e links não saem do lugar (RF-020). Também confere dez ícones no computador e cinco no celular (CS-008, RF-022) | Uma sobreposição pode durar só um instante do ciclo e passar despercebida |
+| **Pausa (novo)**: aciona pelo teclado, move o mouse, confere que nada mudou de lugar e retoma. Confere os dois nomes do botão e que a pausa é mantida depois de ligar e desligar o movimento reduzido (CS-010) | São vários movimentos diferentes, e um deles pode continuar depois da pausa |
+| **Acessibilidade com axe**: regras do WCAG até o nível AA. **Ampliar** com o contraste dos dois botões, também com o mouse em cima e com foco (RF-030) | Pega erros de contraste, nomes e estrutura a cada mudança |
 
 O teste dos ícones avança a animação de CSS direto para cada ponto, sem esperar o ciclo inteiro. O teste
-de conteúdo continua valendo sem mudança: com a sigla "SDD", a página tem cerca de 70 palavras. Texto
+de conteúdo continua valendo sem mudança: os ícones não acrescentam palavras, e a página tem cerca de 70 palavras. Texto
 desenhado dentro de um símbolo não entra na conta. A legibilidade dos símbolos é conferida a olho.
 
 O teste de links não abre o GitHub nem o LinkedIn, pois falharia por motivos externos. O destino real
@@ -458,7 +470,7 @@ src/
 tests/
 └── pagina.spec.ts
 public/
-└── icones/                 # novo: nove símbolos em SVG e licencas.txt
+└── icones/                 # novo: nove símbolos em SVG, um em WebP e licencas.txt
 .gitignore
 package.json                # e package-lock.json
 tsconfig.json
@@ -491,7 +503,7 @@ playwright.config.ts
 | A referência polar.sh não pôde ser vista | A Direção B segue a descrição de Diego, que confere o protótipo |
 | Atualizar para TypeScript 7 ou ESLint 10 quebra o lint | Manter as versões travadas até o `eslint-config-next` aceitar |
 | O topo animado pode baixar a nota, que hoje é 100 | Medir antes e depois, e seguir os [passos de simplificação](#se-a-nota-ficar-abaixo-de-90) |
-| O uso de cinco símbolos contraria regras das marcas, e uma delas pode pedir a remoção | Risco aceito por Diego em 2027-01-01. Se houver pedido, [trocar pela sigla](#trocar-um-símbolo-por-sigla) e publicar de novo |
+| O uso de seis símbolos (.NET, C#, SQL Server, Azure, Flutter e Next.js) contraria regras das marcas, e uma delas pode pedir a remoção | Risco aceito por Diego em 2027-01-01. Se houver pedido, [trocar pela sigla](#trocar-um-símbolo-por-sigla) e publicar de novo |
 | Uma marca pode mudar o símbolo ou suas regras | Conferir as fontes de novo na hora de baixar. Símbolo novo: usar o atual. Regra nova: avisar Diego |
 | Um símbolo pode ficar pouco legível em um celular real | Aumentar o bloco até 56px. Se ainda não der para reconhecer, levar a Diego a troca pela sigla |
 | Os ícones podem chamar mais atenção que o nome | Movimento pequeno e conferência visual de Diego no fim da Etapa 7 |

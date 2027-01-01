@@ -44,11 +44,13 @@ sobre o topo animado valem depois da Etapa 7 do [plano](./plan.md#etapas).
 11. **Símbolos no celular**: em um celular real, confirme que reconhece .NET, C#, SQL Server, Azure e Flutter
     sem ampliar a tela, parados e em movimento.
 12. **Marcas**: compare os símbolos com a [lista](./plan.md#ícones-do-topo) e com os
-    [arquivos oficiais](./research.md#arquivos-dos-cinco-símbolos). Forma e cores são iguais, e o efeito 3D
-    está só no bloco. Só Spec-Driven Development aparece como sigla. Nada na página sugere parceria ou apoio, e
+    [arquivos oficiais](./research.md#arquivos-dos-símbolos). Forma e cores são iguais, e o efeito 3D
+    está só no bloco. Spec-Driven Development aparece com o logo do Spec Kit, e nenhum ícone mostra sigla. Nada na página sugere parceria ou apoio, e
     `public/icones/licencas.txt` tem a origem e os créditos.
-13. **Textos**: leia tudo e registre sua aprovação em
-    [Decisões de Diego](./plan.md#decisões-de-diego).
+13. **Movimento no computador**: recarregue a página. Os ícones entram de forma suave, flutuam levemente e reagem
+    pouco ao mouse. Nome, atuação e links já aparecem desde o início e não saem do lugar.
+
+A aprovação dos textos é pedida depois, na T036 de [tasks.md](./tasks.md).
 
 ## Se for preciso remover um símbolo
 

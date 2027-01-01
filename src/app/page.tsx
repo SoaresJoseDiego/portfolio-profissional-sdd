@@ -7,7 +7,12 @@ import { perfil } from '@/conteudo/perfil'
 export default function Pagina() {
   return (
     <main>
-      <Topo nome={perfil.nome} atuacao={perfil.atuacao} canais={perfil.canais} />
+      <Topo
+        nome={perfil.nome}
+        atuacao={perfil.atuacao}
+        canais={perfil.canais}
+        botaoDePausa={perfil.botaoDePausa}
+      />
       <Entrada>
         <Competencias titulo={perfil.competencias.titulo} frases={perfil.competencias.frases} />
       </Entrada>

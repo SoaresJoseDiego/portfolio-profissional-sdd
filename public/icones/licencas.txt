@@ -1,0 +1,100 @@
+ÍCONES DO TOPO: ORIGEM, DONOS E LICENÇAS
+
+As marcas e os símbolos abaixo pertencem aos seus donos. Este site não tem vínculo com essas marcas, nem é
+patrocinado, certificado ou apoiado por elas.
+
+Todos os arquivos foram baixados em 2027-01-01 e são usados sem alteração.
+
+dotnet.svg      .NET
+  Origem: https://github.com/dotnet/brand/blob/main/logo/dotnet-logo.svg
+  Dono: autores do .NET. Regras: https://github.com/dotnet/brand
+
+csharp.svg      C#
+  Origem: https://github.com/dotnet/brand/blob/main/logo/language-icons/csharp-72.svg
+  Dono: autores do .NET. Regras: https://github.com/dotnet/brand
+
+sqlserver.svg   SQL Server
+  Origem: https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/1065066-Icon-SQLServer-16x16
+  Dono: Microsoft
+
+azure.svg       Azure
+  Origem: https://learn.microsoft.com/en-us/media/logos/logo_azure.svg
+  Dono: Microsoft
+
+flutter.svg     Flutter
+  Origem: https://flutter.dev/brand (Logomark, SVG)
+  Dono: Google LLC
+
+javascript.svg  JavaScript
+  Origem: https://github.com/devicons/devicon/blob/v2.18.0/icons/javascript/javascript-original.svg
+  Licença do arquivo: MIT, do Devicon (texto abaixo). Logo da comunidade: https://github.com/voodootikigod/logo.js
+
+typescript.svg  TypeScript
+  Origem: https://www.typescriptlang.org/branding/typescript-design-assets.zip (ts-logo-256.svg)
+  Dono: Microsoft. Regras: https://www.typescriptlang.org/branding/
+
+angular.svg     Angular
+  Origem: https://github.com/devicons/devicon/blob/v2.18.0/icons/angular/angular-original.svg
+  Crédito: logo do Angular, de Google LLC, com licença CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Fonte do logo: https://angular.dev/press-kit
+  Licença do arquivo: MIT, do Devicon (texto abaixo)
+
+nextjs.svg      Next.js
+  Origem: https://github.com/devicons/devicon/blob/v2.18.0/icons/nextjs/nextjs-original.svg
+  Dono: Vercel, Inc. Regras: https://vercel.com/geist/brands
+  Licença do arquivo: MIT, do Devicon (texto abaixo)
+  Vercel, the Vercel design, Next.js and related marks, designs and logos are trademarks or registered
+  trademarks of Vercel, Inc. or its affiliates in the US and other countries.
+
+speckit.webp    Spec Kit, usado para Spec-Driven Development
+  Origem: https://github.com/github/spec-kit/blob/main/media/logo_small.webp
+  Dono: GitHub, Inc. Licença do arquivo: MIT, do Spec Kit (texto abaixo)
+
+
+---------------------------------------------------------------- Licença do Devicon
+
+The MIT License (MIT)
+
+Copyright (c) 2015 konpa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+---------------------------------------------------------------- Licença do Spec Kit
+
+MIT License
+
+Copyright GitHub, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

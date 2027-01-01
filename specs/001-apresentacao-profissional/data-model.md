@@ -71,7 +71,7 @@ feitas só com informações da spec.
 |-------|-------|
 | Tecnologia | Uma das dez do RF-018, sem repetição e sempre presente no RF-004 |
 | Sigla | Obrigatória, mesmo quando há símbolo. Só aparece se não houver símbolo |
-| Símbolo | Opcional. SVG local, sem alteração. Apagar este campo faz a sigla aparecer |
+| Símbolo | Opcional. Arquivo local, em SVG ou WebP, sem alteração. Apagar este campo faz a sigla aparecer |
 | Lado, posição e tamanho | Cinco ícones de cada lado no computador, em tamanhos e alturas variados |
 | No celular | Sim para .NET, C#, SQL Server, Azure e Flutter. Não para os outros |
 
@@ -86,14 +86,15 @@ feitas só com informações da spec.
 | TypeScript | `typescript.svg` | TS | Não |
 | Angular | `angular.svg` | Ng | Não |
 | Next.js | `nextjs.svg` | N | Não |
-| Spec-Driven Development | Não tem | SDD, a única que aparece | Não |
+| Spec-Driven Development | `speckit.webp`, o logo do Spec Kit | SDD | Não |
 
 A origem de cada arquivo e os passos da troca estão em [Ícones do topo](./plan.md#ícones-do-topo).
 
 ## Estado do movimento
 
-`parado` → `ativo` ⇄ `pausado`. Com movimento reduzido, volta a `parado` de qualquer estado. A escolha não
-é guardada: ao recarregar a página, o movimento recomeça. Ver [Estados](./plan.md#estados).
+`parado` → `ativo` ⇄ `pausado`. Com movimento reduzido, volta a `parado` de qualquer estado. Se a
+preferência for desligada com a página aberta, a pausa é mantida: volta a `pausado` se a pessoa tinha pausado, e a
+`ativo` se não tinha. A escolha não é guardada: ao recarregar a página, o movimento recomeça. Ver [Estados](./plan.md#estados).
 
 ## Estado do conteúdo
 

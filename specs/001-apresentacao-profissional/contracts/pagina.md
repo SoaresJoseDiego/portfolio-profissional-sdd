@@ -22,8 +22,8 @@ lida por leitores de tela (RF-024, RF-029).
 
 ## Ícones do topo
 
-- Cada ícone mostra o símbolo da tecnologia, com forma e cores originais. Só Spec-Driven Development, que não
-  tem símbolo próprio, mostra a sigla "SDD" (RF-027).
+- Cada ícone mostra o símbolo da tecnologia, com forma e cores originais. O de Spec-Driven Development é o
+  logo do Spec Kit (RF-018, RF-027).
 - O efeito 3D fica no bloco, nunca no símbolo.
 - Os símbolos vêm do próprio site, sem pedidos a outros endereços.
 - Os cinco símbolos do celular são reconhecíveis sem ampliar a tela.
@@ -51,7 +51,8 @@ lida por leitores de tela (RF-024, RF-029).
 - Os ícones do topo entram uma vez, flutuam sem parar e, com mouse no computador, reagem a ele. Nome,
   atuação e links não se movem.
 - Competências e Tecnologias têm animação de entrada, uma vez.
-- Depois da pausa, nada se move no topo até a pessoa retomar (CS-010).
+- Depois da pausa, nada se move no topo até a pessoa retomar, mesmo que ela ligue e desligue o movimento
+  reduzido (CS-010).
 - Com movimento reduzido no sistema, nada se move e o botão de pausa não aparece (CS-009).
 - Sem JavaScript, todo o conteúdo e os dois links aparecem e funcionam. Os ícones e o indicador ficam
   parados, e o botão de pausa não aparece.
@@ -63,6 +64,7 @@ lida por leitores de tela (RF-024, RF-029).
 - Dez ícones a partir de 1024px de largura e cinco abaixo disso (RF-022).
 - Nenhum ícone cobre o nome, a atuação, os links ou o botão, nem impede o clique neles (CS-008).
 - Texto dos botões com contraste mínimo de 4,5:1 em todos os estados (RF-030).
-- Nome, atuação, os dois links, o botão de pausa e o indicador visíveis sem rolar em 360 x 640px (CS-002).
+- Nome, atuação, os dois links, o botão de pausa e o indicador visíveis sem rolar em 360 x 640px
+  (CS-002, RF-025, RF-029).
 - No máximo 100 palavras visíveis (CS-001).
 - Nada cortado ou sobreposto com o texto em 200%.

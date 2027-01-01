@@ -47,6 +47,10 @@ export const perfil = {
       'Spec-Driven Development (SDD)',
     ],
   },
+  botaoDePausa: {
+    pausar: 'Pausar animação',
+    retomar: 'Retomar animação',
+  },
   busca: {
     titulo: 'Diego Soares: Desenvolvedor de Software Full Stack',
     descricao: 'Diego Soares é Desenvolvedor de Software Full Stack, com foco em back-end .NET.',
