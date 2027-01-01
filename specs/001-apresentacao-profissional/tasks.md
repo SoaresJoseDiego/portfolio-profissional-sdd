@@ -213,9 +213,9 @@ sem rolar, nenhum ícone cobre o conteúdo e a pausa para todo o movimento.
 - [X] T053 Rodar `npm run lint`, `npm run build` e `npm test`. Medir o Lighthouse para celular 3 vezes sobre `out` e anotar em "Medições" deste `tasks.md`. Abaixo de 90 na nota do meio, seguir um passo por vez de "Se a nota ficar abaixo de 90" de `plan.md` e medir de novo. O passo 4 muda a spec e é uma **PARADA** (CS-005)
 - [X] T054 Ver a página de `out` no navegador em 360 x 640px, 768px, 1024px e 1280px, com texto em 200% e sem JavaScript. Corrigir em `src/blocos/` e `src/app/globals.css` cortes, sobreposições e ícones que chamem mais atenção que o nome (RF-001, RF-023, RF-028)
 - [X] T055 [US1] **PARADA**: deixar a página aberta para Diego com `npx serve out` e informar o endereço para o computador e para o celular na mesma rede. Ele confere os itens 2, 3, 6 e 9 a 13 de `specs/001-apresentacao-profissional/quickstart.md` e as notas. Registrar a resposta, com data, em "Visual do topo pronto" nas "Decisões de Diego" de `specs/001-apresentacao-profissional/plan.md`
-- [ ] T023 [US1] **Movida. PARADA**: Diego compara a página com "Estrutura" e "Tela" de `specs/001-apresentacao-profissional/contracts/pagina.md` e confere Competências e Tecnologias com o protótipo escolhido. Os protótipos só são apagados na T056
-- [ ] T026 [US2] **Movida. PARADA**: Diego abre os dois links em `out/index.html`, servido com `npx serve out`, usando mouse, toque e teclado, e confirma que são os perfis dele
-- [ ] T034 **Movida. PARADA**: Diego vê a entrada de Competências e Tecnologias e as notas registradas neste `tasks.md`
+- [X] T023 [US1] **Movida. PARADA**: Diego compara a página com "Estrutura" e "Tela" de `specs/001-apresentacao-profissional/contracts/pagina.md` e confere Competências e Tecnologias com o protótipo escolhido. Os protótipos só são apagados na T056
+- [X] T026 [US2] **Movida. PARADA**: Diego abre os dois links em `out/index.html`, servido com `npx serve out`, usando mouse, toque e teclado, e confirma que são os perfis dele
+- [X] T034 **Movida. PARADA**: Diego vê a entrada de Competências e Tecnologias e as notas registradas neste `tasks.md`
 
 **Conferência**: os sete testes passam, a nota do meio é 90 ou mais, e Diego aprovou o topo e fez as conferências
 das T023, T026 e T034.
