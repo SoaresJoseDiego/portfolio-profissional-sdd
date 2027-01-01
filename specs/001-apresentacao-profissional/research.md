@@ -174,8 +174,23 @@ final serão conferidos de novo.
 
 Consulta feita em 2027-01-01. É uma leitura das regras publicadas, não um parecer jurídico.
 
-**Decisão**: usar o símbolo só quando a regra da marca permite este uso: dentro de um bloco 3D, em
-movimento, no topo de um site pessoal. Nos outros casos, usar a sigla (RF-027).
+**Decisão**: usar o símbolo de toda tecnologia que tem um, no computador e no celular. A sigla fica só para
+Spec-Driven Development, que não tem símbolo próprio (RF-027).
+
+**Motivo**: escolha de Diego, para que as tecnologias sejam reconhecidas de imediato. Ela vale mesmo onde a
+regra da marca restringe este uso: dentro de um bloco 3D, em movimento, no topo de um site pessoal.
+
+### Risco conhecido e aceito
+
+Em 2027-01-01, Diego conheceu as restrições da tabela abaixo e decidiu usar os símbolos de .NET, C#, SQL
+Server, Azure e Flutter mesmo assim. A decisão não muda as regras nem equivale a uma autorização.
+
+- **O que pode acontecer**: uma marca pode pedir a remoção do símbolo ou tomar outra medida.
+- **O que reduz o risco**: arquivos sem alteração, 3D só no bloco, nada que sugira parceria ou apoio e
+  [troca rápida pela sigla](./plan.md#trocar-um-símbolo-por-sigla).
+- **O que continua em desacordo**: o bloco 3D, o movimento, o tamanho no celular e a falta de licença da Microsoft.
+
+### Regras das marcas
 
 **Sobre o Devicon**: a versão 2.18.0 tem licença MIT, que cobre os arquivos, não as marcas. O próprio
 projeto pede para seguir a regra de cada marca.
@@ -186,21 +201,42 @@ projeto pede para seguir a regra de cada marca.
 | TypeScript | O logo azul serve para divulgação própria. Não pode ter a forma alterada nem virar logo de produto | Símbolo do pacote oficial, porque o Devicon usa outro azul, `#007ACC` |
 | Angular | Licença CC BY 4.0. A versão colorida é aceita quando é preciso um ícone com cor | Símbolo do Devicon, que é o logo atual, com crédito |
 | Next.js | O símbolo sozinho vale onde só aparecem ícones de várias marcas. Não pode ser modificado nem sugerir apoio | Símbolo do Devicon, comparado com o oficial antes do uso |
-| .NET | O repositório da marca permite o logo em conteúdo sobre .NET, com 50px no mínimo e margem livre | Sigla: com a margem, o bloco passaria de 70px e não caberia no celular. O Devicon traz logos antigos |
-| C# | Os ícones oficiais representam a linguagem, sem alteração nem adorno | Sigla: o bloco 3D pode ser visto como adorno |
-| SQL Server e Azure | Logos e ícones exigem licença, e animar é proibido. Os ícones de arquitetura do Azure valem só para diagramas, treinamento e documentação | Sigla |
-| Flutter | Permitido em site pessoal, mas não como elemento principal no topo. Pede aviso legal e distância de outros logos | Sigla |
-| Spec Kit | O projeto tem licença MIT, mas o logo só existe em `.webp`, e não foi encontrada regra de uso da marca | Sigla |
+| .NET | O repositório da marca permite o logo em conteúdo sobre .NET, com 50px no mínimo e margem livre | Símbolo oficial, com risco aceito: no celular, fica com cerca de 34 a 39px. O Devicon traz logos antigos |
+| C# | Os ícones oficiais representam a linguagem, sem alteração nem adorno | Símbolo oficial, com risco aceito: o bloco 3D pode ser visto como adorno |
+| SQL Server e Azure | Logos e ícones exigem licença, e animar é proibido. Os ícones de arquitetura do Azure valem só para diagramas, treinamento e documentação | Símbolos oficiais, com risco aceito: não há licença, e os blocos se movem |
+| Flutter | Permitido em site pessoal, mas não como elemento principal no topo. Pede aviso legal, margem livre em volta e distância de outros logos | Símbolo oficial, com risco aceito: fica no topo, perto de outros símbolos. O aviso visível depende de Diego |
+| Spec Kit | O projeto tem licença MIT, mas o logo só existe em `.webp`, e não foi encontrada regra de uso da marca | Sigla "SDD": o ícone representa a prática, que não tem símbolo próprio |
 | LinkedIn | O [in] pode ser link para o próprio perfil, em azul, preto ou branco, sem outras palavras ou símbolos. Só valem arquivos do site da marca | Só o nome em texto no botão. O azul do Devicon, `#0076B2`, também não é o oficial |
 | GitHub | O Invertocat pode ser botão para o próprio perfil, sem alteração e sem outras palavras | Só o nome em texto no botão |
 
 **Não confirmado**: a parte final das regras da Vercel, sobre uso e mau uso, não foi lida por completo.
 Ela precisa ser conferida antes de baixar o símbolo do Next.js.
 
+### Arquivos dos cinco símbolos
+
+Conferidos em 2027-01-01, em blocos de 48 e 56px. O resultado está em
+[Legibilidade no celular](./plan.md#legibilidade-no-celular).
+
+| Símbolo | Arquivo | Por que é o atual |
+|---------|---------|-------------------|
+| .NET | [`dotnet-logo.svg`](https://github.com/dotnet/brand/blob/main/logo/dotnet-logo.svg) | Está no repositório oficial, com o roxo `#512BD4` das regras |
+| C# | [`csharp-72.svg`](https://github.com/dotnet/brand/blob/main/logo/language-icons/csharp-72.svg) | Está no repositório oficial. O do Devicon é de uma versão anterior |
+| SQL Server | [`1065066-Icon-SQLServer-16x16`](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/1065066-Icon-SQLServer-16x16) | É o ícone da [página do produto](https://www.microsoft.com/en-us/sql-server). Apesar do nome, é um SVG e pode ser ampliado |
+| Azure | [`logo_azure.svg`](https://learn.microsoft.com/en-us/media/logos/logo_azure.svg) | Vem do site de documentação da Microsoft |
+| Flutter | Logo sem texto, na [página da marca](https://flutter.dev/brand) | É o que a página oferece hoje. O do Devicon tem outras cores |
+
+A Microsoft não informa a versão dos ícones do SQL Server e do Azure, e o Flutter não informa a do logo.
+"Atual" quer dizer o que os sites oficiais mostram nessa data.
+
 **Alternativas**:
 
+- Siglas nos cinco: era a proposta anterior, que seguia as regras das marcas. Recusada por Diego. Continua
+  pronta para uso, se for preciso remover um símbolo.
 - Pedir autorização às marcas: possível, mas sem prazo garantido.
-- Usar todos os símbolos do Devicon: recusado, porque contraria as regras da Microsoft e do Flutter.
+- Usar todos os símbolos do Devicon: recusado, porque os de .NET, C#, SQL Server e Flutter são antigos ou
+  diferentes dos oficiais. Também não resolveria as restrições da Microsoft e do Flutter.
+- Pacote de ícones do Azure: recusado, porque o download exige aceitar termos que só permitem diagramas,
+  treinamento e documentação.
 - Trazer os SVGs para dentro do HTML: recusado, porque os do Angular e do Next.js repetem nomes internos
   de degradê e um poderia alterar o outro.
 
@@ -211,7 +247,8 @@ Ela precisa ser conferida antes de baixar o símbolo do Next.js.
 [ícones das linguagens .NET](https://github.com/dotnet/brand/tree/main/logo/language-icons),
 [Microsoft](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks),
 [ícones do Azure](https://learn.microsoft.com/en-us/azure/architecture/icons/),
-[Flutter](https://docs.flutter.dev/brand), [Spec Kit](https://github.com/github/spec-kit),
+[Flutter, regras de marca](https://docs.flutter.dev/brand), [Flutter, logos](https://flutter.dev/brand),
+[Spec Kit](https://github.com/github/spec-kit),
 [LinkedIn](https://brand.linkedin.com/in-logo), [GitHub](https://brand.github.com/foundations/logo).
 
 ## 12. Cores dos botões de contato

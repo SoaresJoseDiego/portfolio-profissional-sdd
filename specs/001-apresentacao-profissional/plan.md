@@ -23,7 +23,8 @@ Esta tabela é o registro das aprovações, inclusive a exigida pelo CS-007.
 | Ícones nas etiquetas: com ou sem | Decidir vendo as duas versões | Fim da Etapa 1 | Com ícones, 2026-12-31 |
 | Título do bloco de tecnologias | Ver RF-005 | Definido | "Tecnologias e práticas que aplico", 2026-12-31 |
 | Topo animado, no estilo da referência | Ver [Topo Animado](#topo-animado) | Definido na spec | Aprovado como requisito, 2027-01-01 |
-| Siglas no lugar dos símbolos que as marcas não permitem. No celular, os cinco ícones seriam siglas | Aceitar | Antes de implementar a Etapa 7 | Pendente |
+| Símbolos de .NET, C#, SQL Server, Azure e Flutter no topo, no computador e no celular, mesmo com as restrições das marcas | Ver [risco aceito](./research.md#risco-conhecido-e-aceito) | Definido | Usar os símbolos, com o risco aceito, 2027-01-01 |
+| Aviso curto e visível de que o site não tem vínculo com as marcas | Incluir. Ver [Sem sugerir parceria](#sem-sugerir-parceria) | Antes de implementar a Etapa 7 | Pendente |
 | Visual do topo pronto, no celular e no computador | Decidir vendo a página | Fim da Etapa 7 | Pendente |
 | Hospedagem: Vercel ou Cloudflare Pages, e forma de publicar: envio da pasta `out` ou repositório conectado | Vercel | Na Etapa 8, antes de publicar | Pendente |
 | Textos da página, título e descrição de busca, e nomes do botão de pausa | Ver [data-model.md](./data-model.md) | Na Etapa 8, antes de publicar | Pendente |
@@ -209,8 +210,8 @@ O desenho mostra a ideia, não as posições finais.
 - **Folga**: a área de cada ícone inclui a flutuação (até 8px), a reação ao mouse (até 10px) e a entrada.
 - **Corte entre os dois desenhos**: 1024px. Abaixo disso, inclusive em tablets, valem os cinco ícones.
   Os outros cinco ficam ocultos e seus arquivos não são baixados.
-- **Tamanhos iniciais**: 64 a 120px no computador e 48 a 56px no celular. Se faltar espaço em
-  360 x 640px, os ícones diminuem primeiro.
+- **Tamanhos iniciais do bloco**: 64 a 120px no computador e 48 a 56px no celular. Se faltar espaço em
+  360 x 640px, os ícones diminuem primeiro. Abaixo de 48px, a legibilidade precisa ser conferida de novo.
 - **Altura**: no mínimo `100svh`, e cresce se o conteúdo não couber (RF-028).
 - **Nome**: fica menor que o atual, em até duas linhas, para abrir espaço às laterais. Continua sendo o
   maior texto da página.
@@ -222,7 +223,7 @@ O desenho mostra a ideia, não as posições finais.
 |-----------|-----------|---------|
 | Flutuação | CSS | Contínua, de 5 a 7 segundos por ciclo, com tempos diferentes. Muda só `transform` |
 | Indicador de rolagem | CSS | Poucos pixels para baixo e para cima |
-| Entrada | Motion | Uma vez, em menos de 1 segundo. Muda posição e tamanho, nunca a transparência |
+| Entrada | Motion | Uma vez, em menos de 1 segundo. Muda posição e tamanho, sem mudar a proporção, girar ou inclinar. Nunca muda a transparência |
 | Reação ao mouse | Motion | Só com mouse e no desenho de computador. Cada ícone se desloca conforme seu tamanho |
 
 Cada ícone tem duas camadas: a de fora é do Motion e a de dentro é do CSS. Assim, um não apaga o
@@ -251,30 +252,71 @@ O estado fica em um só lugar e controla os quatro movimentos.
 
 ### Ícones do topo
 
-O bloco 3D é desenhado com CSS: degradê, luz na borda e sombra fixa. O efeito fica no bloco, e o símbolo
-dentro dele não é alterado. As regras de cada marca e as fontes estão em
-[research.md](./research.md#11-ícones-das-tecnologias-e-marcas).
+Nove ícones mostram o símbolo da tecnologia e um mostra a sigla (RF-027). O bloco 3D é desenhado com CSS:
+degradê, luz na borda e sombra fixa. O efeito fica só no bloco. As regras das marcas, os endereços dos
+arquivos e o risco aceito estão em [research.md](./research.md#11-ícones-das-tecnologias-e-marcas).
 
-| Tecnologia | O que aparece | Motivo |
-|------------|---------------|--------|
-| JavaScript | Símbolo, do Devicon | Logo com licença MIT |
-| TypeScript | Símbolo, do pacote oficial | O uso é permitido. O azul do Devicon é diferente do oficial |
-| Angular | Símbolo, do Devicon | Licença CC BY 4.0, que pede crédito |
-| Next.js | Símbolo, do Devicon | Permitido onde só aparecem ícones de várias marcas |
-| .NET * | Sigla ".NET" | O logo pede 50px no mínimo e margem livre, o que não cabe no celular |
-| C# * | Sigla "C#" | O ícone oficial não pode receber nenhum adorno, como o bloco 3D |
-| SQL Server * | Sigla "SQL" | A Microsoft não permite seus logos e ícones sem licença |
-| Azure * | Sigla "Az" | Mesma regra da Microsoft, que também proíbe animar |
-| Flutter * | Sigla "Fl" | O logo não pode ser elemento principal no topo de um site pessoal e exige aviso legal |
-| Spec-Driven Development | Sigla "SDD" | O Spec Kit só publica o logo em `.webp`, sem regra de uso da marca |
+| Tecnologia | O que aparece | Origem do SVG | Situação |
+|------------|---------------|---------------|----------|
+| .NET * | Símbolo | Repositório oficial da marca | Risco aceito |
+| C# * | Símbolo | Repositório oficial da marca | Risco aceito |
+| SQL Server * | Símbolo | Página oficial do produto. O do Devicon é antigo | Risco aceito |
+| Azure * | Símbolo | Site de documentação da Microsoft | Risco aceito |
+| Flutter * | Símbolo | Página oficial da marca. O do Devicon tem outras cores | Risco aceito |
+| JavaScript | Símbolo | Devicon | Licença MIT |
+| TypeScript | Símbolo | Pacote oficial. O azul do Devicon é diferente | Uso permitido |
+| Angular | Símbolo | Devicon | CC BY 4.0, que pede crédito |
+| Next.js | Símbolo | Devicon | Permitido onde só aparecem ícones de várias marcas |
+| Spec-Driven Development | Sigla "SDD" | Não há | É uma prática, sem símbolo próprio |
 
-\* Aparecem também no celular. **Com isso, os cinco ícones do celular são siglas.**
+\* Aparecem também no celular.
 
-- As siglas usam cores próprias do site, sem imitar os logos, e contraste mínimo de 4,5:1.
-- Os quatro símbolos são arquivos locais em `public/icones/`, exibidos com `next/image`, que serve
-  arquivos `.svg` sem conversão. Como são arquivos separados, os degradês de um não afetam os do outro.
-- `public/icones/licencas.txt` guarda os créditos e as licenças.
+- **Sem alteração**: o símbolo não é recortado, recolorido, arredondado, girado nem recebe sombra, filtro ou
+  brilho. O quadrado do .NET mantém os cantos retos. A proporção original é sempre mantida.
+- **Arquivos locais**: ficam em `public/icones/`, exibidos com `next/image`, que serve arquivos `.svg` sem
+  conversão. Como são arquivos separados, os degradês e estilos de um não afetam os do outro.
+- **Tamanho**: o símbolo ocupa cerca de 70% do bloco, com espaço livre em volta.
+- **Fundo**: bloco escuro para os cinco do celular. O símbolo preto do Next.js pode precisar de um bloco
+  claro, o que se decide vendo a página.
+- **Sigla**: usa cores próprias do site, sem imitar logos, e contraste mínimo de 4,5:1.
+- **Créditos**: `public/icones/licencas.txt` guarda origem, data e licença ou dono de cada arquivo.
 - Baixar os arquivos faz parte da implementação. O Devicon não vira dependência: são só três arquivos.
+
+#### Legibilidade no celular
+
+Os cinco SVGs foram conferidos em 2027-01-01, em uma folha de teste com blocos de 48 e 56px e o símbolo em
+70% do bloco. A conferência na página pronta, em um celular real, fica para a Etapa 7.
+
+| Símbolo | Em 48px | Observação |
+|---------|---------|------------|
+| .NET | Legível | O texto do logo é o menor detalhe dos cinco. Se o espaço permitir, recebe um bloco de 56px |
+| C# | Legível | O arquivo já tem margem interna, então o desenho parece menor. Se o espaço permitir, recebe um bloco de 56px |
+| SQL Server | Legível | O desenho atual é cheio. O antigo, de linhas finas, perde detalhes |
+| Azure | Legível | Sem ressalvas |
+| Flutter | Legível | A parte azul-escura tem menos contraste no bloco escuro, mas a forma continua reconhecível |
+
+#### Trocar um símbolo por sigla
+
+Cada ícone tem sempre uma sigla pronta e, se houver, um símbolo. A página mostra o símbolo quando ele existe
+e a sigla quando não existe. Para remover um símbolo:
+
+1. Apagar o campo do símbolo daquele ícone, em `src/blocos/cena.tsx`.
+2. Apagar o arquivo de `public/icones/` e a linha dele em `licencas.txt`.
+3. Rodar build e testes e publicar de novo.
+
+Bloco, posição, tamanho e movimento não mudam. O teste dos ícones conta os blocos, sem depender de haver
+símbolo ou sigla.
+
+#### Sem sugerir parceria
+
+- Os símbolos ficam misturados, sem título como "parceiros", "certificado" ou "apoio" e sem link para as marcas.
+- Nenhum deles aparece maior que o nome, junto do nome ou dentro dos botões.
+- `licencas.txt` diz que as marcas são dos seus donos e que o site não tem vínculo com elas.
+- **Aviso visível, pendente**: a regra do Flutter pede um aviso perto do primeiro uso do logo. Como é texto
+  novo na página e não está na spec, Diego decide. Proposta, em letra pequena no fim da página: "As marcas
+  pertencem aos seus donos. Este site não tem vínculo com elas nem apoio delas." São 16 palavras, e o total
+  ficaria perto de 86. Se aprovado, a spec, o contrato e o modelo de conteúdo são atualizados antes. No fim
+  da página, ele ainda não cumpre à risca a posição e o texto pedidos pelo Flutter.
 
 ### Botões do LinkedIn e do GitHub
 
@@ -331,7 +373,7 @@ faltam estão em [tasks.md](./tasks.md).
 | 4. Competências | Quatro cartões com ícones, e o teste de conteúdo | Compara com o RF-003 |
 | 5. Tecnologias | Doze etiquetas, com ícones se aprovados, ampliando o teste de conteúdo, e o teste de acessibilidade na página completa | Compara com o RF-004 |
 | 6. Animação | Lighthouse sem animação, entrada dos dois blocos com `motion`, teste de movimento reduzido e nova medição | Vê o movimento, testa com movimento reduzido e compara as duas notas |
-| 7. Topo animado | Lighthouse antes. Topo centralizado e botões, ícones e blocos 3D, movimento com pausa, testes novos e Lighthouse depois | Vê o topo no celular e no computador, usa a pausa com mouse, toque e teclado e compara as notas |
+| 7. Topo animado | Lighthouse antes. Topo centralizado e botões, ícones e blocos 3D, movimento com pausa, testes novos e Lighthouse depois | Vê o topo no celular e no computador, confere se reconhece cada símbolo, usa a pausa com mouse, toque e teclado e compara as notas |
 | 8. Publicação | Conferência final, escolha da hospedagem, **aprovação dos textos** e publicação. Depois: inspeção no Google Search Console (RF-012, CS-006) | Segue o [quickstart.md](./quickstart.md) |
 
 Os protótipos são descartáveis: servem para a escolha e guiam o visual dos blocos. São apagados no fim
@@ -353,7 +395,8 @@ negócio.
 | **Acessibilidade com axe**: regras do WCAG até o nível AA | Pega erros de contraste, nomes e estrutura a cada mudança |
 
 O teste dos ícones avança a animação de CSS direto para cada ponto, sem esperar o ciclo inteiro. O teste
-de conteúdo continua valendo sem mudança: com as siglas, a página tem cerca de 75 palavras.
+de conteúdo continua valendo sem mudança: com a sigla "SDD", a página tem cerca de 70 palavras. Texto
+desenhado dentro de um símbolo não entra na conta. A legibilidade dos símbolos é conferida a olho.
 
 O teste de links não abre o GitHub nem o LinkedIn, pois falharia por motivos externos. O destino real
 é conferido à mão. Lighthouse, texto em 200% e leitor de tela também são manuais.
@@ -415,7 +458,7 @@ src/
 tests/
 └── pagina.spec.ts
 public/
-└── icones/                 # novo: quatro símbolos em SVG e licencas.txt
+└── icones/                 # novo: nove símbolos em SVG e licencas.txt
 .gitignore
 package.json                # e package-lock.json
 tsconfig.json
@@ -448,8 +491,9 @@ playwright.config.ts
 | A referência polar.sh não pôde ser vista | A Direção B segue a descrição de Diego, que confere o protótipo |
 | Atualizar para TypeScript 7 ou ESLint 10 quebra o lint | Manter as versões travadas até o `eslint-config-next` aceitar |
 | O topo animado pode baixar a nota, que hoje é 100 | Medir antes e depois, e seguir os [passos de simplificação](#se-a-nota-ficar-abaixo-de-90) |
-| Uma marca pode mudar suas regras | Conferir as fontes de novo na hora de baixar os símbolos. Se o uso deixar de ser permitido, trocar pela sigla |
-| Siglas podem ser menos reconhecidas que símbolos, principalmente no celular | Diego decide antes da Etapa 7. Os nomes completos continuam na lista do RF-004 |
+| O uso de cinco símbolos contraria regras das marcas, e uma delas pode pedir a remoção | Risco aceito por Diego em 2027-01-01. Se houver pedido, [trocar pela sigla](#trocar-um-símbolo-por-sigla) e publicar de novo |
+| Uma marca pode mudar o símbolo ou suas regras | Conferir as fontes de novo na hora de baixar. Símbolo novo: usar o atual. Regra nova: avisar Diego |
+| Um símbolo pode ficar pouco legível em um celular real | Aumentar o bloco até 56px. Se ainda não der para reconhecer, levar a Diego a troca pela sigla |
 | Os ícones podem chamar mais atenção que o nome | Movimento pequeno e conferência visual de Diego no fim da Etapa 7 |
 | Ícones repetidos nas etiquetas podem atrapalhar | Comparar com e sem ícone no protótipo |
 | Parecer que as tecnologias são as do site | O título do bloco é "Tecnologias e práticas que aplico" (RF-005) |

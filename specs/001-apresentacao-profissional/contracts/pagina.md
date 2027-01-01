@@ -20,6 +20,16 @@ A página responde em `/`, é pública e não pede cadastro.
 O topo também tem ícones e um indicador de rolagem. Eles são decorativos e não fazem parte da estrutura
 lida por leitores de tela (RF-024, RF-029).
 
+## Ícones do topo
+
+- Cada ícone mostra o símbolo da tecnologia, com forma e cores originais. Só Spec-Driven Development, que não
+  tem símbolo próprio, mostra a sigla "SDD" (RF-027).
+- O efeito 3D fica no bloco, nunca no símbolo.
+- Os símbolos vêm do próprio site, sem pedidos a outros endereços.
+- Os cinco símbolos do celular são reconhecíveis sem ampliar a tela.
+- Nada na página sugere parceria com as marcas ou apoio delas, e os símbolos não são links.
+- Se um símbolo for removido, a sigla ocupa o mesmo bloco e as outras garantias continuam valendo.
+
 ## Metadados
 
 - Idioma `pt-BR` (RF-007).

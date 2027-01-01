@@ -70,24 +70,25 @@ feitas só com informações da spec.
 | Campo | Regra |
 |-------|-------|
 | Tecnologia | Uma das dez do RF-018, sem repetição e sempre presente no RF-004 |
-| Imagem ou sigla | Exatamente um dos dois. Imagem só se a marca permitir |
+| Sigla | Obrigatória, mesmo quando há símbolo. Só aparece se não houver símbolo |
+| Símbolo | Opcional. SVG local, sem alteração. Apagar este campo faz a sigla aparecer |
 | Lado, posição e tamanho | Cinco ícones de cada lado no computador, em tamanhos e alturas variados |
 | No celular | Sim para .NET, C#, SQL Server, Azure e Flutter. Não para os outros |
 
-| Tecnologia | Conteúdo | No celular |
-|------------|----------|------------|
-| .NET | Sigla ".NET" | Sim |
-| C# | Sigla "C#" | Sim |
-| SQL Server | Sigla "SQL" | Sim |
-| Azure | Sigla "Az" | Sim |
-| Flutter | Sigla "Fl" | Sim |
-| JavaScript | `public/icones/javascript.svg` | Não |
-| TypeScript | `public/icones/typescript.svg` | Não |
-| Angular | `public/icones/angular.svg` | Não |
-| Next.js | `public/icones/nextjs.svg` | Não |
-| Spec-Driven Development | Sigla "SDD" | Não |
+| Tecnologia | Símbolo, em `public/icones/` | Sigla | No celular |
+|------------|------------------------------|-------|------------|
+| .NET | `dotnet.svg` | .NET | Sim |
+| C# | `csharp.svg` | C# | Sim |
+| SQL Server | `sqlserver.svg` | SQL | Sim |
+| Azure | `azure.svg` | Az | Sim |
+| Flutter | `flutter.svg` | Fl | Sim |
+| JavaScript | `javascript.svg` | JS | Não |
+| TypeScript | `typescript.svg` | TS | Não |
+| Angular | `angular.svg` | Ng | Não |
+| Next.js | `nextjs.svg` | N | Não |
+| Spec-Driven Development | Não tem | SDD, a única que aparece | Não |
 
-Os motivos estão em [Ícones do topo](./plan.md#ícones-do-topo).
+A origem de cada arquivo e os passos da troca estão em [Ícones do topo](./plan.md#ícones-do-topo).
 
 ## Estado do movimento
 

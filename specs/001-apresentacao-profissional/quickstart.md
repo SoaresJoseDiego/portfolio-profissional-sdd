@@ -41,10 +41,19 @@ sobre o topo animado valem depois da Etapa 7 do [plano](./plan.md#etapas).
    parados. Acione de novo, e o movimento volta. Repita com o teclado e em um celular.
 10. **Topo no computador**: o nome chama mais atenção que os ícones, e o LinkedIn, mais que o GitHub. Passe
     o mouse nos dois botões e confirme que o texto continua legível.
-11. **Marcas**: compare os símbolos com a [lista aprovada](./plan.md#ícones-do-topo) e confira se
-    `public/icones/licencas.txt` tem os créditos.
-12. **Textos**: leia tudo e registre sua aprovação em
+11. **Símbolos no celular**: em um celular real, confirme que reconhece .NET, C#, SQL Server, Azure e Flutter
+    sem ampliar a tela, parados e em movimento.
+12. **Marcas**: compare os símbolos com a [lista](./plan.md#ícones-do-topo) e com os
+    [arquivos oficiais](./research.md#arquivos-dos-cinco-símbolos). Forma e cores são iguais, e o efeito 3D
+    está só no bloco. Só Spec-Driven Development aparece como sigla. Nada na página sugere parceria ou apoio, e
+    `public/icones/licencas.txt` tem a origem e os créditos.
+13. **Textos**: leia tudo e registre sua aprovação em
     [Decisões de Diego](./plan.md#decisões-de-diego).
+
+## Se for preciso remover um símbolo
+
+Siga [Trocar um símbolo por sigla](./plan.md#trocar-um-símbolo-por-sigla). Resultado esperado: a sigla aparece
+no mesmo bloco, nada mais muda de lugar e `npm test` passa sem alterar os testes.
 
 ## Depois de publicar
 
